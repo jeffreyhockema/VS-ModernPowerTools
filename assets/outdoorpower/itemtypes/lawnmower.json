@@ -1,0 +1,138 @@
+{
+	"code": "lawnmower",
+	"class": "OpeLawnMower",
+	"variantgroups": [
+		{
+			"code": "color",
+			"states": [
+				"red",
+				"blue",
+				"green",
+				"orange",
+				"yellow",
+				"black"
+			]
+		}
+	],
+	"shape": {
+		"base": "outdoorpower:item/mower",
+		"ignoreElements": [
+			"Spin0*",
+			"Spin1*",
+			"Spin2*",
+			"Spin3*",
+			"CordOut*",
+			"LeverOn*",
+			"BagFull*"
+		]
+	},
+	"textures": {
+		"base": {
+			"base": "outdoorpower:item/mower-base"
+		},
+		"paint": {
+			"base": "outdoorpower:item/mower-paint-{color}"
+		}
+	},
+	"durability": 900,
+	"maxstacksize": 1,
+	"materialDensity": 1200,
+	"attributes": {
+		"ope": {
+			"Kind": "Mower",
+			"Model": "mower",
+			"TankLitres": 1,
+			"BurnIdle": 0.03,
+			"BurnFull": 0.1,
+			"Part": "outdoorpower:mowerblade",
+			"CutRadius": 0.95,
+			"DropShare": 1,
+			"FourStroke": true
+		},
+		"rotateWhenFalling": false,
+		"handbook": {
+			"groupBy": [
+				"lawnmower-*"
+			],
+			"extraSections": [
+				{
+					"title": "outdoorpower:handbook-fuel-title",
+					"text": "outdoorpower:handbook-fuel-text"
+				}
+			]
+		}
+	},
+	"heldTpIdleAnimation": "holdbothhandslarge",
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		],
+		"outdoorpower": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 3.385,
+			"y": 0.242,
+			"z": 0
+		},
+		"rotation": {
+			"x": 22,
+			"y": 40,
+			"z": 0
+		},
+		"origin": {
+			"x": 1.381,
+			"y": 1.117,
+			"z": 0.5
+		},
+		"scaleXyz": {
+			"x": 0.59,
+			"y": -0.59,
+			"z": 0.59
+		}
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -1.4,
+			"y": -1.6,
+			"z": -1.1
+		},
+		"rotation": {
+			"x": -102,
+			"y": 175.4,
+			"z": 103.5
+		},
+		"origin": {
+			"x": 1.381,
+			"y": 0.67,
+			"z": 0.5
+		},
+		"scale": 0.36
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 1.381,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.2
+	}
+}

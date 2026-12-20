@@ -1,0 +1,20 @@
+{
+	"ingredientPattern": "_N_,P_P,_P_",
+	"ingredients": {
+		"P": {
+			"type": "item",
+			"code": "game:metalplate-iron"
+		},
+		"N": {
+			"type": "item",
+			"code": "game:metalnailsandstrips-iron",
+			"quantity": 2
+		}
+	},
+	"width": 3,
+	"height": 3,
+	"output": {
+		"type": "block",
+		"code": "outdoorpower:jerrycan"
+	}
+}

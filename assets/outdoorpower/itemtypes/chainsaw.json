@@ -1,0 +1,201 @@
+{
+	"code": "chainsaw",
+	"class": "OpePowerTool",
+	"variantgroups": [
+		{
+			"code": "color",
+			"states": [
+				"red",
+				"blue",
+				"green",
+				"orange",
+				"yellow",
+				"black"
+			]
+		}
+	],
+	"shape": {
+		"base": "outdoorpower:item/chainsaw",
+		"ignoreElements": [
+			"Chain1*",
+			"Chain2*",
+			"Chain3*",
+			"CordOut*"
+		]
+	},
+	"textures": {
+		"base": {
+			"base": "outdoorpower:item/chainsaw-base"
+		},
+		"paint": {
+			"base": "outdoorpower:item/chainsaw-paint-{color}"
+		}
+	},
+	"tool": "Axe",
+	"durability": 900,
+	"maxstacksize": 1,
+	"materialDensity": 2400,
+	"attributes": {
+		"ope": {
+			"Kind": "Chainsaw",
+			"Model": "chainsaw",
+			"TankLitres": 0.5,
+			"BurnIdle": 0.02,
+			"BurnFull": 0.1,
+			"Part": "outdoorpower:sawchain",
+			"Reach": 4.3,
+			"CutSeconds": 0.45
+		},
+		"modes": [
+			"fell",
+			"log",
+			"firewood"
+		],
+		"heldItemPitchFollow": 0.75,
+		"rotateWhenFalling": false,
+		"handbook": {
+			"groupBy": [
+				"chainsaw-*"
+			],
+			"extraSections": [
+				{
+					"title": "outdoorpower:handbook-fuel-title",
+					"text": "outdoorpower:handbook-fuel-text"
+				}
+			]
+		},
+		"groundStorageTransform": {
+			"translation": {
+				"x": 0.141,
+				"y": 0,
+				"z": -0.016
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.6
+		},
+		"toolrackTransform": {
+			"translation": {
+				"x": 0.2,
+				"y": 0.35,
+				"z": 0.2
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": -90
+			},
+			"origin": {
+				"x": 0.265,
+				"y": 0.371,
+				"z": 0.526
+			},
+			"scale": 0.3
+		}
+	},
+	"behaviors": [
+		{
+			"name": "GroundStorable",
+			"properties": {
+				"layout": "SingleCenter",
+				"ctrlKey": true,
+				"selectionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0.2,
+					"x2": 1,
+					"y2": 0.3,
+					"z2": 0.8
+				},
+				"collisionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0,
+					"x2": 0,
+					"y2": 0,
+					"z2": 0
+				}
+			}
+		}
+	],
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		],
+		"outdoorpower": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 2.906,
+			"y": -3.611,
+			"z": 0
+		},
+		"rotation": {
+			"x": 14,
+			"y": 152,
+			"z": -30
+		},
+		"origin": {
+			"x": 0.265,
+			"y": 0.371,
+			"z": 0.526
+		},
+		"scaleXyz": {
+			"x": 1.228,
+			"y": -1.228,
+			"z": 1.228
+		}
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -1.635,
+			"y": -0.609,
+			"z": -0.833
+		},
+		"rotation": {
+			"x": 21.29,
+			"y": 166.31,
+			"z": 69.27
+		},
+		"origin": {
+			"x": 0.981,
+			"y": 0.366,
+			"z": 0.5
+		},
+		"scale": 0.6
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.265,
+			"y": 0,
+			"z": 0.526
+		},
+		"scale": 2.4
+	}
+}

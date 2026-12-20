@@ -1,0 +1,2556 @@
+[
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-chainsaw-cut",
+   "code": "ope-chainsaw-cut",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 5.55,
+       "rotationY": 33.58,
+       "rotationZ": 31.59
+      },
+      "LowerArmR": {
+       "rotationX": -0.05,
+       "rotationY": 3.1,
+       "rotationZ": -107.13
+      },
+      "ItemAnchor": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "UpperArmL": {
+       "rotationX": -2.97,
+       "rotationY": -34.92,
+       "rotationZ": -43.34
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.9,
+       "rotationZ": -66.32
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 6
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 4
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-chainsaw-hold",
+   "code": "ope-chainsaw-hold",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.33,
+       "rotationY": 42.31,
+       "rotationZ": 29.41
+      },
+      "LowerArmR": {
+       "rotationX": -6.93,
+       "rotationY": -3.14,
+       "rotationZ": -77.6
+      },
+      "ItemAnchor": {
+       "rotationX": -12.18,
+       "rotationY": -0.16,
+       "rotationZ": -3.37
+      },
+      "UpperArmL": {
+       "rotationX": 29.02,
+       "rotationY": -8.72,
+       "rotationZ": -42.18
+      },
+      "LowerArmL": {
+       "rotationX": -2.2,
+       "rotationY": 44.83,
+       "rotationZ": -4.57
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-chainsaw-pull",
+   "code": "ope-chainsaw-pull",
+   "quantityframes": 26,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 6.46,
+       "rotationY": 36.73,
+       "rotationZ": 9.17
+      },
+      "LowerArmR": {
+       "rotationX": -2.2,
+       "rotationY": -3.18,
+       "rotationZ": -70.59
+      },
+      "ItemAnchor": {
+       "rotationX": -5.5,
+       "rotationY": 0.53,
+       "rotationZ": -7.99
+      },
+      "UpperArmL": {
+       "rotationX": 0.75,
+       "rotationY": -37.48,
+       "rotationZ": -27.4
+      },
+      "LowerArmL": {
+       "rotationX": -0.13,
+       "rotationY": 7.83,
+       "rotationZ": -41.62
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 10
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": 0.75,
+       "rotationY": -37.48,
+       "rotationZ": -27.4
+      },
+      "LowerArmL": {
+       "rotationX": -0.13,
+       "rotationY": 7.83,
+       "rotationZ": -41.62
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -2.55,
+       "rotationY": -34.36,
+       "rotationZ": 7.25
+      },
+      "LowerArmL": {
+       "rotationX": 0.06,
+       "rotationY": -4.39,
+       "rotationZ": -114.57
+      }
+     }
+    },
+    {
+     "frame": 17,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -2.55,
+       "rotationY": -34.36,
+       "rotationZ": 7.25
+      },
+      "LowerArmL": {
+       "rotationX": 0.06,
+       "rotationY": -4.39,
+       "rotationZ": -114.57
+      }
+     }
+    },
+    {
+     "frame": 24,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": 0.75,
+       "rotationY": -37.48,
+       "rotationZ": -27.4
+      },
+      "LowerArmL": {
+       "rotationX": -0.13,
+       "rotationY": 7.83,
+       "rotationZ": -41.62
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-chainsaw-cut-fp",
+   "code": "ope-chainsaw-cut-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 46.3,
+       "rotationY": 10.43,
+       "rotationZ": -13.38,
+       "offsetX": 0.02,
+       "offsetY": -0.16,
+       "offsetZ": -0.13
+      },
+      "LowerArmR": {
+       "rotationX": -26.22,
+       "rotationY": -9.74,
+       "rotationZ": -76.95
+      },
+      "ItemAnchor": {
+       "rotationX": -57.19,
+       "rotationY": -3.42,
+       "rotationZ": -14.65
+      },
+      "UpperArmL": {
+       "rotationX": 11.89,
+       "rotationY": -26.07,
+       "rotationZ": -65,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.18,
+       "rotationY": 9.72,
+       "rotationZ": -35.4
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-chainsaw-hold-fp",
+   "code": "ope-chainsaw-hold-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 49.32,
+       "rotationY": 18.43,
+       "rotationZ": -11.89,
+       "offsetX": 0.03,
+       "offsetY": -0.18,
+       "offsetZ": -0.13
+      },
+      "LowerArmR": {
+       "rotationX": -24.92,
+       "rotationY": -12.15,
+       "rotationZ": -72.96
+      },
+      "ItemAnchor": {
+       "rotationX": -61.87,
+       "rotationY": 0.89,
+       "rotationZ": -19.59
+      },
+      "UpperArmL": {
+       "rotationX": 12,
+       "rotationY": -27.17,
+       "rotationZ": -53.57,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.13,
+       "rotationY": 7.68,
+       "rotationZ": -42.26
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-chainsaw-pull-fp",
+   "code": "ope-chainsaw-pull-fp",
+   "quantityframes": 26,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 41.41,
+       "rotationY": 25.6,
+       "rotationZ": -6.71,
+       "offsetX": 0,
+       "offsetY": 0.03,
+       "offsetZ": -0.08
+      },
+      "LowerArmR": {
+       "rotationX": -20.08,
+       "rotationY": 4.96,
+       "rotationZ": -100.9
+      },
+      "ItemAnchor": {
+       "rotationX": -19.09,
+       "rotationY": -17.78,
+       "rotationZ": 17.41
+      },
+      "UpperArmL": {
+       "rotationX": 7.07,
+       "rotationY": -27.57,
+       "rotationZ": -37.51,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.03,
+       "rotationY": 2.13,
+       "rotationZ": -71.37
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": 7.07,
+       "rotationY": -27.57,
+       "rotationZ": -37.51,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.03,
+       "rotationY": 2.13,
+       "rotationZ": -71.37
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -3.07,
+       "rotationY": -21.58,
+       "rotationZ": -31.94,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.05,
+       "rotationY": -3.73,
+       "rotationZ": -110.97
+      }
+     }
+    },
+    {
+     "frame": 17,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -3.07,
+       "rotationY": -21.58,
+       "rotationZ": -31.94,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.05,
+       "rotationY": -3.73,
+       "rotationZ": -110.97
+      }
+     }
+    },
+    {
+     "frame": 24,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": 7.07,
+       "rotationY": -27.57,
+       "rotationZ": -37.51,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.03,
+       "rotationY": 2.13,
+       "rotationZ": -71.37
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-trimmer-cut",
+   "code": "ope-trimmer-cut",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -4.46,
+       "rotationY": 47.76,
+       "rotationZ": 54.61
+      },
+      "LowerArmR": {
+       "rotationX": -0.05,
+       "rotationY": 3.06,
+       "rotationZ": -106.66
+      },
+      "ItemAnchor": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "UpperArmL": {
+       "rotationX": 11.82,
+       "rotationY": -27.58,
+       "rotationZ": -47.74
+      },
+      "LowerArmL": {
+       "rotationX": -0.47,
+       "rotationY": 18.28,
+       "rotationZ": -19.05
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 10
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-trimmer-hold",
+   "code": "ope-trimmer-hold",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 2.79,
+       "rotationY": 37.17,
+       "rotationZ": 38.27
+      },
+      "LowerArmR": {
+       "rotationX": 8.44,
+       "rotationY": -1.31,
+       "rotationZ": -94.56
+      },
+      "ItemAnchor": {
+       "rotationX": -20.98,
+       "rotationY": 4.49,
+       "rotationZ": -7.63
+      },
+      "UpperArmL": {
+       "rotationX": 6.24,
+       "rotationY": -22.49,
+       "rotationZ": -44.87
+      },
+      "LowerArmL": {
+       "rotationX": -0.27,
+       "rotationY": 12.86,
+       "rotationZ": -27.63
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-trimmer-pull",
+   "code": "ope-trimmer-pull",
+   "quantityframes": 26,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 10.32,
+       "rotationY": 9.18,
+       "rotationZ": -18.64
+      },
+      "LowerArmR": {
+       "rotationX": -21.56,
+       "rotationY": -13.48,
+       "rotationZ": -61.75
+      },
+      "ItemAnchor": {
+       "rotationX": 32.69,
+       "rotationY": 1.48,
+       "rotationZ": 11.7
+      },
+      "UpperArmL": {
+       "rotationX": -3.01,
+       "rotationY": -17.5,
+       "rotationZ": 11.95
+      },
+      "LowerArmL": {
+       "rotationX": 0.08,
+       "rotationY": -5.86,
+       "rotationZ": -121.96
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 6
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 12
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -3.01,
+       "rotationY": -17.5,
+       "rotationZ": 11.95
+      },
+      "LowerArmL": {
+       "rotationX": 0.08,
+       "rotationY": -5.86,
+       "rotationZ": -121.96
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -5.43,
+       "rotationY": 35.46,
+       "rotationZ": -12.92
+      },
+      "LowerArmL": {
+       "rotationX": 0.05,
+       "rotationY": -3.75,
+       "rotationZ": -111.3
+      }
+     }
+    },
+    {
+     "frame": 17,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -5.43,
+       "rotationY": 35.46,
+       "rotationZ": -12.92
+      },
+      "LowerArmL": {
+       "rotationX": 0.05,
+       "rotationY": -3.75,
+       "rotationZ": -111.3
+      }
+     }
+    },
+    {
+     "frame": 24,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -3.01,
+       "rotationY": -17.5,
+       "rotationZ": 11.95
+      },
+      "LowerArmL": {
+       "rotationX": 0.08,
+       "rotationY": -5.86,
+       "rotationZ": -121.96
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-trimmer-cut-fp",
+   "code": "ope-trimmer-cut-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 46,
+       "rotationY": 18.12,
+       "rotationZ": 2.43,
+       "offsetX": 0.01,
+       "offsetY": -0.11,
+       "offsetZ": -0.08
+      },
+      "LowerArmR": {
+       "rotationX": -17.47,
+       "rotationY": 1.34,
+       "rotationZ": -94.81
+      },
+      "ItemAnchor": {
+       "rotationX": -39.11,
+       "rotationY": -3.13,
+       "rotationZ": -11.22
+      },
+      "UpperArmL": {
+       "rotationX": 61.05,
+       "rotationY": -5.71,
+       "rotationZ": -77.6,
+       "offsetX": -0.01,
+       "offsetY": -0.03,
+       "offsetZ": -0.06
+      },
+      "LowerArmL": {
+       "rotationX": -0.45,
+       "rotationY": -86.93,
+       "rotationZ": 12.29
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-trimmer-hold-fp",
+   "code": "ope-trimmer-hold-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 43.65,
+       "rotationY": 21.12,
+       "rotationZ": 2.48,
+       "offsetX": 0.01,
+       "offsetY": -0.14,
+       "offsetZ": -0.08
+      },
+      "LowerArmR": {
+       "rotationX": -14.66,
+       "rotationY": -1.71,
+       "rotationZ": -88.16
+      },
+      "ItemAnchor": {
+       "rotationX": -41.41,
+       "rotationY": 5.18,
+       "rotationZ": -23.29
+      },
+      "UpperArmL": {
+       "rotationX": 12.1,
+       "rotationY": -21.47,
+       "rotationZ": -65.97,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.25,
+       "rotationY": 12.31,
+       "rotationZ": -28.83
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-trimmer-pull-fp",
+   "code": "ope-trimmer-pull-fp",
+   "quantityframes": 26,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.1,
+       "rotationY": -7.94,
+       "rotationZ": -39.37,
+       "offsetX": -0.01,
+       "offsetY": 0.18,
+       "offsetZ": 0.04
+      },
+      "LowerArmR": {
+       "rotationX": 3.74,
+       "rotationY": -0.2,
+       "rotationZ": -64.47
+      },
+      "ItemAnchor": {
+       "rotationX": 19.04,
+       "rotationY": 13.38,
+       "rotationZ": 36.36
+      },
+      "UpperArmL": {
+       "rotationX": -6.7,
+       "rotationY": -8.03,
+       "rotationZ": -9.02,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.08,
+       "rotationY": -5.51,
+       "rotationZ": -120.4
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -6.7,
+       "rotationY": -8.03,
+       "rotationZ": -9.02,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.08,
+       "rotationY": -5.51,
+       "rotationZ": -120.4
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -23.38,
+       "rotationY": 25.06,
+       "rotationZ": -18.07,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.04,
+       "rotationY": -2.94,
+       "rotationZ": -106.38
+      }
+     }
+    },
+    {
+     "frame": 17,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -23.38,
+       "rotationY": 25.06,
+       "rotationZ": -18.07,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.04,
+       "rotationY": -2.94,
+       "rotationZ": -106.38
+      }
+     }
+    },
+    {
+     "frame": 24,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -6.7,
+       "rotationY": -8.03,
+       "rotationZ": -9.02,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.08,
+       "rotationY": -5.51,
+       "rotationZ": -120.4
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-brushcutter-cut",
+   "code": "ope-brushcutter-cut",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 14.69,
+       "rotationY": 6.68,
+       "rotationZ": 2.87
+      },
+      "LowerArmR": {
+       "rotationX": 0,
+       "rotationY": 0.15,
+       "rotationZ": -87.41
+      },
+      "ItemAnchor": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "UpperArmL": {
+       "rotationX": -6.91,
+       "rotationY": 6.53,
+       "rotationZ": -0.36
+      },
+      "LowerArmL": {
+       "rotationX": -0.01,
+       "rotationY": 0.36,
+       "rotationZ": -83.79
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 3
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 10
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-brushcutter-hold",
+   "code": "ope-brushcutter-hold",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 14.69,
+       "rotationY": 7.12,
+       "rotationZ": 7.8
+      },
+      "LowerArmR": {
+       "rotationX": -0.01,
+       "rotationY": 0.38,
+       "rotationZ": -90.63
+      },
+      "ItemAnchor": {
+       "rotationX": -5.17,
+       "rotationY": 1.19,
+       "rotationZ": -11.65
+      },
+      "UpperArmL": {
+       "rotationX": -7.17,
+       "rotationY": 8.15,
+       "rotationZ": 18.4
+      },
+      "LowerArmL": {
+       "rotationX": 0.02,
+       "rotationY": -1.68,
+       "rotationZ": -98.1
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-brushcutter-pull",
+   "code": "ope-brushcutter-pull",
+   "quantityframes": 26,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 13.88,
+       "rotationY": -6.04,
+       "rotationZ": -4.57
+      },
+      "LowerArmR": {
+       "rotationX": -0.12,
+       "rotationY": 1.48,
+       "rotationZ": -79.47
+      },
+      "ItemAnchor": {
+       "rotationX": 41.63,
+       "rotationY": 0.36,
+       "rotationZ": 2.48
+      },
+      "UpperArmL": {
+       "rotationX": -5.73,
+       "rotationY": 27.42,
+       "rotationZ": 11.34
+      },
+      "LowerArmL": {
+       "rotationX": 0.03,
+       "rotationY": -2.1,
+       "rotationZ": -100.99
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 6
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 12
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -5.73,
+       "rotationY": 27.42,
+       "rotationZ": 11.34
+      },
+      "LowerArmL": {
+       "rotationX": 0.03,
+       "rotationY": -2.1,
+       "rotationZ": -100.99
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -0.86,
+       "rotationY": 58.68,
+       "rotationZ": -31.8
+      },
+      "LowerArmL": {
+       "rotationX": -0.02,
+       "rotationY": 1.08,
+       "rotationZ": -79.02
+      }
+     }
+    },
+    {
+     "frame": 17,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -0.86,
+       "rotationY": 58.68,
+       "rotationZ": -31.8
+      },
+      "LowerArmL": {
+       "rotationX": -0.02,
+       "rotationY": 1.08,
+       "rotationZ": -79.02
+      }
+     }
+    },
+    {
+     "frame": 24,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -5.73,
+       "rotationY": 27.42,
+       "rotationZ": 11.34
+      },
+      "LowerArmL": {
+       "rotationX": 0.03,
+       "rotationY": -2.1,
+       "rotationZ": -100.99
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-brushcutter-cut-fp",
+   "code": "ope-brushcutter-cut-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 21.8,
+       "rotationY": -5.41,
+       "rotationZ": -36.28,
+       "offsetX": 0,
+       "offsetY": 0.04,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -3.84,
+       "rotationY": -3.47,
+       "rotationZ": -72.32
+      },
+      "ItemAnchor": {
+       "rotationX": -1.82,
+       "rotationY": -2.9,
+       "rotationZ": 8.11
+      },
+      "UpperArmL": {
+       "rotationX": -12.51,
+       "rotationY": 7.77,
+       "rotationZ": -38.28,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.03,
+       "rotationY": 2.07,
+       "rotationZ": -71.94
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-brushcutter-hold-fp",
+   "code": "ope-brushcutter-hold-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 19.66,
+       "rotationY": -5.23,
+       "rotationZ": -34.62,
+       "offsetX": 0,
+       "offsetY": -0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -3.56,
+       "rotationY": -3.37,
+       "rotationZ": -72.4
+      },
+      "ItemAnchor": {
+       "rotationX": -4.8,
+       "rotationY": -2.13,
+       "rotationZ": -2.68
+      },
+      "UpperArmL": {
+       "rotationX": -12.78,
+       "rotationY": 7.63,
+       "rotationZ": -28.4,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.01,
+       "rotationY": 0.48,
+       "rotationZ": -83
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-brushcutter-pull-fp",
+   "code": "ope-brushcutter-pull-fp",
+   "quantityframes": 26,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -4,
+       "rotationY": -18.71,
+       "rotationZ": -39,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.07
+      },
+      "LowerArmR": {
+       "rotationX": 17.71,
+       "rotationY": 6.03,
+       "rotationZ": -66.87
+      },
+      "ItemAnchor": {
+       "rotationX": 25.82,
+       "rotationY": 11.83,
+       "rotationZ": 3.71
+      },
+      "UpperArmL": {
+       "rotationX": -11.13,
+       "rotationY": 9.68,
+       "rotationZ": -0.31,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0,
+       "rotationY": 0.17,
+       "rotationZ": -85.22
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -11.13,
+       "rotationY": 9.68,
+       "rotationZ": -0.31,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0,
+       "rotationY": 0.17,
+       "rotationZ": -85.22
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -21.6,
+       "rotationY": 31.13,
+       "rotationZ": -14.99,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.41,
+       "rotationZ": -69.75
+      }
+     }
+    },
+    {
+     "frame": 17,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -21.6,
+       "rotationY": 31.13,
+       "rotationZ": -14.99,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.41,
+       "rotationZ": -69.75
+      }
+     }
+    },
+    {
+     "frame": 24,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -11.13,
+       "rotationY": 9.68,
+       "rotationZ": -0.31,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0,
+       "rotationY": 0.17,
+       "rotationZ": -85.22
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-polesaw-cut",
+   "code": "ope-polesaw-cut",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -15.11,
+       "rotationY": 49.35,
+       "rotationZ": 77.39
+      },
+      "LowerArmR": {
+       "rotationX": -0.05,
+       "rotationY": 3.48,
+       "rotationZ": -109.06
+      },
+      "ItemAnchor": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "UpperArmL": {
+       "rotationX": -2.25,
+       "rotationY": -35.27,
+       "rotationZ": -58.62
+      },
+      "LowerArmL": {
+       "rotationX": -0.02,
+       "rotationY": 1.27,
+       "rotationZ": -77.19
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": -4
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": -12
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-polesaw-hold",
+   "code": "ope-polesaw-hold",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -5.88,
+       "rotationY": 48.38,
+       "rotationZ": 48.83
+      },
+      "LowerArmR": {
+       "rotationX": -1.64,
+       "rotationY": -0.5,
+       "rotationZ": -89.76
+      },
+      "ItemAnchor": {
+       "rotationX": -14.36,
+       "rotationY": -3.57,
+       "rotationZ": 15.35
+      },
+      "UpperArmL": {
+       "rotationX": 2.16,
+       "rotationY": -25.96,
+       "rotationZ": -55.73
+      },
+      "LowerArmL": {
+       "rotationX": -0.14,
+       "rotationY": 8.2,
+       "rotationZ": -40.29
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-polesaw-pull",
+   "code": "ope-polesaw-pull",
+   "quantityframes": 26,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 14.67,
+       "rotationY": 10.37,
+       "rotationZ": -23.17
+      },
+      "LowerArmR": {
+       "rotationX": -73.25,
+       "rotationY": -32.3,
+       "rotationZ": -80.49
+      },
+      "ItemAnchor": {
+       "rotationX": 23.25,
+       "rotationY": 6.02,
+       "rotationZ": 56.62
+      },
+      "UpperArmL": {
+       "rotationX": -3.7,
+       "rotationY": -25.96,
+       "rotationZ": -0.94
+      },
+      "LowerArmL": {
+       "rotationX": 0.06,
+       "rotationY": -3.93,
+       "rotationZ": -112.09
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 6
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 12
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -3.7,
+       "rotationY": -25.96,
+       "rotationZ": -0.94
+      },
+      "LowerArmL": {
+       "rotationX": 0.06,
+       "rotationY": -3.93,
+       "rotationZ": -112.09
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -6.49,
+       "rotationY": 22.06,
+       "rotationZ": -12.52
+      },
+      "LowerArmL": {
+       "rotationX": 0.05,
+       "rotationY": -3.74,
+       "rotationZ": -111.19
+      }
+     }
+    },
+    {
+     "frame": 17,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -6.49,
+       "rotationY": 22.06,
+       "rotationZ": -12.52
+      },
+      "LowerArmL": {
+       "rotationX": 0.05,
+       "rotationY": -3.74,
+       "rotationZ": -111.19
+      }
+     }
+    },
+    {
+     "frame": 24,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -3.7,
+       "rotationY": -25.96,
+       "rotationZ": -0.94
+      },
+      "LowerArmL": {
+       "rotationX": 0.06,
+       "rotationY": -3.93,
+       "rotationZ": -112.09
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-polesaw-cut-fp",
+   "code": "ope-polesaw-cut-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 79.77,
+       "rotationY": 48.15,
+       "rotationZ": -2.16,
+       "offsetX": -0.03,
+       "offsetY": 0.09,
+       "offsetZ": -0.15
+      },
+      "LowerArmR": {
+       "rotationX": -35.94,
+       "rotationY": 16.52,
+       "rotationZ": -107.86
+      },
+      "ItemAnchor": {
+       "rotationX": -21.89,
+       "rotationY": -36.75,
+       "rotationZ": 37
+      },
+      "UpperArmL": {
+       "rotationX": 61.76,
+       "rotationY": -10.29,
+       "rotationZ": -74.35,
+       "offsetX": 0.05,
+       "offsetY": -1.84,
+       "offsetZ": 0.11
+      },
+      "LowerArmL": {
+       "rotationX": -0.67,
+       "rotationY": -83.56,
+       "rotationZ": 15.26
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-polesaw-hold-fp",
+   "code": "ope-polesaw-hold-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 65.82,
+       "rotationY": 49.69,
+       "rotationZ": 1.11,
+       "offsetX": -0.01,
+       "offsetY": 0.07,
+       "offsetZ": -0.1
+      },
+      "LowerArmR": {
+       "rotationX": -27.44,
+       "rotationY": 8.34,
+       "rotationZ": -103.56
+      },
+      "ItemAnchor": {
+       "rotationX": -27.38,
+       "rotationY": -29.57,
+       "rotationZ": 30.47
+      },
+      "UpperArmL": {
+       "rotationX": 60.66,
+       "rotationY": -8.65,
+       "rotationZ": -75.23,
+       "offsetX": 0.03,
+       "offsetY": -1.32,
+       "offsetZ": 0.04
+      },
+      "LowerArmL": {
+       "rotationX": -0.64,
+       "rotationY": -84.1,
+       "rotationZ": 14.64
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-polesaw-pull-fp",
+   "code": "ope-polesaw-pull-fp",
+   "quantityframes": 26,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 0.09,
+       "rotationY": -7.19,
+       "rotationZ": -46.37,
+       "offsetX": 0.03,
+       "offsetY": 0.45,
+       "offsetZ": -0.11
+      },
+      "LowerArmR": {
+       "rotationX": -36.22,
+       "rotationY": -26.79,
+       "rotationZ": -61.84
+      },
+      "ItemAnchor": {
+       "rotationX": 29.73,
+       "rotationY": 12.84,
+       "rotationZ": 83.22
+      },
+      "UpperArmL": {
+       "rotationX": -5.03,
+       "rotationY": -15.9,
+       "rotationZ": -28.57,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.05,
+       "rotationY": -3.39,
+       "rotationZ": -108.99
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -5.03,
+       "rotationY": -15.9,
+       "rotationZ": -28.57,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.05,
+       "rotationY": -3.39,
+       "rotationZ": -108.99
+      }
+     }
+    },
+    {
+     "frame": 12,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -20.8,
+       "rotationY": 15.86,
+       "rotationZ": -33.67,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.03,
+       "rotationY": -2.19,
+       "rotationZ": -101.55
+      }
+     }
+    },
+    {
+     "frame": 17,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -20.8,
+       "rotationY": 15.86,
+       "rotationZ": -33.67,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.03,
+       "rotationY": -2.19,
+       "rotationZ": -101.55
+      }
+     }
+    },
+    {
+     "frame": 24,
+     "elements": {
+      "UpperArmL": {
+       "rotationX": -5.03,
+       "rotationY": -15.9,
+       "rotationZ": -28.57,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.05,
+       "rotationY": -3.39,
+       "rotationZ": -108.99
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-mower-push",
+   "code": "ope-mower-push",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 12.85,
+       "rotationY": 25.07,
+       "rotationZ": 0.65
+      },
+      "LowerArmR": {
+       "rotationX": -0.02,
+       "rotationY": 1.59,
+       "rotationZ": -97.37
+      },
+      "UpperArmL": {
+       "rotationX": -11.02,
+       "rotationY": -23.86,
+       "rotationZ": 1.02
+      },
+      "LowerArmL": {
+       "rotationX": 0.02,
+       "rotationY": -1.47,
+       "rotationZ": -96.6
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 2
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-mower-push-fp",
+   "code": "ope-mower-push-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 13.47,
+       "rotationY": 14.89,
+       "rotationZ": -12.99,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmR": {
+       "rotationX": -0.01,
+       "rotationY": 0.54,
+       "rotationZ": -90.15
+      },
+      "UpperArmL": {
+       "rotationX": -11.92,
+       "rotationY": -14.09,
+       "rotationZ": -13.17,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.01,
+       "rotationY": -0.42,
+       "rotationZ": -89.26
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-chainsaw-cut",
+   "animation": "ope-chainsaw-cut",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-chainsaw-hold",
+   "animation": "ope-chainsaw-hold",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-chainsaw-pull",
+   "animation": "ope-chainsaw-pull",
+   "blendMode": "Add",
+   "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-chainsaw-cut-fp",
+   "animation": "ope-chainsaw-cut-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-chainsaw-hold-fp",
+   "animation": "ope-chainsaw-hold-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-chainsaw-pull-fp",
+   "animation": "ope-chainsaw-pull-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-trimmer-cut",
+   "animation": "ope-trimmer-cut",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-trimmer-hold",
+   "animation": "ope-trimmer-hold",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-trimmer-pull",
+   "animation": "ope-trimmer-pull",
+   "blendMode": "Add",
+   "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-trimmer-cut-fp",
+   "animation": "ope-trimmer-cut-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-trimmer-hold-fp",
+   "animation": "ope-trimmer-hold-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-trimmer-pull-fp",
+   "animation": "ope-trimmer-pull-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-brushcutter-cut",
+   "animation": "ope-brushcutter-cut",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-brushcutter-hold",
+   "animation": "ope-brushcutter-hold",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-brushcutter-pull",
+   "animation": "ope-brushcutter-pull",
+   "blendMode": "Add",
+   "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-brushcutter-cut-fp",
+   "animation": "ope-brushcutter-cut-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-brushcutter-hold-fp",
+   "animation": "ope-brushcutter-hold-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-brushcutter-pull-fp",
+   "animation": "ope-brushcutter-pull-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-polesaw-cut",
+   "animation": "ope-polesaw-cut",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-polesaw-hold",
+   "animation": "ope-polesaw-hold",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-polesaw-pull",
+   "animation": "ope-polesaw-pull",
+   "blendMode": "Add",
+   "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-polesaw-cut-fp",
+   "animation": "ope-polesaw-cut-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-polesaw-hold-fp",
+   "animation": "ope-polesaw-hold-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-polesaw-pull-fp",
+   "animation": "ope-polesaw-pull-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-mower-push",
+   "animation": "ope-mower-push",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-mower-push-fp",
+   "animation": "ope-mower-push-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ }
+]

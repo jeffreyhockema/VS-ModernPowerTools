@@ -1,0 +1,203 @@
+{
+	"code": "brushcutter",
+	"class": "OpePowerTool",
+	"variantgroups": [
+		{
+			"code": "color",
+			"states": [
+				"red",
+				"blue",
+				"green",
+				"orange",
+				"yellow",
+				"black"
+			]
+		}
+	],
+	"shape": {
+		"base": "outdoorpower:item/brushcutter",
+		"ignoreElements": [
+			"Spin0*",
+			"Spin1*",
+			"Spin2*",
+			"Spin3*",
+			"CordOut*"
+		]
+	},
+	"textures": {
+		"base": {
+			"base": "outdoorpower:item/brushcutter-base"
+		},
+		"paint": {
+			"base": "outdoorpower:item/brushcutter-paint-{color}"
+		}
+	},
+	"tool": "Scythe",
+	"durability": 1200,
+	"maxstacksize": 1,
+	"materialDensity": 2400,
+	"attributes": {
+		"ope": {
+			"Kind": "BrushCutter",
+			"Model": "brushcutter",
+			"TankLitres": 0.6,
+			"BurnIdle": 0.025,
+			"BurnFull": 0.11,
+			"Part": "outdoorpower:cutterblade",
+			"Reach": 4,
+			"CutSeconds": 0.07,
+			"CutRadius": 1.75,
+			"DropShare": 1
+		},
+		"modes": [
+			"trim",
+			"clear"
+		],
+		"heldItemPitchFollow": 0.75,
+		"rotateWhenFalling": false,
+		"handbook": {
+			"groupBy": [
+				"brushcutter-*"
+			],
+			"extraSections": [
+				{
+					"title": "outdoorpower:handbook-fuel-title",
+					"text": "outdoorpower:handbook-fuel-text"
+				}
+			]
+		},
+		"groundStorageTransform": {
+			"translation": {
+				"x": 0.802,
+				"y": 0,
+				"z": 0
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.6
+		},
+		"toolrackTransform": {
+			"translation": {
+				"x": 0.2,
+				"y": 0.35,
+				"z": 0.2
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": -90
+			},
+			"origin": {
+				"x": -0.836,
+				"y": 0.798,
+				"z": 0.5
+			},
+			"scale": 0.3
+		}
+	},
+	"behaviors": [
+		{
+			"name": "GroundStorable",
+			"properties": {
+				"layout": "SingleCenter",
+				"ctrlKey": true,
+				"selectionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0.2,
+					"x2": 1,
+					"y2": 0.3,
+					"z2": 0.8
+				},
+				"collisionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0,
+					"x2": 0,
+					"y2": 0,
+					"z2": 0
+				}
+			}
+		}
+	],
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		],
+		"outdoorpower": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 4.722,
+			"y": 2.024,
+			"z": 0
+		},
+		"rotation": {
+			"x": 12,
+			"y": 160,
+			"z": 42
+		},
+		"origin": {
+			"x": -0.836,
+			"y": 0.798,
+			"z": 0.5
+		},
+		"scaleXyz": {
+			"x": 0.601,
+			"y": -0.601,
+			"z": 0.601
+		}
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": 0.465,
+			"y": -2.139,
+			"z": 0.154
+		},
+		"rotation": {
+			"x": 3.11,
+			"y": 162.73,
+			"z": 117.23
+		},
+		"origin": {
+			"x": -0.279,
+			"y": 1.284,
+			"z": -0.092
+		},
+		"scale": 0.6
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": -0.836,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.4
+	}
+}

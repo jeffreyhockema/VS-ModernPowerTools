@@ -1,0 +1,71 @@
+{
+	"code": "lawnmower",
+	"class": "OpeLawnMower",
+	"tags": [
+		"inanimate",
+		"vehicle"
+	],
+	"variantgroups": [
+		{
+			"code": "color",
+			"states": [
+				"red",
+				"blue",
+				"green",
+				"orange",
+				"yellow",
+				"black"
+			]
+		}
+	],
+	"weight": 35,
+	"hitboxSize": {
+		"x": 0.7,
+		"y": 0.6
+	},
+	"selectionBoxSize": {
+		"x": 1.15,
+		"y": 1.05
+	},
+	"client": {
+		"renderer": "OpeLawnMower",
+		"shape": {
+			"base": "outdoorpower:item/mower",
+			"ignoreElements": [
+				"Spin0*",
+				"Spin1*",
+				"Spin2*",
+				"Spin3*",
+				"CordOut*",
+				"LeverOn*",
+				"BagFull*"
+			]
+		},
+		"textures": {
+			"base": {
+				"base": "outdoorpower:item/mower-base"
+			},
+			"paint": {
+				"base": "outdoorpower:item/mower-paint-{color}"
+			}
+		},
+		"behaviors": [
+			{
+				"code": "passivephysics"
+			},
+			{
+				"code": "interpolateposition"
+			}
+		]
+	},
+	"server": {
+		"behaviors": [
+			{
+				"code": "passivephysics",
+				"groundDragFactor": 1
+			}
+		],
+		"spawnconditions": {}
+	},
+	"sounds": {}
+}

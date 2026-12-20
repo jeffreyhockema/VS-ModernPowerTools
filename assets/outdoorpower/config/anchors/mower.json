@@ -1,0 +1,88 @@
+{
+ "variants": {
+  "Spin": [
+   "SpinIdle",
+   "Spin0",
+   "Spin1",
+   "Spin2",
+   "Spin3"
+  ],
+  "Cord": [
+   "CordIn",
+   "CordOut"
+  ],
+  "Lever": [
+   "LeverOff",
+   "LeverOn"
+  ],
+  "Bag": [
+   "BagEmpty",
+   "BagFull"
+  ]
+ },
+ "anchors": {
+  "gripR": [
+   46.6,
+   32.0,
+   3.0999999999999996
+  ],
+  "gripL": [
+   46.6,
+   32.0,
+   12.9
+  ],
+  "gripRdir": [
+   0,
+   0,
+   1
+  ],
+  "gripLdir": [
+   0,
+   0,
+   -1
+  ],
+  "cut": [
+   8,
+   2.2,
+   8
+  ],
+  "cutRadius": 8.0,
+  "exhaust": [
+   1.2,
+   8.75,
+   13.9
+  ],
+  "exhaustDir": [
+   -0.83,
+   -0.15,
+   0.53
+  ],
+  "cord": [
+   26.2126,
+   17.8142,
+   1.05
+  ],
+  "axleFront": [
+   0.9,
+   3.1,
+   8
+  ],
+  "axleRear": [
+   16.2,
+   3.7,
+   8
+  ],
+  "wheelRFront": 3.1,
+  "wheelRRear": 3.7,
+  "bag": [
+   25.5,
+   14.1,
+   8
+  ],
+  "discharge": [
+   17.6,
+   7.5,
+   8
+  ]
+ }
+}

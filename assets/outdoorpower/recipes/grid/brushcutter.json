@@ -1,0 +1,73 @@
+[
+	{
+		"ingredientPattern": "_RL,RRG,B_S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*",
+				"name": "color",
+				"allowedVariants": [
+					"red",
+					"blue",
+					"green",
+					"orange",
+					"yellow",
+					"black"
+				]
+			},
+			"S": {
+				"type": "item",
+				"code": "game:metalplate-steel"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"B": {
+				"type": "item",
+				"code": "outdoorpower:cutterblade"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-steel"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:brushcutter-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "_RL,RRG,B_S",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-plain"
+			},
+			"S": {
+				"type": "item",
+				"code": "game:metalplate-steel"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"B": {
+				"type": "item",
+				"code": "outdoorpower:cutterblade"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-steel"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:brushcutter-red"
+		}
+	}
+]

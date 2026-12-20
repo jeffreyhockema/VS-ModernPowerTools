@@ -1,0 +1,73 @@
+[
+	{
+		"ingredientPattern": "_LR,PGR,PBP",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*",
+				"name": "color",
+				"allowedVariants": [
+					"red",
+					"blue",
+					"green",
+					"orange",
+					"yellow",
+					"black"
+				]
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"B": {
+				"type": "item",
+				"code": "outdoorpower:mowerblade"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-iron"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:lawnmower-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "_LR,PGR,PBP",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-plain"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"B": {
+				"type": "item",
+				"code": "outdoorpower:mowerblade"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-iron"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:lawnmower-red"
+		}
+	}
+]
