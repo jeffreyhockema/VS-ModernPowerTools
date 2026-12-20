@@ -248,10 +248,12 @@ def main():
         run.finish(False)
         stop.set()
         release_locks(locks)
-        try:
-            os.remove(os.path.join(run.cdata, "clientsettings.json"))
-        except OSError:
-            pass
+        # The game keeps a .bkp of its settings beside them: the login is in both.
+        for path in glob.glob(os.path.join(glob.escape(run.cdata), "clientsettings*")):
+            try:
+                os.remove(path)
+            except OSError as e:
+                out("LOGIN COPY LEFT BEHIND " + path + " " + repr(e))
         out("DONE")
 
 

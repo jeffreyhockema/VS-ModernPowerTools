@@ -24,8 +24,6 @@ namespace OutdoorPower
         {
             public EngineView View;
             public string Model;
-            /// <summary>Seconds into fitting a new part.</summary>
-            public float Servicing;
         }
 
         readonly Dictionary<long, Shown> views = new();
@@ -45,8 +43,6 @@ namespace OutdoorPower
             capi.Event.RegisterRenderer(this, EnumRenderStage.Before, "outdoorpower-tools");
             capi.Event.RegisterGameTickListener(_ => Input(), 20);
             capi.Input.InWorldAction += OnInWorldAction;
-            capi.Input.RegisterHotKey(OutdoorPowerSystem.EngineHotkey, Lang.Get("outdoorpower:hotkey-engine"), GlKeys.J, HotkeyType.CharacterControls);
-            capi.Input.SetHotKeyHandler(OutdoorPowerSystem.EngineHotkey, _ => ToggleEngine());
         }
 
         EntityPlayer Me => capi.World.Player?.Entity;
@@ -54,13 +50,6 @@ namespace OutdoorPower
 
         /// <summary>The mower this client's player is pushing.</summary>
         EntityLawnMower MyMower => Me == null ? null : EntityLawnMower.PushedBy(Me);
-
-        bool ToggleEngine()
-        {
-            if (HeldBy(Me) == null && MyMower == null) return false;
-            sys.Send(new EngineKeyMsg());
-            return true;
-        }
 
         void Input()
         {
@@ -110,7 +99,8 @@ namespace OutdoorPower
                 handled = EnumHandling.PreventDefault;
                 return;
             }
-            if (!on || action != EnumEntityAction.InWorldLeftMouseDown && action != EnumEntityAction.InWorldRightMouseDown || MyMower == null) return;
+            // LeftMouseDown, RightMouseDown: what makes an empty hand punch or reach out
+            if (!on || action is not (EnumEntityAction.InWorldLeftMouseDown or EnumEntityAction.InWorldRightMouseDown or EnumEntityAction.LeftMouseDown or EnumEntityAction.RightMouseDown) || MyMower == null) return;
             handled = EnumHandling.PreventDefault;   // both hands are on the bar
             if (action == EnumEntityAction.InWorldRightMouseDown) sys.Send(new ReleaseMowerMsg());
         }
@@ -165,10 +155,6 @@ namespace OutdoorPower
                 ToolFrame f = v.View.Frame;
                 f.Shake *= sys.ClientConfig.Vibration;
                 f.Kick *= sys.ClientConfig.Vibration;
-                // fitting a part: the old one comes off, for a while there is none, then the new one is on
-                v.Servicing = tool.IsServicing(e, e == Me) ? v.Servicing + dt : 0;
-                float part = v.Servicing / ItemPowerTool.ServiceSeconds;
-                f.Worn = part > 0.7f ? false : part > 0.35f || tool.IsDull(stack);
                 ToolFrame.Store(stack, f);
                 if (e == Me) Shake(dt, v.View);
                 if (debris && v.View.Running) Show(e, tool, v.View, look);
@@ -241,7 +227,7 @@ namespace OutdoorPower
             switch (block.BlockMaterial)
             {
                 case EnumBlockMaterial.Stone or EnumBlockMaterial.Ore or EnumBlockMaterial.Metal or EnumBlockMaterial.Brick or EnumBlockMaterial.Ceramic:
-                    if (!tool.IsDull(e.RightHandItemSlot.Itemstack)) Debris.Sparks(capi, hit, back);
+                    Debris.Sparks(capi, hit, back);
                     break;
                 case EnumBlockMaterial.Wood when tool.Spec.IsSaw && view.State == EngineState.Cut:
                     Debris.Chips(capi, hit, back, 1.8f, 1);

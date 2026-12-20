@@ -15,10 +15,13 @@ namespace OutdoorPower
         /// <summary>Shared by all mowers of this colour (client).</summary>
         public ToolMeshes Meshes { get; private set; }
 
+        ToolSpec spec;
+
         public override void OnLoaded(ICoreAPI api)
         {
             base.OnLoaded(api);
-            if (api is ICoreClientAPI capi) Meshes = new ToolMeshes(capi, this, ToolSpec.Of(this).Model);
+            spec = ToolSpec.Of(this);
+            if (api is ICoreClientAPI capi) Meshes = new ToolMeshes(capi, this, spec.Model);
         }
 
         public override void OnUnloaded(ICoreAPI api)
@@ -61,8 +64,16 @@ namespace OutdoorPower
             slot.MarkDirty();
         }
 
-        // only the blade wears, under the parked mower
-        public override void DamageItem(IWorldAccessor world, Entity byEntity, ItemSlot itemslot, int amount = 1, bool destroyOnZeroDurability = true) { }
+        public override bool MatchesForCrafting(ItemStack inputStack, IRecipeBase recipe, IRecipeIngredient ingredient) =>
+            GridRepair.Wanted(inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
+
+        public override void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
+        {
+            if (!GridRepair.Apply(allInputSlots, outputSlot, byRecipe, spec.RepairShare)) base.OnCreatedByCrafting(allInputSlots, outputSlot, byRecipe);
+        }
+
+        public override bool ConsumeCraftingIngredients(ItemSlot[] slots, ItemSlot outputSlot, IRecipeBase matchingRecipe) =>
+            GridRepair.Consume(slots, matchingRecipe, spec.RepairShare) || base.ConsumeCraftingIngredients(slots, outputSlot, matchingRecipe);
 
         public override WorldInteraction[] GetHeldInteractionHelp(ItemSlot inSlot) =>
             new WorldInteraction[] { new() { ActionLangCode = "heldhelp-place", MouseButton = EnumMouseButton.Right } }.Append(base.GetHeldInteractionHelp(inSlot));

@@ -36,16 +36,16 @@
 			"base": "outdoorpower:item/mower-paint-{color}"
 		}
 	},
-	"durability": 900,
+	"durability": 4000,
 	"maxstacksize": 1,
 	"materialDensity": 1200,
 	"attributes": {
 		"ope": {
 			"Kind": "Mower",
 			"Model": "mower",
-			"Part": "outdoorpower:mowerblade",
 			"CutRadius": 0.95,
-			"DropShare": 1
+			"DropShare": 1,
+			"RepairShare": 0.34
 		},
 		"rotateWhenFalling": false,
 		"handbook": {

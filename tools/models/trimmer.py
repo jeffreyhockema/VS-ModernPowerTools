@@ -270,10 +270,6 @@ def spin(v):
     blur(g0)
     for k in range(1, 4):
         H.turned(v.group(f"Spin{k}", H.o), g0.parts, 45 * k, f"s{k}")
-    worn = v.group("SpinWorn", H.o)        # the line is used up: two frayed stubs
-    spool_head(worn)
-    stub = S.bent(worn, [H(2.4), H(2.9, -.1), H(3.2, -.35, .12)], .27, S.LINE, name="line")
-    H.turned(worn, stub, 180, "l")
 
 
 def blur(g):
@@ -297,4 +293,4 @@ def build():
     anchors = dict(gripR=W(-1.8), gripL=gl, gripRdir=(-1, 0, 0), gripLdir=(0, 0, -1), cut=H.o, cutRadius=CUTR, cutNormal=H.U,
                    exhaust=W(4.6, -.2, -3.9), exhaustDir=v3((-.9, -.3, -.32)) / np.linalg.norm((-.9, -.3, -.32)), cord=seat, cordEnd=end)
     return [(v, dict(ground=False, dirt=.12, density=4, anchors=anchors,
-                     variants={"Spin": ["SpinIdle", "Spin0", "Spin1", "Spin2", "Spin3", "SpinWorn"], "Cord": S.CORD}))]
+                     variants={"Spin": ["SpinIdle", "Spin0", "Spin1", "Spin2", "Spin3"], "Cord": S.CORD}))]

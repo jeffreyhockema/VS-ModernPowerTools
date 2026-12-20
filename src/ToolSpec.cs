@@ -13,8 +13,8 @@ namespace OutdoorPower
         public string Kind = "Chainsaw";
         /// <summary>Anchor file, sound folder and pose set of the tool.</summary>
         public string Model = "chainsaw";
-        /// <summary>The wear part: item that restores the tool's durability.</summary>
-        public string Part = "";
+        /// <summary>Share of its durability the tool gets back for one lot of material in the crafting grid.</summary>
+        public float RepairShare = 0.25f;
         /// <summary>How far the tool reaches from the eyes, blocks.</summary>
         public float Reach = 4.5f;
         /// <summary>Saws: seconds for a single log. Trimmers: seconds per plant.</summary>
@@ -42,7 +42,11 @@ namespace OutdoorPower
     public static class EngineSync
     {
         public const string Key = "opeEngine";
-        public static EngineState State(int v) => (EngineState)(v & 7);
+        /// <summary>Cutting through a standing tree: as <see cref="EngineState.Cut"/>, but the saw is held level.</summary>
+        const int Fell = 6;
+        public static EngineState State(int v) => (v & 7) == Fell ? EngineState.Cut : (EngineState)(v & 7);
+        public static bool Felling(int v) => (v & 7) == Fell;
+        public static int WithFelling(int v) => State(v) == EngineState.Cut ? v & ~7 | Fell : v;
         public static int Pulls(int v) => v >> 3;
         public static int Pack(EngineState s, int pulls) => (int)s | (pulls & 0xffff) << 3;
     }

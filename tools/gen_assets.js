@@ -11,40 +11,28 @@ const write = (file, o) => { const f = path.join(A, file); fs.mkdirSync(path.dir
 const has = id => fs.existsSync(path.join(A, 'shapes/item', id + '.json'));
 
 // ---------------------------------------------------------------- the machines
-const PART = p => 'outdoorpower:' + p;
 const TOOLS = {
   chainsaw: {
-    tool: 'Axe', durability: 900, rack: 0.34, gui: { tiltX: 14, tiltY: 152, tiltZ: -30, fill: 0.93 },
-    ope: { Kind: 'Chainsaw', Model: 'chainsaw', Part: PART('sawchain'), Reach: 4.3, CutSeconds: 0.45 },
-    modes: ['fell', 'log', 'firewood'], weight: 1200,
+    tool: 'Axe', durability: 3000, rack: 0.34, gui: { tiltX: 14, tiltY: 152, tiltZ: -30, fill: 0.93 },
+    ope: { Kind: 'Chainsaw', Model: 'chainsaw', Reach: 4.3, CutSeconds: 0.45, RepairShare: 0.34 },
   },
   polesaw: {
-    tool: 'Axe', durability: 600, rack: 0.25, gui: { tiltX: 8, tiltY: 180, tiltZ: -45, fill: 0.94 },
-    ope: { Kind: 'PoleSaw', Model: 'polesaw', Part: PART('sawchain'), Reach: 7.5, CutSeconds: 0.7 },
-    modes: ['prune', 'fell'], weight: 1300,
+    tool: 'Axe', lean: 12, durability: 2000, rack: 0.25, gui: { tiltX: 8, tiltY: 180, tiltZ: -45, fill: 0.94 },
+    ope: { Kind: 'PoleSaw', Model: 'polesaw', Reach: 7.5, CutSeconds: 0.7, RepairShare: 0.5 },
   },
   trimmer: {
-    tool: 'Scythe', durability: 500, rack: 0.27, gui: { tiltX: 10, tiltY: 168, tiltZ: 42, fill: 0.94 },
-    ope: { Kind: 'Trimmer', Model: 'trimmer', Part: PART('trimmerline'), Reach: 3.6, CutSeconds: 0.09, CutRadius: 1.35, DropShare: 0.6 },
-    modes: ['trim', 'clear'], weight: 900,
+    tool: 'Scythe', lean: 12, durability: 3000, rack: 0.27, gui: { tiltX: 10, tiltY: 168, tiltZ: 42, fill: 0.94 },
+    ope: { Kind: 'Trimmer', Model: 'trimmer', Reach: 3.6, CutSeconds: 0.09, CutRadius: 1.35, DropShare: 0.6, RepairShare: 0.5 },
   },
   brushcutter: {
-    tool: 'Scythe', durability: 1200, rack: 0.27, gui: { tiltX: 12, tiltY: 160, tiltZ: 42, fill: 0.92 },
-    ope: { Kind: 'BrushCutter', Model: 'brushcutter', Part: PART('cutterblade'), Reach: 4, CutSeconds: 0.07, CutRadius: 1.75, DropShare: 1 },
-    modes: ['trim', 'clear'], weight: 1500,
+    tool: 'Scythe', lean: 12, durability: 4000, rack: 0.27, gui: { tiltX: 12, tiltY: 160, tiltZ: 42, fill: 0.92 },
+    ope: { Kind: 'BrushCutter', Model: 'brushcutter', Reach: 4, CutSeconds: 0.07, CutRadius: 1.75, DropShare: 1, RepairShare: 0.5 },
   },
 };
 const MOWER = {
-  durability: 900, gui: { tiltX: 22, tiltY: 40, tiltZ: 0, fill: 0.95 },
-  ope: { Kind: 'Mower', Model: 'mower', Part: PART('mowerblade'), CutRadius: 0.95, DropShare: 1 },
+  durability: 4000, gui: { tiltX: 22, tiltY: 40, tiltZ: 0, fill: 0.95 },
+  ope: { Kind: 'Mower', Model: 'mower', CutRadius: 0.95, DropShare: 1, RepairShare: 0.34 },
 };
-const PARTS = {
-  sawchain: { gui: { tiltX: 62, tiltY: 0, tiltZ: 0, fill: 0.92 }, stack: 8 },
-  trimmerline: { gui: { tiltX: 38, tiltY: 30, tiltZ: 0, fill: 0.92 }, stack: 8 },
-  cutterblade: { gui: { tiltX: 58, tiltY: 20, tiltZ: 0, fill: 0.96 }, stack: 8 },
-  mowerblade: { gui: { tiltX: 50, tiltY: 35, tiltZ: 0, fill: 0.95 }, stack: 8 },
-};
-
 // ---------------------------------------------------------------- models
 function variants(id) {
   const f = path.join(A, 'config/anchors', id + '.json');
@@ -91,6 +79,15 @@ function onGround(id, scale) {
   const low = turn(p)[1], mid = turn([c[0], c[1]])[0];
   return { translation: { x: r3((0.5 - mid) * scale), y: r3(-low * scale), z: r3((0.5 - c[2]) * scale) }, rotation: { x: 0, y: 0, z: r3(a / E.D2R) }, origin: { x: 0.5, y: 0, z: 0.5 }, scale };
 }
+/** Standing on its engine against the wall at z = 1, deg from upright: the cutting head up, the underside to the wall. */
+function leaning(id, scale, deg) {
+  const M = E.M, c = centre(id), a = deg * E.D2R, up = [0, Math.cos(a), Math.sin(a)], wall = [0, -Math.sin(a), Math.cos(a)];
+  const rot = [-up[0], -up[1], -up[2], 0, -wall[0], -wall[1], -wall[2], 0, 1, 0, 0, 0, 0, 0, 0, 1];   // columns: where x, y, z go
+  let low = 1e9, back = -1e9;
+  for (const t of mesh(id)) for (const p of t.p) { const q = M.pt(rot, p.map((v, i) => (v - c[i]) * scale)); low = Math.min(low, q[1]); back = Math.max(back, q[2]); }
+  const e = SV.eulerXYZ(rot);
+  return { translation: { x: r3(0.5 - c[0]), y: r3(-low - c[1]), z: r3(1 - back - c[2]) }, rotation: { x: r3(e[0]), y: r3(e[1]), z: r3(e[2]) }, origin: { x: r3(c[0]), y: r3(c[1]), z: r3(c[2]) }, scale };
+}
 /** What BlockEntityToolrack does to a tool's mesh after its own transform, for a slot of a rack with that side (turn 0-3: east north west south). */
 function rackSlot(slot, turn) {
   const M = E.M, ccw = (turn + 1) % 4, about = (m, f) => M.T(f(M.T(m, 0.5, 0.5, 0.5)), -0.5, -0.5, -0.5), q = Math.PI / 2;
@@ -121,12 +118,14 @@ for (const [id, t] of Object.entries(TOOLS)) {
     shape: { base: 'outdoorpower:item/' + id, ignoreElements: ignore(id) }, textures: paintTex(id),
     tool: t.tool, durability: t.durability, maxstacksize: 1, materialDensity: 2400,
     attributes: {
-      ope: t.ope, modes: t.modes, heldItemPitchFollow: 0.75, rotateWhenFalling: false,
+      ope: t.ope, heldItemPitchFollow: 0.75, rotateWhenFalling: false,
       handbook: { groupBy: [id + '-*'] },
-      groundStorageTransform: onGround(id, 0.6),
+      groundStorageTransform: t.lean ? leaning(id, id === 'polesaw' ? 0.57 : 0.6, t.lean) : onGround(id, 0.6),
       toolrackTransform: racked(id, t.rack),
     },
-    behaviors: [{ name: 'GroundStorable', properties: { layout: 'SingleCenter', ctrlKey: true, selectionBox: { x1: 0, y1: 0, z1: 0.2, x2: 1, y2: 0.3, z2: 0.8 }, collisionBox: { x1: 0, y1: 0, z1: 0, x2: 0, y2: 0, z2: 0 } } }],
+    behaviors: [{ name: 'GroundStorable', properties: Object.assign(t.lean
+      ? { layout: 'WallHalves', wallOffY: 2, selectionBox: { x1: 0, y1: 0, z1: 0, x2: 1, y2: 0.1, z2: 1 } }
+      : { layout: 'SingleCenter', selectionBox: { x1: 0, y1: 0, z1: 0.2, x2: 1, y2: 0.3, z2: 0.8 } }, { collisionBox: { x1: 0, y1: 0, z1: 0, x2: 0, y2: 0, z2: 0 } }) }],
     creativeinventory: creative,
     guiTransform: gui(id, t.gui), tpHandTransform: HAND[id], groundTransform: dropped(id, 2.4),
   });
@@ -167,22 +166,8 @@ if (has('mower')) {
   });
 }
 
-for (const [id, p] of Object.entries(PARTS)) {
-  if (!has(id)) { console.log('skipped ' + id); continue; }
-  const c = centre(id);
-  write(`itemtypes/${id}.json`, {
-    code: id, shape: { base: 'outdoorpower:item/' + id }, textures: { base: { base: `outdoorpower:item/${id}-base` } },
-    maxstacksize: p.stack, materialDensity: 4000, creativeinventory: { general: ['*'], items: ['*'], outdoorpower: ['*'] },
-    attributes: { displaycaseable: true, shelvable: true, onDisplayTransform: Object.assign(onGround(id, 0.5), {}), onshelfTransform: onGround(id, 0.5), handbook: { groupBy: [] } },
-    behaviors: [{ name: 'GroundStorable', properties: { layout: 'Quadrants', ctrlKey: true, selectionBox: { x1: 0, y1: 0, z1: 0, x2: 1, y2: 0.1, z2: 1 }, collisionBox: { x1: 0, y1: 0, z1: 0, x2: 0, y2: 0, z2: 0 } } }],
-    guiTransform: gui(id, p.gui), groundTransform: dropped(id, 3),
-    tpHandTransform: { translation: { x: -0.85, y: -0.65, z: -0.55 }, rotation: { x: 20, y: 60, z: -70 }, origin: { x: r3(c[0]), y: r3(c[1]), z: r3(c[2]) }, scale: 0.55 },
-  });
-}
-
 // ---------------------------------------------------------------- recipes
 const G = (code, quantity) => Object.assign({ type: 'item', code: 'game:' + code }, quantity ? { quantity } : {});
-const O = (code) => ({ type: 'item', code: 'outdoorpower:' + code });
 /** One recipe per leather: dyed leather picks the paint, plain leather makes the red one. */
 function painted(file, pattern, ingredients, out) {
   const [w, h] = [pattern.split(',')[0].length, pattern.split(',').length];
@@ -192,24 +177,23 @@ function painted(file, pattern, ingredients, out) {
     rec({ type: 'item', code: 'game:leather-normal-plain' }, 'red'),
   ]);
 }
-painted('chainsaw', '_LS,CGS,_SS', { S: G('metalplate-steel'), G: G('gear-temporal'), C: O('sawchain') }, 'chainsaw');
-painted('polesaw', 'C_L,RRG,__S', { S: G('metalplate-steel'), G: G('gear-temporal'), C: O('sawchain'), R: G('rod-steel') }, 'polesaw');
-painted('trimmer', '__L,RRG,T_P', { P: G('metalplate-iron'), G: G('gear-temporal'), T: O('trimmerline'), R: G('rod-iron') }, 'trimmer');
-painted('brushcutter', '_RL,RRG,B_S', { S: G('metalplate-steel'), G: G('gear-temporal'), B: O('cutterblade'), R: G('rod-steel') }, 'brushcutter');
-painted('lawnmower', '_LR,PGR,PBP', { P: G('metalplate-iron'), G: G('gear-temporal'), B: O('mowerblade'), R: G('rod-iron') }, 'lawnmower');
+painted('chainsaw', '_LS,CGS,_SS', { S: G('metalplate-steel'), G: G('gear-temporal'), C: G('metalchain-steel') }, 'chainsaw');
+painted('polesaw', 'C_L,RRG,__S', { S: G('metalplate-steel'), G: G('gear-temporal'), C: G('metalchain-steel'), R: G('rod-steel') }, 'polesaw');
+painted('trimmer', '__L,RRG,T_P', { P: G('metalplate-iron'), G: G('gear-temporal'), T: G('flaxtwine', 4), R: G('rod-iron') }, 'trimmer');
+painted('brushcutter', '_RL,RRG,S_S', { S: G('metalplate-steel'), G: G('gear-temporal'), R: G('rod-steel') }, 'brushcutter');
+painted('lawnmower', '_LR,PGR,PPP', { P: G('metalplate-iron'), G: G('gear-temporal'), R: G('rod-iron') }, 'lawnmower');
 
-const tool = (tag, cost) => ({ type: 'item', tags: ['tool-' + tag], isTool: true, toolDurabilityCost: cost });
-write('recipes/grid/parts.json', [
-  { ingredientPattern: 'CBH', ingredients: { C: G('metalchain-steel'), B: G('metalbit-steel', 2), H: tool('hammer', 4) }, width: 3, height: 1, output: Object.assign(O('sawchain'), { quantity: 2 }) },
-  { ingredientPattern: 'TW', ingredients: { T: G('flaxtwine', 6), W: G('beeswax') }, width: 2, height: 1, output: Object.assign(O('trimmerline'), { quantity: 2 }) },
-  { ingredientPattern: 'PCH', ingredients: { P: G('metalplate-steel'), C: tool('chisel', 12), H: tool('hammer', 12) }, width: 3, height: 1, output: Object.assign(O('cutterblade'), { quantity: 2 }) },
-  { ingredientPattern: 'PCH', ingredients: { P: G('metalplate-iron'), C: tool('chisel', 12), H: tool('hammer', 12) }, width: 3, height: 1, output: Object.assign(O('mowerblade'), { quantity: 2 }) },
-]);
+// repair as with armor (GridRepair.cs): one plate per RepairShare of the durability; the attributes and the paint stay
+const MATERIAL = { chainsaw: 'steel', polesaw: 'steel', trimmer: 'iron', brushcutter: 'steel', lawnmower: 'iron' };
+write('recipes/grid/repair.json', Object.entries(MATERIAL).map(([id, metal]) => ({
+  ingredientPattern: 'TP', recipeGroup: 2, ingredients: { T: { type: 'item', code: `outdoorpower:${id}-*`, name: 'color' }, P: G('metalplate-' + metal) }, width: 2, height: 1,
+  shapeless: true, copyAttributesFrom: 'T', averageDurability: false, name: id + ' repair', output: { type: 'item', code: `outdoorpower:${id}-{color}` },
+})));
 
 // ---------------------------------------------------------------- icon sheet
 const si = process.argv.indexOf('--sheet');
 if (si > 0) {
-  const all = [...Object.keys(TOOLS), 'mower', ...Object.keys(PARTS)].filter(id => meshes[id]);
+  const all = [...Object.keys(TOOLS), 'mower'].filter(id => meshes[id]);
   const K = 4, S = 48 * K, cv = new E.Canvas(S * 5 + 10, S * 2 + 10);
   for (let y = 0; y < cv.h; y++) for (let x = 0; x < cv.w; x++) cv.px(x, y, (Math.floor(x / S) + Math.floor(y / S)) & 1 ? [78, 66, 54] : [92, 78, 64]);
   all.forEach((id, i) => {

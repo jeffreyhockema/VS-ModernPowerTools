@@ -11,17 +11,13 @@ namespace OutdoorPower
     [ProtoContract(ImplicitFields = ImplicitFields.AllPublic)]
     public class ThrottleMsg { public bool On; }
 
-    /// <summary>Client: the engine key.</summary>
-    [ProtoContract(ImplicitFields = ImplicitFields.AllPublic)]
-    public class EngineKeyMsg { }
-
     /// <summary>Client: let go of the mower.</summary>
     [ProtoContract(ImplicitFields = ImplicitFields.AllPublic)]
     public class ReleaseMowerMsg { }
 
     public class OutdoorPowerSystem : ModSystem
     {
-        public const string ModId = "outdoorpower", EngineHotkey = "opeengine";
+        public const string ModId = "outdoorpower";
         const string ServerFile = "outdoorpower.json", ClientFile = "outdoorpower-client.json";
 
         /// <summary>The server's settings (on a client: as received on join).</summary>
@@ -46,7 +42,6 @@ namespace OutdoorPower
             api.Network.RegisterChannel(ModId)
                 .RegisterMessageType<OpeConfig>()
                 .RegisterMessageType<ThrottleMsg>()
-                .RegisterMessageType<EngineKeyMsg>()
                 .RegisterMessageType<ReleaseMowerMsg>();
         }
 
@@ -80,11 +75,6 @@ namespace OutdoorPower
                 if (mower != null) mower.Throttle = msg.On;
                 if (Session(player) is { } s) s.Throttle = msg.On && mower == null;
             });
-            channel.SetMessageHandler<EngineKeyMsg>((player, _) =>
-            {
-                if (Pushing(player) is { } mower) mower.ToggleEngine();
-                else Session(player)?.ToggleEngine();
-            });
             channel.SetMessageHandler<ReleaseMowerMsg>((player, _) => Pushing(player)?.Release());
             api.Event.PlayerNowPlaying += player =>
             {
@@ -112,12 +102,6 @@ namespace OutdoorPower
             if (player?.Entity == null) return null;
             if (!sessions.TryGetValue(player.PlayerUID, out ToolSession s)) sessions[player.PlayerUID] = s = new ToolSession(this, sapi, player);
             return s;
-        }
-
-        /// <summary>Servicing happens with the engine off.</summary>
-        public void StopEngine(IPlayer player)
-        {
-            if (sapi != null && sessions.TryGetValue(player.PlayerUID, out ToolSession s)) s.Stop();
         }
 
         // ---- client

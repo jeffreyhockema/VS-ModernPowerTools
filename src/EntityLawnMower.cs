@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Text;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -35,7 +34,7 @@ namespace OutdoorPower
         /// <summary>The operator holds the left mouse button: pull the cord.</summary>
         public bool Throttle;
         float wearDue, saveIn, stoneIn, idleCut;
-        bool warnedFull, warnedDull;
+        bool warnedFull;
 
         public override bool IsInteractable => true;
         public override double SwimmingOffsetY => 0.2;
@@ -58,11 +57,9 @@ namespace OutdoorPower
 
         /// <summary>The item this mower is picked up as (same code as the entity).</summary>
         public Item ItemType => World.GetItem(Code);
-        public int BladeMax => ItemType?.Durability ?? 1;
-        public int Blade { get => WatchedAttributes.GetInt("opeBlade", BladeMax); set => WatchedAttributes.SetInt("opeBlade", Math.Max(0, value)); }
+        public int MaxDurability => ItemType?.Durability ?? 1;
+        public int Durability { get => WatchedAttributes.GetInt("opeDurability", MaxDurability); set => WatchedAttributes.SetInt("opeDurability", Math.Max(0, value)); }
         public int Bag { get => WatchedAttributes.GetInt("opeBag"); set => WatchedAttributes.SetInt("opeBag", Math.Max(0, value)); }
-        /// <summary>Cutting height: false mows down to the stubble, true leaves a short lawn.</summary>
-        public bool CutsHigh { get => WatchedAttributes.GetBool("opeHigh"); set => WatchedAttributes.SetBool("opeHigh", value); }
         /// <summary>The synced engine state, see <see cref="EngineSync"/>.</summary>
         public int EngineValue => WatchedAttributes.GetInt(EngineSync.Key);
 
@@ -94,7 +91,7 @@ namespace OutdoorPower
             e.Stats.Set("walkspeed", StatCode, -sys.Config.MowerSlowdown * 0.4f, false);
             Pose(e, true, false);
             Throttle = false;
-            warnedFull = warnedDull = false;
+            warnedFull = false;
             Pos.Motion.Set(0, 0, 0);
         }
 
@@ -130,12 +127,6 @@ namespace OutdoorPower
             }
             Play(PullPose, pushing && pulling);
             Play(PushPose, pushing && !pulling);
-        }
-
-        public void ToggleEngine()
-        {
-            if (engine.Running) engine.Stop(Now);
-            else Pull();
         }
 
         bool Creative => Pusher?.Player?.WorldData.CurrentGameMode == EnumGameMode.Creative;
@@ -254,8 +245,19 @@ namespace OutdoorPower
         {
             int wear = (int)wearDue;
             if (wear <= 0) return;
-            Blade -= wear;
             wearDue -= wear;
+            Durability -= wear;
+            if (Durability == 0) Break();
+        }
+
+        /// <summary>Worn out, as an axe breaks; what is in the bag is left behind.</summary>
+        void Break()
+        {
+            if (!Alive) return;
+            World.PlaySoundAt(new AssetLocation("sounds/effect/toolbreak"), this, null, true, 24);
+            Item grass = World.GetItem(new AssetLocation("drygrass"));
+            for (int n = Bag; grass != null && n > 0; n -= grass.MaxStackSize) World.SpawnItemEntity(new ItemStack(grass, Math.Min(n, grass.MaxStackSize)), Pos.XYZ.Add(0, 0.5, 0));
+            Die(EnumDespawnReason.Removed);
         }
 
         /// <summary>Cuts what is under the deck. True while there is something to cut.</summary>
@@ -264,7 +266,7 @@ namespace OutdoorPower
             stoneIn -= dt;
             IBlockAccessor ba = World.BlockAccessor;
             int bx = (int)Math.Floor(Pos.X), by = (int)Math.Floor(Pos.Y + 0.05), bz = (int)Math.Floor(Pos.Z);
-            bool cut = false, dull = !Creative && Blade - wearDue <= 0;
+            bool cut = false;
             var pos = new BlockPos(Pos.Dimension);
             for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) for (int y = -1; y <= 1; y++)
             {
@@ -276,19 +278,13 @@ namespace OutdoorPower
                 if (y == 0 && IsLooseStone(block)) { Clang(); continue; }
                 bool grass = Plants.IsGrass(block), leaves = block.Code.PathStartsWith("fallenleaves");
                 if (!grass && !leaves) continue;
-                if (dull)
-                {
-                    if (!warnedDull) Tell("error-dull-mower");
-                    warnedDull = true;
-                    return false;
-                }
                 if (World.Claims.TestAccess(e.Player, pos, EnumBlockAccessFlags.BuildOrBreak) != EnumWorldAccessResponse.Granted) continue;
                 if (leaves) ba.SetBlock(0, pos);
-                else if (!Plants.Mow(World, pos, block, CutsHigh ? "short" : "eaten")) continue;
+                else if (!Plants.Mow(World, pos, block, "eaten")) continue;
                 cut = true;
                 if (Creative) continue;
                 wearDue += 0.5f * sys.Config.Wear;
-                if (!grass || World.Rand.NextDouble() >= (CutsHigh ? 0.5 : 1) * Spec.DropShare) continue;
+                if (!grass || World.Rand.NextDouble() >= Spec.DropShare) continue;
                 if (Bag < sys.Config.BagCapacity) Bag++;
                 else if (!warnedFull)
                 {
@@ -327,31 +323,16 @@ namespace OutdoorPower
             if (Api.Side != EnumAppSide.Server || Pusher != null || player is not IServerPlayer sp) return;
             if (World.Claims.TestAccess(player, Pos.AsBlockPos, EnumBlockAccessFlags.Use) != EnumWorldAccessResponse.Granted) return;
 
-            ItemStack held = slot?.Itemstack;
-            if (held == null)
+            if (slot?.Itemstack == null)
             {
                 if (byEntity.Controls.ShiftKey)
                 {
                     if (Bag > 0) EmptyBag(player);
                     else PickUp(player);
                 }
-                else if (byEntity.Controls.CtrlKey)
-                {
-                    CutsHigh = !CutsHigh;
-                    World.PlaySoundAt(new AssetLocation("sounds/effect/woodswitch"), this, null, true, 12);
-                }
                 else Grab(sp);
-                return;
             }
-            void Error(string code) => sp.SendIngameError("ope-" + code, Lang.GetL(sp.LanguageCode, "outdoorpower:" + code));
-            if (!string.IsNullOrEmpty(Spec.Part) && held.Collectible.Code.Equals(new AssetLocation(Spec.Part)))
-            {
-                if (Blade >= BladeMax) { Error("error-partfresh"); return; }
-                Blade = BladeMax;
-                slot.TakeOut(1);
-                slot.MarkDirty();
-                World.PlaySoundAt(new AssetLocation("outdoorpower", "sounds/common/service"), this, null, true, 12);
-            }
+            else sp.SendIngameError("ope-hands", Lang.GetL(sp.LanguageCode, "outdoorpower:error-hands"));
         }
 
         void Give(IPlayer player, ItemStack stack)
@@ -372,18 +353,13 @@ namespace OutdoorPower
         {
             if (World.Claims.TestAccess(player, Pos.AsBlockPos, EnumBlockAccessFlags.BuildOrBreak) != EnumWorldAccessResponse.Granted) return;
             var stack = new ItemStack(ItemType);
-            stack.Attributes.SetInt("durability", Blade);
-            if (CutsHigh) stack.Attributes.SetBool("opeHigh", true);
+            stack.Attributes.SetInt("durability", Durability);
             Die(EnumDespawnReason.PickedUp);
             Give(player, stack);
         }
 
-        /// <summary>Takes over blade and cutting height of the item it was set down from.</summary>
-        public void FromStack(ItemStack stack)
-        {
-            Blade = stack.Attributes.GetInt("durability", BladeMax);
-            CutsHigh = stack.Attributes.GetBool("opeHigh");
-        }
+        /// <summary>Takes over the wear of the item it was set down from.</summary>
+        public void FromStack(ItemStack stack) => Durability = stack.Attributes.GetInt("durability", MaxDurability);
 
         public override bool ReceiveDamage(DamageSource damageSource, float damage) => false;
 
@@ -406,9 +382,8 @@ namespace OutdoorPower
         public override string GetInfoText()
         {
             var s = new StringBuilder();
-            s.AppendLine(Lang.Get("outdoorpower:info-blade", (int)Math.Ceiling(100.0 * Blade / Math.Max(1, BladeMax))));
+            s.AppendLine(Lang.Get("Durability: {0} / {1}", Durability, MaxDurability));
             s.AppendLine(Lang.Get("outdoorpower:info-bag", Bag, sys?.Config.BagCapacity ?? 0));
-            s.AppendLine(Lang.Get("outdoorpower:mower-height-" + (CutsHigh ? "high" : "low")));
             return s.ToString();
         }
 
@@ -419,19 +394,14 @@ namespace OutdoorPower
                 return new WorldInteraction[]
                 {
                     new() { ActionLangCode = d + "mowerhelp-start", MouseButton = EnumMouseButton.Left },
-                    new() { ActionLangCode = d + "mowerhelp-stop", HotKeyCode = OutdoorPowerSystem.EngineHotkey, MouseButton = EnumMouseButton.None },
                     new() { ActionLangCode = d + "mowerhelp-release", MouseButton = EnumMouseButton.Right },
                 };
             if (Pusher != null) return Array.Empty<WorldInteraction>();
-            Item part = string.IsNullOrEmpty(Spec.Part) ? null : world.GetItem(new AssetLocation(Spec.Part));
-            var help = new List<WorldInteraction>
+            return new WorldInteraction[]
             {
                 new() { ActionLangCode = d + "mowerhelp-grab", MouseButton = EnumMouseButton.Right, RequireFreeHand = true },
-                new() { ActionLangCode = d + "mowerhelp-height", HotKeyCode = "ctrl", MouseButton = EnumMouseButton.Right, RequireFreeHand = true },
                 new() { ActionLangCode = d + (Bag > 0 ? "mowerhelp-emptybag" : "mowerhelp-pickup"), HotKeyCode = "shift", MouseButton = EnumMouseButton.Right, RequireFreeHand = true },
             };
-            if (part != null && Blade < BladeMax) help.Add(new() { ActionLangCode = d + "mowerhelp-blade", MouseButton = EnumMouseButton.Right, Itemstacks = new[] { new ItemStack(part) } });
-            return help.ToArray();
         }
     }
 }

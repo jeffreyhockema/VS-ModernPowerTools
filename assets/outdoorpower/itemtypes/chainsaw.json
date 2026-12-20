@@ -34,22 +34,17 @@
 		}
 	},
 	"tool": "Axe",
-	"durability": 900,
+	"durability": 3000,
 	"maxstacksize": 1,
 	"materialDensity": 2400,
 	"attributes": {
 		"ope": {
 			"Kind": "Chainsaw",
 			"Model": "chainsaw",
-			"Part": "outdoorpower:sawchain",
 			"Reach": 4.3,
-			"CutSeconds": 0.45
+			"CutSeconds": 0.45,
+			"RepairShare": 0.34
 		},
-		"modes": [
-			"fell",
-			"log",
-			"firewood"
-		],
 		"heldItemPitchFollow": 0.75,
 		"rotateWhenFalling": false,
 		"handbook": {
@@ -99,7 +94,6 @@
 			"name": "GroundStorable",
 			"properties": {
 				"layout": "SingleCenter",
-				"ctrlKey": true,
 				"selectionBox": {
 					"x1": 0,
 					"y1": 0,

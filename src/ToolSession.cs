@@ -24,7 +24,6 @@ namespace OutdoorPower
         BlockPos cutting;
         float progress, needed;
         Stack<BlockPos> tree;
-        bool warnedDull;
 
         public ToolSession(OutdoorPowerSystem sys, ICoreServerAPI sapi, IServerPlayer player)
         {
@@ -35,15 +34,6 @@ namespace OutdoorPower
 
         double Now => sapi.World.ElapsedMilliseconds / 1000.0;
         bool Creative => player.WorldData.CurrentGameMode == EnumGameMode.Creative;
-
-        /// <summary>The engine key: start a stopped engine, stop a running one.</summary>
-        public void ToggleEngine()
-        {
-            if (Engine.Running) Engine.Stop(Now);
-            else if (Held(out _, out _)) Pull();
-        }
-
-        public void Stop() => Engine.Stop(Now);
 
         bool Held(out ItemPowerTool tool, out ItemSlot slot)
         {
@@ -77,7 +67,6 @@ namespace OutdoorPower
                 slotNumber = number;
                 itemId = slot.Itemstack.Id;
                 wearDue = 0;
-                warnedDull = false;
                 Forget();
             }
 
@@ -101,7 +90,7 @@ namespace OutdoorPower
 
         void Sync(EntityPlayer entity)
         {
-            int v = Engine.Sync;
+            int v = tree != null ? EngineSync.WithFelling(Engine.Sync) : Engine.Sync;
             if (entity.WatchedAttributes.GetInt(EngineSync.Key) != v) entity.WatchedAttributes.SetInt(EngineSync.Key, v);
         }
 
@@ -112,7 +101,6 @@ namespace OutdoorPower
             saveIn -= dt;
             int wear = (int)wearDue;
             if (wear < 1) return;
-            // the last bit of a part is booked at once, so that it goes when it goes
             if (saveIn > 0 && Engine.Running && tool.GetRemainingDurability(slot.Itemstack) > wear) return;
             saveIn = 1;
             wearDue -= wear;
@@ -133,10 +121,6 @@ namespace OutdoorPower
         bool Cut(float dt, ItemPowerTool tool, ItemSlot slot, EntityPlayer entity)
         {
             ToolSpec spec = tool.Spec;
-            bool dull = !Creative && (tool.IsDull(slot.Itemstack) || tool.GetRemainingDurability(slot.Itemstack) <= wearDue);
-            if (dull && !warnedDull) { Tell("error-dull-" + spec.Model); warnedDull = true; }
-            else if (!dull) warnedDull = false;
-            if (dull) { Forget(); return false; }   // nothing left that could cut
 
             BlockSelection bsel = null;
             EntitySelection esel = null;
@@ -145,8 +129,8 @@ namespace OutdoorPower
                 (pos, block) => block.Id != 0 && !block.ForFluidsLayer, e => e.EntityId != entity.EntityId && e.IsInteractable && e.Alive);
 
             bool hurt = HurtCreature(dt, esel, entity, spec);
-            if (!spec.IsSaw) return CutPlants(dt, tool, slot, bsel) || hurt;
-            return (bsel != null && esel == null && Saw(dt, tool, slot, bsel)) || hurt;
+            if (!spec.IsSaw) return CutPlants(dt, tool, bsel) || hurt;
+            return (bsel != null && esel == null && Saw(dt, tool, bsel)) || hurt;
         }
 
         bool HurtCreature(float dt, EntitySelection esel, EntityPlayer entity, ToolSpec spec)
@@ -173,7 +157,7 @@ namespace OutdoorPower
 
         static bool IsHard(Block b) => b.BlockMaterial is EnumBlockMaterial.Stone or EnumBlockMaterial.Ore or EnumBlockMaterial.Metal or EnumBlockMaterial.Brick or EnumBlockMaterial.Ceramic;
 
-        bool Saw(float dt, ItemPowerTool tool, ItemSlot slot, BlockSelection bsel)
+        bool Saw(float dt, ItemPowerTool tool, BlockSelection bsel)
         {
             IBlockAccessor ba = sapi.World.BlockAccessor;
             BlockPos pos = bsel.Position;
@@ -182,7 +166,7 @@ namespace OutdoorPower
             bool leaves = block.BlockMaterial is EnumBlockMaterial.Leaves or EnumBlockMaterial.Plant;
             if (!wood && !leaves)
             {
-                if (IsHard(block)) Wear(dt * 4);   // sparks (drawn by the clients) and a chain that will not last
+                if (IsHard(block)) Wear(dt * 4);   // sparks (drawn by the clients) and a chain that suffers
                 Forget();
                 return false;
             }
@@ -192,14 +176,13 @@ namespace OutdoorPower
                 return false;
             }
 
-            string mode = tool.Mode(slot.Itemstack);
             if (cutting == null || !cutting.Equals(pos) || needed <= 0)
             {
                 Forget();
                 cutting = pos.Copy();
                 needed = tool.Spec.CutSeconds * GameMath.Clamp(block.GetResistance(ba, pos) / 2.5f, 0.2f, 6f);
                 if (leaves) needed = 0.06f;
-                else if (mode == "fell" && (tree = sys.Felling.FindTree(pos, out float resistance)) != null)
+                else if (tool.Spec.ToolKind == ToolKind.Chainsaw && (tree = sys.Felling.FindTree(pos, out float resistance)) != null)
                     needed = GameMath.Min(tool.Spec.CutSeconds * (1.2f + 0.35f * resistance), tool.Spec.CutSeconds * 9);
             }
 
@@ -214,13 +197,13 @@ namespace OutdoorPower
             if (leaves) SweepLeaves(pos, tool);
             else if (tree != null)
             {
-                int logs = sys.Felling.Fell(tree, player, false, sys.Config.MaxTreeBlocks);
+                int logs = sys.Felling.Fell(tree, player, sys.Config.MaxTreeBlocks);
                 Wear(logs);
                 sapi.World.PlaySoundAt(new AssetLocation("sounds/effect/treefell"), pos.X + 0.5, pos.InternalY + 0.5, pos.Z + 0.5, null, false, 32, GameMath.Clamp(logs / 25f, 0.3f, 1f));
             }
             else
             {
-                Felling.BreakLog(sapi.World, pos, block, player, mode == "firewood");
+                ba.BreakBlock(pos, player);
                 Wear(1);
             }
             Forget();
@@ -245,15 +228,16 @@ namespace OutdoorPower
 
         readonly List<(double dist, BlockPos pos)> swath = new();
 
-        bool CutPlants(float dt, ItemPowerTool tool, ItemSlot slot, BlockSelection bsel)
+        bool CutPlants(float dt, ItemPowerTool tool, BlockSelection bsel)
         {
             if (bsel == null) return false;
             IBlockAccessor ba = sapi.World.BlockAccessor;
             if (IsHard(ba.GetBlock(bsel.Position))) Wear(dt * 1.5f);
 
             ToolSpec spec = tool.Spec;
-            CutClass cls = spec.ToolKind == ToolKind.BrushCutter ? CutClass.Brush : CutClass.Soft;
-            bool clear = tool.Mode(slot.Itemstack) == "clear";
+            // the line leaves a lawn behind, the blade bare ground
+            bool clear = spec.ToolKind == ToolKind.BrushCutter;
+            CutClass cls = clear ? CutClass.Brush : CutClass.Soft;
             Vec3d hit = bsel.Position.ToVec3d().Add(bsel.HitPosition);
 
             swath.Clear();

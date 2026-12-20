@@ -17,7 +17,8 @@ namespace ShotBot;
 ///   /shot lawn radius code [share]                puts a plant on the ground around the player (share 0..1)
 ///   /shot give code [json attributes]             puts a stack into the active hotbar slot ("none": empties it)
 ///   /shot held                                    the held stack with its attributes and the player's engine value
-///   /shot mower [dx dz yaw]                       sets a red mower down, full tank; without numbers: lists the mowers near
+///   /shot mower [dx dz yaw [color durability]]             sets a red mower down, full tank; without numbers: lists the mowers near
+///   /shot craft durability material n             repairs the held tool in the player's crafting grid
 ///   /shot count prefix radius                     counts blocks whose code starts with prefix
 ///   /shot inv prefix                              counts items in the player's inventories
 ///   /shot clear radius                            removes mowers and dropped items
@@ -112,16 +113,38 @@ public class ShotBotServerSystem : ModSystem
                 return string.Join("; ", sapi.World.GridRecipes.Where(g => g.Output?.Code?.Domain == "outdoorpower").GroupBy(g => g.Output.Code.Path).Select(g => g.Key + " " + g.Count()));
             case "store":
             {
-                // /shot store dx dz: sets the held stack down there, as ctrl + shift + right click does
+                // /shot store dx dz: sets the held stack down there, as shift + right click does
                 BlockPos g = Ground(at.X + (int)D(w[1]), at.Y - 12, at.Z + (int)D(w[2]));
                 var sel = new BlockSelection { Position = g, Face = BlockFacing.UP, HitPosition = new Vec3d(0.5, 1, 0.5) };
-                bool sh = me.Controls.ShiftKey, ct = me.Controls.CtrlKey;
-                me.Controls.ShiftKey = me.Controls.CtrlKey = true;
+                bool sh = me.Controls.ShiftKey;
+                me.Controls.ShiftKey = true;
                 EnumHandHandling hh = EnumHandHandling.NotHandled;
                 ItemSlot slot = player.InventoryManager.ActiveHotbarSlot;
                 slot.Itemstack.Collectible.OnHeldInteractStart(slot, me, sel, null, true, ref hh);
-                me.Controls.ShiftKey = sh; me.Controls.CtrlKey = ct;
+                me.Controls.ShiftKey = sh;
                 return "stored: " + hh + ", block " + ba.GetBlock(g.UpCopy()).Code;
+            }
+            case "craft":
+            {
+                // /shot craft durability material n: the held stack (with that durability) and n of the material in the player's own crafting grid; takes the result into the hand
+                IInventory grid = player.InventoryManager.GetOwnInventory("craftinggrid");
+                ItemSlot hand = player.InventoryManager.ActiveHotbarSlot;
+                ItemStack tool = hand.Itemstack;
+                if (D(w[1]) > 0) tool.Attributes.SetInt("durability", (int)D(w[1]));
+                hand.Itemstack = null;
+                grid[4].Itemstack = new ItemStack(sapi.World.GetItem(new AssetLocation(w[2])) ?? throw new Exception("no item " + w[2])).Also((int)D(w[3])); grid[4].MarkDirty();
+                grid[0].Itemstack = tool; grid[0].MarkDirty();
+                string shown = grid[9].Empty ? "nothing" : grid[9].Itemstack.Collectible.Code + " " + grid[9].Itemstack.Attributes.ToJsonToken();
+                if (!grid[9].Empty)
+                {
+                    var op = new ItemStackMoveOperation(sapi.World, EnumMouseButton.Left, 0, EnumMergePriority.AutoMerge, 1) { ActingPlayer = player };
+                    grid[9].TryPutInto(hand, ref op);
+                }
+                string left = string.Join(" ", Enumerable.Range(0, 9).Where(i => !grid[i].Empty).Select(i => grid[i].StackSize + "x " + grid[i].Itemstack.Collectible.Code.Path));
+                string got = hand.Empty ? "nothing" : hand.Itemstack.Collectible.GetRemainingDurability(hand.Itemstack) + " of " + hand.Itemstack.Collectible.GetMaxDurability(hand.Itemstack);
+                for (int i = 0; i < 9; i++) grid[i].Itemstack = null;
+                grid[0].MarkDirty(); hand.MarkDirty();
+                return $"offered {shown}; took {got}; left in the grid: {left}";
             }
             case "held":
             {
@@ -135,16 +158,16 @@ public class ShotBotServerSystem : ModSystem
                 {
                     var sb = new StringBuilder();
                     foreach (Entity e in sapi.World.GetEntitiesAround(me.Pos.XYZ, 40, 20, e => e.Code.Path.StartsWith("lawnmower")))
-                        sb.Append(string.Format(CultureInfo.InvariantCulture, "{0} at {1:0.00} {2:0.00} {3:0.00} yaw {4:0.00} (me {5:0.00} {6:0.00} {7:0.00}) blade {8} bag {9} engine {10} pusher {11}; ", e.Code.Path, e.Pos.X, e.Pos.Y, e.Pos.Z, e.Pos.Yaw,
-                            me.Pos.X, me.Pos.Y, me.Pos.Z, e.WatchedAttributes.GetInt("opeBlade"), e.WatchedAttributes.GetInt("opeBag"), e.WatchedAttributes.GetInt("opeEngine") & 7, e.WatchedAttributes.GetLong("opePusher")));
+                        sb.Append(string.Format(CultureInfo.InvariantCulture, "{0} at {1:0.00} {2:0.00} {3:0.00} yaw {4:0.00} (me {5:0.00} {6:0.00} {7:0.00}) durability {8} bag {9} engine {10} pusher {11}; ", e.Code.Path, e.Pos.X, e.Pos.Y, e.Pos.Z, e.Pos.Yaw,
+                            me.Pos.X, me.Pos.Y, me.Pos.Z, e.WatchedAttributes.GetInt("opeDurability"), e.WatchedAttributes.GetInt("opeBag"), e.WatchedAttributes.GetInt("opeEngine") & 7, e.WatchedAttributes.GetLong("opePusher")));
                     return sb.Length == 0 ? "no mower" : sb.ToString();
                 }
-                string color = w.Length > 4 ? w[4] : "red";
+                string color = w.Length > 4 ? w[4] : "red"; int left = w.Length > 5 ? (int)D(w[5]) : 0;
                 Entity m = sapi.World.ClassRegistry.CreateEntity(sapi.World.GetEntityType(new AssetLocation("outdoorpower:lawnmower-" + color)));
                 BlockPos g = Ground(at.X + (int)D(w[1]), at.Y - 12, at.Z + (int)D(w[2]));
                 m.Pos.SetPos(g.X + 0.5, g.Y + 1, g.Z + 0.5);
                 m.Pos.Yaw = (float)(D(w[3]) * Math.PI / 180);
-                sapi.World.SpawnEntity(m);
+                sapi.World.SpawnEntity(m); if (left > 0) m.WatchedAttributes.SetInt("opeDurability", left);
                 return "mower at " + g;
             }
             case "count":

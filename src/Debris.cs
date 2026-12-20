@@ -19,11 +19,11 @@ namespace OutdoorPower
         {
             foreach (int color in new[] { ColorUtil.ToRgba(255, 222, 190, 132), ColorUtil.ToRgba(255, 198, 160, 104) })
             {
-                SimpleParticleProperties p = Make(at, new Vec3f(way.X * speed, way.Y * speed + 0.4f, way.Z * speed), 0.5f * speed, 1, 2, color, 1.4f, 1f, 0.06f * size, 0.16f * size, EnumParticleModel.Cube);
+                SimpleParticleProperties p = Make(at, new Vec3f(way.X * speed, way.Y * speed + 0.4f, way.Z * speed), 0.5f * speed, 2, 3, color, 1.4f, 1f, 0.2f * size, 0.5f * size, EnumParticleModel.Cube);
                 p.ClimateColorMap = null;
                 capi.World.SpawnParticles(p);
             }
-            SimpleParticleProperties dust = Make(at, new Vec3f(way.X * speed * 0.3f, 0.1f, way.Z * speed * 0.3f), 0.4f, 0.4f, 0.6f, ColorUtil.ToRgba(90, 226, 202, 158), 1.1f, 0.05f, 0.25f * size, 0.5f * size, EnumParticleModel.Quad);
+            SimpleParticleProperties dust = Make(at, new Vec3f(way.X * speed * 0.3f, 0.1f, way.Z * speed * 0.3f), 0.4f, 0.4f, 0.6f, ColorUtil.ToRgba(90, 226, 202, 158), 1.1f, 0.05f, 0.15f * size, 0.35f * size, EnumParticleModel.Quad);
             dust.OpacityEvolve = new EvolvingNatFloat(EnumTransformFunction.LINEAR, -90);
             dust.SelfPropelled = true;
             capi.World.SpawnParticles(dust);

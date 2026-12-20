@@ -1,36 +1,42 @@
 # Outdoor Power Equipment — a Vintage Story mod (1.22)
 
-A chainsaw, a pole saw, a string trimmer, a brush cutter and a walk-behind lawn mower, each with a starter cord, a
-chain, line or blade that wears, and real engine sounds. Six colours each. No fuel needed.
+A chainsaw, a pole saw, a string trimmer, a brush cutter and a walk-behind lawn mower, each with a starter cord and
+real engine sounds. Six colours each. No fuel needed.
 
 ## In game
 
-| | What it does | Modes (F) | Wears |
-|---|---|---|---|
-| **Chainsaw** | Fells a whole tree in one cut, clears leaves | fell the tree, cut single logs, cut straight into firewood | saw chain |
-| **Pole saw** | Reaches 7.5 blocks: branches and leaves without a ladder. What it would cut is outlined | prune, fell what hangs above the cut | saw chain |
-| **String trimmer** | Trims grass and soft plants around the spot you point at | trim to a stubble that grows back, clear to the soil | trimmer line |
-| **Brush cutter** | Wider sweep; also takes reeds, bushes, saplings, vines and leaves, and harvests ripe crops (unripe ones are spared) | trim, clear | cutter blade |
-| **Lawn mower** | Parked on the ground or pushed by the handle. Mows what is under the deck and collects it as dry grass in the bag. Climbs steps, stops at walls and deep drops | two cutting heights | mower blade |
+| | What it does |
+|---|---|
+| **Chainsaw** | Fells a whole tree in one cut, saws single logs, clears leaves |
+| **Pole saw** | Reaches 7.5 blocks: branches and leaves without a ladder. What it would cut is outlined |
+| **String trimmer** | Trims grass and soft plants around the spot you point at, down to a stubble that grows back |
+| **Brush cutter** | Wider sweep, down to the ground; also takes reeds, bushes, saplings, vines and leaves, and harvests ripe crops (unripe ones are spared) |
+| **Lawn mower** | Parked on the ground or pushed by the handle. Mows what is under the deck and collects it as dry grass in the bag. Climbs steps, stops at walls and deep drops |
 
 **Controls**
 
 | Action | Control |
 |---|---|
-| Start the engine | Hold the left mouse button: pulls the cord until it catches (a cold engine can take three pulls). J starts and stops it too |
-| Full throttle / cut | Hold the left mouse button |
-| New chain, line or blade | Hold the right mouse button with the part in your inventory |
-| Set a tool down | Ctrl + Shift + right-click a block; the hand tools also hang on a tool rack |
+| Use a tool | Hold the left mouse button: it pulls the cord until the engine catches (a cold one can take two pulls), then it is the throttle |
+| Lean a trimmer, brush cutter or pole saw on a wall | Shift + right-click the ground in front of a wall two blocks high |
+| Lay a chainsaw down | Shift + right-click a block. All four also hang on a tool rack |
 | Mower: set down | Right-click a block with the mower item |
-| Mower: grab the handle, let go | Right-click with an empty hand. Letting go stops the engine |
-| Mower: cutting height / empty the bag / pick up | Empty hand: Ctrl + right-click / Shift + right-click / Shift + right-click once the bag is empty |
-| Mower: new blade | Right-click it with the blade |
+| Mower: take the handle, let go | Right-click with an empty hand. Letting go stops the engine |
+| Mower: start the engine | Hold the left mouse button |
+| Mower: empty the bag, then pick it up | Shift + right-click with an empty hand |
 
-Keep saws and blades off stone, and the mower off loose stones: it costs a lot of wear. An engine stops when the tool is put
-away, under water, and after idling for 45 seconds.
+An engine stops by itself after idling for 12 seconds, under water, and when the tool is put away.
 
-**Wear.** The durability of a tool is that of its chain, line or blade. At zero it stops cutting (and looks it), but it never
-breaks: fit a new part on the spot and it is as good as new.
+**Wear and repair.** The tools wear like any other, and break when their durability runs out. Stone costs a saw or blade a lot of
+wear, loose stones do the same to the mower. To repair a tool put it into the crafting grid together with plates; a stack of them is
+used up only as far as needed.
+
+| | Repaired with | One plate restores |
+|---|---|---|
+| Chainsaw | steel plate | 34% |
+| Pole saw, brush cutter | steel plate | 50% |
+| Trimmer | iron plate | 50% |
+| Lawn mower | iron plate | 34% |
 
 **Crafting.** The leather in the recipe (plain leather = red) picks the colour.
 
@@ -38,16 +44,9 @@ breaks: fit a new part on the spot and it is as good as new.
 Chainsaw      Pole saw      Trimmer       Brush cutter  Lawn mower
 .  L  S       C  .  L       .  .  L       .  R  L       .  L  R     L = leather         G = temporal gear
 C  G  S       R  R  G       R  R  G       R  R  G       P  G  R     S = steel plate     P = iron plate
-.  S  S       .  .  S       T  .  P       B  .  S       P  B  P     R = rod (steel; iron for trimmer and mower)
+.  S  S       .  .  S       T  .  P       S  .  S       P  P  P     R = rod (steel; iron for trimmer and mower)
 ```
-C = saw chain, T = trimmer line, B = cutter blade / mower blade
-
-| Part (makes 2) | From |
-|---|---|
-| Saw chain | steel chain + 2 steel bits + hammer |
-| Trimmer line | 6 flax twine + beeswax |
-| Cutter blade | steel plate + chisel + hammer |
-| Mower blade | iron plate + chisel + hammer |
+C = steel chain, T = 4 flax twine
 
 ## Settings
 

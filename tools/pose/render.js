@@ -83,4 +83,5 @@ drawAll.one = (cv, vp, mesh, hand, r, f, view) => {
   if (fp) for (let d = -5; d <= 5; d++) { cv.px(vp[0] + vp[2] / 2 + d, vp[1] + vp[3] / 2, [255, 255, 255]); cv.px(vp[0] + vp[2] / 2, vp[1] + vp[3] / 2 + d, [255, 255, 255]); }
 };
 drawAll.mesh = (id, variants, show = {}) => { const h = new Set(); for (const [fam, g] of Object.entries(variants)) g.forEach((n, i) => { if (i !== (show[fam] || 0)) h.add(n); }); return meshOf(id, h); };
+Object.assign(drawAll, { body, posed });
 module.exports = drawAll;

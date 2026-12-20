@@ -16,21 +16,18 @@ namespace OutdoorPower
         public int Chain;
         /// <summary>How far the starter cord is out, 0..3.</summary>
         public int Cord;
-        /// <summary>The chain, line or blade is used up.</summary>
-        public bool Worn;
         public bool LeverOn, BagFull;
 
         /// <summary>The engine's turns so far, how hard it shakes (0 to 1), and the jolt when it fires up or the throttle opens (0 to 1).</summary>
         public float Phase, Shake, Kick;
 
-        public int Key => Spin | Chain << 3 | Cord << 5 | (LeverOn ? 128 : 0) | (BagFull ? 256 : 0) | (Worn ? 512 : 0);
-        public static ToolFrame FromKey(int key) => new() { Spin = key & 7, Chain = key >> 3 & 3, Cord = key >> 5 & 3, LeverOn = (key & 128) != 0, BagFull = (key & 256) != 0, Worn = (key & 512) != 0 };
+        public int Key => Spin | Chain << 3 | Cord << 5 | (LeverOn ? 128 : 0) | (BagFull ? 256 : 0);
+        public static ToolFrame FromKey(int key) => new() { Spin = key & 7, Chain = key >> 3 & 3, Cord = key >> 5 & 3, LeverOn = (key & 128) != 0, BagFull = (key & 256) != 0 };
 
-        /// <summary>The group of the family that shows, null for none (a saw without its chain).</summary>
+        /// <summary>The group of the family that shows.</summary>
         public string Shown(string family, List<string> groups)
         {
-            if (Worn && family == "Chain") return null;
-            int i = family switch { "Spin" => Worn ? 5 : Spin, "Chain" => Chain, "Cord" => Cord, "Lever" => LeverOn ? 1 : 0, "Bag" => BagFull ? 1 : 0, _ => 0 };
+            int i = family switch { "Spin" => Spin, "Chain" => Chain, "Cord" => Cord, "Lever" => LeverOn ? 1 : 0, "Bag" => BagFull ? 1 : 0, _ => 0 };
             return groups[Math.Min(i, groups.Count - 1)];
         }
 
@@ -143,7 +140,7 @@ namespace OutdoorPower
         public void Apply(ItemStack stack, ref ItemRenderInfo info)
         {
             ToolFrame f = ToolFrame.Load(stack);
-            Swap(f, ref info);
+            if (f.Key != 0 && Get(f) is { } mesh) info.ModelRef = mesh;
             if (f.Shake <= 0 && f.Kick <= 0 || info.Transform == null) return;
             ModelTransform b = info.Transform;
             shaken ??= b.Clone();
@@ -154,12 +151,6 @@ namespace OutdoorPower
             shaken.Translation = new FastVec3f(b.Translation.X + move.X, b.Translation.Y + move.Y, b.Translation.Z + move.Z);
             shaken.Rotation = new FastVec3f(b.Rotation.X + turn.X, b.Rotation.Y + turn.Y, b.Rotation.Z + turn.Z);
             info.Transform = shaken;
-        }
-
-        /// <summary>A tool that nobody holds: only whether it is worn out shows.</summary>
-        public void Swap(in ToolFrame frame, ref ItemRenderInfo info)
-        {
-            if (frame.Key != 0 && Get(frame) is { } mesh) info.ModelRef = mesh;
         }
 
         public void Dispose()

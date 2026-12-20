@@ -24,7 +24,6 @@ function model(id) {
   const j = JSON.parse(fs.readFileSync(path.join(A, 'config/anchors', id + '.json'), 'utf8'));
   const a = j.anchors, g = { id, s: POSES[id].scale, gripR: tf16(a.gripR), gripL: tf16(a.gripL), cord: tf16(a.cord), cordEnd: tf16(a.cordEnd), variants: j.variants, anchors: a };
   if (POSES[id].gripLOffset) g.gripL = g.gripL.map((v, i) => v + POSES[id].gripLOffset[i] / 16);
-  for (const [n, p] of Object.entries(POSES[id].points || {})) g[n] = tf16(p);
   return g;
 }
 const poseOf = keys => L.keysToPose(keys, BW);
@@ -43,7 +42,6 @@ function solveState(g, P, Rrel, fp) {
     const right = L.solveArm('R', base, opt);
     const to = f.left || P.left || 'gripL', point = Array.isArray(to) ? g[to[0]].map((v, i) => v + (g[to[1]][i] - v) * to[2]) : g[to];
     let target = at(L.add(point, tf16(fp && to === 'gripL' && POSES[g.id].gripLFp || [0, 0, 0])));
-    if (f.off) target = L.add(target, L.bodyToWorld(f.off));
     const left = L.solveArm('L', Object.assign({}, base, poseOf(right.keys)), { hand: target, pole: L.bodyToWorld(P.poleL || (fp ? [-1, -0.8, -0.3] : [-0.5, -1, -0.1])), bw: BW, mm, offsets: fp, elbowW: fp ? 1 : 3, offW: 4, wristWeight: 1, x0: xL, only: !!xL });
     xR = right.x; xL = left.x;
     first = first || { right, Gw };
@@ -62,8 +60,8 @@ function anim(code, r, quantity) {
   });
   return { name: code, code, quantityframes: quantity || 30, onActivityStopped: 'EaseOut', onAnimationEnd: 'Repeat', keyframes: key };
 }
-function meta(code, anchor, ease) {
-  const els = ['UpperArmR', 'LowerArmR', ...(anchor ? ['ItemAnchor'] : []), ...ELS_L];
+function meta(code, more, ease) {
+  const els = ['UpperArmR', 'LowerArmR', ...more, ...ELS_L];
   return { code, animation: code, blendMode: 'Add', easeInSpeed: ease || 9, easeOutSpeed: 9, elementWeight: Object.fromEntries(els.map(e => [e, ARM_W])), elementBlendMode: Object.fromEntries(els.map(e => [e, 'AddAverage'])) };
 }
 
@@ -111,11 +109,11 @@ function solveMower() {
     for (const f of Q.frames || [{ frame: 0 }]) {
       const add = (f.d && f.d.add) || Q.add || {}, base = L.keysToPose({}, 1, add), t = f.left && f.left[2];
       const at = f.left ? a.cord.map((v, i) => v + (a.cordEnd[i] - v) * t) : a.gripR;
-      const arm = (side, p, x0) => L.solveArm(side, base, { hand: L.bodyToWorld(spot(p, fp)), pole: L.bodyToWorld([side === 'R' ? 0.7 : -0.7, -1, -0.2]), bw: BW, mm, offsets: fp, elbowW: fp ? 0.6 : 3, x0, only: !!x0 });
+      const arm = (side, p, x0) => L.solveArm(side, base, { hand: L.bodyToWorld(spot(p, fp)), pole: L.bodyToWorld([side === 'R' ? 0.7 : -0.7, -1, -0.2]), bw: BW, mm, offsets: fp, off0: P.shoulderFp, elbowW: fp ? 0.6 : 3, x0, only: !!x0 });
       const right = arm('R', at, xR), left = arm('L', a.gripL, xL);
       xR = right.x; xL = left.x;
       delete right.keys.ItemAnchor;
-      frames.push({ frame: f.frame, right, left, add });
+      frames.push({ frame: f.frame, right, left, add: fp ? STILL : add });
     }
     const worst = k => (Math.max(...frames.map(f => f[k].handErr)) * 100).toFixed(1);
     console.log(`mower ${state}${fp ? '-fp' : ''}  R ${worst('right')} cm | L ${worst('left')} cm`);
@@ -124,19 +122,21 @@ function solveMower() {
   return mow;
 }
 
+/** The mower does not move with the body, so in the operator's own view the torso stays put under the arms, whatever the steps do to it. */
+const STILL = { LowerTorso: { offsetX: 0, offsetY: 0, offsetZ: 0 }, UpperTorso: { offsetX: 0, offsetY: 0, offsetZ: 0 } };
 function patch(sol) {
   const shape = [], ent = [];
-  const put = (code, r, anchor, quantity, ease) => {
+  const put = (code, r, more, quantity, ease) => {
     shape.push({ op: 'add', path: '/animations/-', value: anim(code, r, quantity), file: 'game:shapes/entity/humanoid/seraph-faceless.json', side: 'Universal' });
-    ent.push({ op: 'add', path: '/client/animations/-', value: meta(code, anchor, ease), file: 'game:entities/humanoid/player.json', side: 'Server' });
+    ent.push({ op: 'add', path: '/client/animations/-', value: meta(code, more, ease), file: 'game:entities/humanoid/player.json', side: 'Server' });
   };
   for (const [id, t] of Object.entries(sol.tools))
-    for (const [s, r] of Object.entries(t.st)) put('ope-' + id + '-' + s, r, true, r.P.len || 30, s.startsWith('pull') ? 14 : 9);
-  for (const [s, r] of Object.entries(sol.mow)) put('ope-mower-' + s, r, false, r.P.len || 30, s.startsWith('pull') ? 14 : 9);
+    for (const [s, r] of Object.entries(t.st)) put('ope-' + id + '-' + s, r, ['ItemAnchor'], r.P.len || 30, s.startsWith('pull') ? 14 : 9);
+  for (const [s, r] of Object.entries(sol.mow)) put('ope-mower-' + s, r, s.endsWith('-fp') ? Object.keys(STILL) : [], r.P.len || 30, s.startsWith('pull') ? 14 : 9);
   return shape.concat(ent);
 }
 
-module.exports = { POSES, model, solveState, handTransform };
+module.exports = { POSES, model, solveState, solveMower, handTransform };
 if (require.main !== module) return;
 const sol = solveAll();
 if (process.argv.includes('--write')) {

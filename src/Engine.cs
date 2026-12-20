@@ -29,7 +29,7 @@ namespace OutdoorPower
         {
             if (State != EngineState.Off) return false;
             bool warm = now - offAt < WarmSeconds;
-            bool catches = easy || warm || failed >= 2 || rand.NextDouble() < 0.35 + 0.3 * failed;
+            bool catches = easy || warm || failed >= 1 || rand.NextDouble() < 0.6;
             failed = catches ? 0 : failed + 1;
             Pulls++;
             timer = 0;

@@ -1,6 +1,6 @@
 [
 	{
-		"ingredientPattern": "_RL,RRG,B_S",
+		"ingredientPattern": "_RL,RRG,S_S",
 		"ingredients": {
 			"L": {
 				"type": "item",
@@ -23,10 +23,6 @@
 				"type": "item",
 				"code": "game:gear-temporal"
 			},
-			"B": {
-				"type": "item",
-				"code": "outdoorpower:cutterblade"
-			},
 			"R": {
 				"type": "item",
 				"code": "game:rod-steel"
@@ -40,7 +36,7 @@
 		}
 	},
 	{
-		"ingredientPattern": "_RL,RRG,B_S",
+		"ingredientPattern": "_RL,RRG,S_S",
 		"ingredients": {
 			"L": {
 				"type": "item",
@@ -53,10 +49,6 @@
 			"G": {
 				"type": "item",
 				"code": "game:gear-temporal"
-			},
-			"B": {
-				"type": "item",
-				"code": "outdoorpower:cutterblade"
 			},
 			"R": {
 				"type": "item",

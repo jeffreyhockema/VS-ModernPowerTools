@@ -20,7 +20,6 @@ namespace OutdoorPower
         {
             public Queue<BlockPos> Blocks;
             public IServerPlayer Player;
-            public bool Firewood;
             public float LeafDrops = 1, BranchyDrops = 0.8f;
             public int Delay = 1;
         }
@@ -48,7 +47,7 @@ namespace OutdoorPower
         }
 
         /// <summary>Queues the tree for the fall. Returns the number of logs in it.</summary>
-        public int Fell(Stack<BlockPos> tree, IServerPlayer player, bool firewood, int maxBlocks)
+        public int Fell(Stack<BlockPos> tree, IServerPlayer player, int maxBlocks)
         {
             int logs = 0;
             var blocks = new Queue<BlockPos>();
@@ -61,7 +60,7 @@ namespace OutdoorPower
                 if (sapi.World.BlockAccessor.GetBlock(p).BlockMaterial == EnumBlockMaterial.Wood) logs++;
                 blocks.Enqueue(p);
             }
-            if (blocks.Count > 0) jobs.Add(new Job { Blocks = blocks, Player = player, Firewood = firewood });
+            if (blocks.Count > 0) jobs.Add(new Job { Blocks = blocks, Player = player });
             return logs;
         }
 
@@ -83,35 +82,13 @@ namespace OutdoorPower
             if (block.Id == 0 || block.Attributes?["treeFellingGroupCode"].AsString() == null) return; // gone since
             if (block.BlockMaterial == EnumBlockMaterial.Wood)
             {
-                BreakLog(sapi.World, pos, block, job.Player, job.Firewood);
+                ba.BreakBlock(pos, job.Player);
                 return;
             }
             bool branchy = block.Code.Path.Contains("branchy");
             ba.BreakBlock(pos, job.Player, branchy ? job.BranchyDrops : job.LeafDrops);
             if (branchy) job.BranchyDrops = Math.Max(0.015f, job.BranchyDrops * 0.7f);
             else job.LeafDrops = Math.Max(0.03f, job.LeafDrops * 0.85f);
-        }
-
-        /// <summary>Breaks a log; with firewood set it comes out split instead of whole.</summary>
-        public static void BreakLog(IWorldAccessor world, BlockPos pos, Block block, IPlayer player, bool firewood)
-        {
-            Item split = firewood ? FirewoodOf(world, block) : null;
-            if (split == null || player?.WorldData.CurrentGameMode == EnumGameMode.Creative)
-            {
-                world.BlockAccessor.BreakBlock(pos, player);
-                return;
-            }
-            world.BlockAccessor.BreakBlock(pos, player, 0);
-            world.SpawnItemEntity(new ItemStack(split, 4), pos.ToVec3d().Add(0.5, 0.5, 0.5));
-        }
-
-        static Item FirewoodOf(IWorldAccessor world, Block block)
-        {
-            string path = block.Code.Path;
-            if (block.Code.Domain != "game" && !path.StartsWith("log")) return null;
-            if (!path.StartsWith("log-") && !path.StartsWith("debarkedlog-")) return null;
-            bool aged = block.Variant["wood"] == "aged" || block.Variant["wood"] == "veryaged";
-            return world.GetItem(new AssetLocation(aged ? "agedfirewood" : "firewood")) ?? world.GetItem(new AssetLocation("firewood"));
         }
     }
 }

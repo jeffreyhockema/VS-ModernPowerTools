@@ -1,0 +1,127 @@
+[
+	{
+		"ingredientPattern": "TP",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:chainsaw-*",
+				"name": "color"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-steel"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "chainsaw repair",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:chainsaw-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TP",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:polesaw-*",
+				"name": "color"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-steel"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "polesaw repair",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:polesaw-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TP",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:trimmer-*",
+				"name": "color"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "trimmer repair",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:trimmer-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TP",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:brushcutter-*",
+				"name": "color"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-steel"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "brushcutter repair",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:brushcutter-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TP",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:lawnmower-*",
+				"name": "color"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "lawnmower repair",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:lawnmower-{color}"
+		}
+	}
+]

@@ -115,6 +115,41 @@ public class ShotBotSystem : ModSystem, IRenderer
         }
     }
 
+    /// <summary>film name count everyMs: takes count small pictures while the following commands run (name-00.ppm ...), for motion too quick for "shot".</summary>
+    class Film : IRenderer
+    {
+        readonly ShotBotSystem bot;
+        readonly string name; readonly int every; int left, taken; DateTime next = DateTime.UtcNow;
+        public Film(ShotBotSystem bot, string name, int count, int every) { this.bot = bot; this.name = name; left = count; this.every = every; }
+        public double RenderOrder => 99; public int RenderRange => 0;
+        public void Dispose() { }
+        public void OnRenderFrame(float dt, EnumRenderStage stage)
+        {
+            if (left <= 0) { var me = this; bot.capi.Event.EnqueueMainThreadTask(() => bot.capi.Event.UnregisterRenderer(me, EnumRenderStage.Ortho), "film"); left = int.MinValue; return; }
+            if (left < 0 || DateTime.UtcNow < next) return;
+            next = next.AddMilliseconds(every); if (next < DateTime.UtcNow) next = DateTime.UtcNow;
+            left--;
+            int w = bot.capi.Render.FrameWidth, h = bot.capi.Render.FrameHeight;
+            var px = new byte[w * h * 3];
+            OpenTK.Graphics.OpenGL.GL.PixelStore(OpenTK.Graphics.OpenGL.PixelStoreParameter.PackAlignment, 1);
+            OpenTK.Graphics.OpenGL.GL.ReadPixels(0, 0, w, h, OpenTK.Graphics.OpenGL.PixelFormat.Rgb, OpenTK.Graphics.OpenGL.PixelType.UnsignedByte, px);
+            string file = Path.Combine(bot.dir, name + "-" + taken++.ToString("00") + ".ppm");
+            System.Threading.Tasks.Task.Run(() =>
+            {
+                int q = Math.Max(1, w / 640), W = w / q, H = h / q;
+                var o = new byte[W * H * 3];
+                for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) for (int c = 0; c < 3; c++)
+                {
+                    int sum = 0;
+                    for (int j = 0; j < q; j++) for (int i = 0; i < q; i++) sum += px[((h - 1 - y * q - j) * w + x * q + i) * 3 + c];
+                    o[(y * W + x) * 3 + c] = (byte)(sum / (q * q));
+                }
+                using var f = File.Create(file);
+                f.Write(System.Text.Encoding.ASCII.GetBytes($"P6 {W} {H} 255\n")); f.Write(o);
+            });
+        }
+    }
+
     void Log(string s)
     {
         try { File.AppendAllText(Path.Combine(dir, "log.txt"), $"{DateTime.Now:HH:mm:ss} {s}\n"); } catch { }
@@ -185,7 +220,7 @@ public class ShotBotSystem : ModSystem, IRenderer
                 capi.World.GetType().GetField(f, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.SetValue(capi.World, v);
             capi.Input.InWorldMouseButton.Right = now < useUntil && now > useUntil.AddMilliseconds(-useMs + 120);
             var handUse = capi.World.Player?.Entity?.Controls.HandUse ?? EnumHandInteract.None;
-            if (handUse != EnumHandInteract.None) useSeen = handUse.ToString();
+            if (handUse != EnumHandInteract.None) useSeen = handUse + (capi.World.Player.Entity.Controls.ShiftKey ? " with shift" : "");
             if (now >= useUntil) useUntil = DateTime.MinValue;
         }
         if (attackUntil != DateTime.MinValue)
@@ -827,6 +862,10 @@ public class ShotBotSystem : ModSystem, IRenderer
                 WaitFor("use done", () => DateTime.UtcNow > useUntil.AddMilliseconds(300), ms + 5000, () => Log("use done, holding " + Stack() + ", crosshair " + Cross() + ", hand interaction while held: " + useSeen));
                 break;
             }
+            case "anims":
+                // what moves this client's own body right now
+                Log("anims " + string.Join(" ", e.AnimManager.ActiveAnimationsByAnimCode.Keys) + " | hands follow the pitch: " + (e.Properties.Client.Renderer?.GetType().GetProperty("HeldItemPitchFollowOverride")?.GetValue(e.Properties.Client.Renderer)?.ToString() ?? "as usual"));
+                break;
             case "drop":
             {
                 // drop [n]: the player's own drop of n single items from the active hotbar slot (the inventory manager's DropItem,
@@ -870,6 +909,9 @@ public class ShotBotSystem : ModSystem, IRenderer
                 Log("mark " + m);
                 break;
             }
+            case "film":
+                capi.Event.RegisterRenderer(new Film(this, p[1], (int)D(p[2]), (int)D(p[3])), EnumRenderStage.Ortho, "film");
+                break;
             case "shot":
             case "mega":
                 capi.Input.GetHotKeyByCode(p[0] == "mega" ? "megascreenshot" : "screenshot")?.Handler?.Invoke(new KeyCombination());

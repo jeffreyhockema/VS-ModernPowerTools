@@ -1,6 +1,6 @@
 [
 	{
-		"ingredientPattern": "_LR,PGR,PBP",
+		"ingredientPattern": "_LR,PGR,PPP",
 		"ingredients": {
 			"L": {
 				"type": "item",
@@ -23,10 +23,6 @@
 				"type": "item",
 				"code": "game:gear-temporal"
 			},
-			"B": {
-				"type": "item",
-				"code": "outdoorpower:mowerblade"
-			},
 			"R": {
 				"type": "item",
 				"code": "game:rod-iron"
@@ -40,7 +36,7 @@
 		}
 	},
 	{
-		"ingredientPattern": "_LR,PGR,PBP",
+		"ingredientPattern": "_LR,PGR,PPP",
 		"ingredients": {
 			"L": {
 				"type": "item",
@@ -53,10 +49,6 @@
 			"G": {
 				"type": "item",
 				"code": "game:gear-temporal"
-			},
-			"B": {
-				"type": "item",
-				"code": "outdoorpower:mowerblade"
 			},
 			"R": {
 				"type": "item",

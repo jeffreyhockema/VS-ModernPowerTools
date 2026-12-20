@@ -32,7 +32,6 @@ mixed in a few cases) and encoded as mono 44.1 kHz Ogg Vorbis.
 | brush cutter | prpl.jlyfsh | https://freesound.org/people/prpl.jlyfsh/sounds/625643/ | CC0 1.0 | trimmer/pull1-2, brushcutter/idle, brushcutter/start, brushcutter/stop |
 | Grass trimmer start | hardwareshaba | https://freesound.org/people/hardwareshaba/sounds/651715/ | CC0 1.0 | trimmer/start (pull) |
 | Weed-eater start and stop.wav | LiezelDippenaar | https://freesound.org/people/LiezelDippenaar/sounds/707540/ | CC0 1.0 | trimmer/stop |
-| Ratchet Wrench | Groovy_Studio | https://freesound.org/people/Groovy_Studio/sounds/717429/ | CC0 1.0 | common/service |
 | mm4revvin.wav | Mihacappy | https://freesound.org/people/Mihacappy/sounds/861293/ | CC0 1.0 | trimmer/rev |
 
 Notes: `mower/idle` is the governed-speed mower recording re-spaced firing by firing (period-synchronous grains) down to
