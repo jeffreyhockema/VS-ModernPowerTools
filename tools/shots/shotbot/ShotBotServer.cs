@@ -21,6 +21,7 @@ namespace ShotBot;
 ///   /shot count prefix radius                     counts blocks whose code starts with prefix
 ///   /shot inv prefix                              counts items in the player's inventories
 ///   /shot clear radius                            removes mowers and dropped items
+///   /shot can litres                              gives a jerrycan with that much fuel mix
 /// </summary>
 public class ShotBotServerSystem : ModSystem
 {
@@ -108,6 +109,54 @@ public class ShotBotServerSystem : ModSystem
                 slot.Itemstack = stack; slot.MarkDirty();
                 return "gave " + c.Code;
             }
+            case "can":
+            {
+                // /shot can litres: a jerrycan with that much fuel mix, into the backpack or hotbar
+                var can = (Vintagestory.GameContent.BlockLiquidContainerBase)sapi.World.GetBlock(new AssetLocation("outdoorpower:jerrycan"));
+                var stack = new ItemStack(can);
+                var fuel = new ItemStack(sapi.World.GetItem(new AssetLocation("outdoorpower:fuelmixportion")));
+                can.TryPutLiquid(stack, fuel.Clone().Also(99999), (float)D(w[1]));
+                player.InventoryManager.TryGiveItemstack(stack, true);
+                return "can with " + can.GetCurrentLitres(stack);
+            }
+            case "craft":
+            {
+                // /shot craft have spirit: crafts fuel into a can that holds `have` litres, from a bucket of spirit and a jug of flax oil
+                ItemStack Fill(string block, string liquid, float litres)
+                {
+                    var b = (Vintagestory.GameContent.BlockLiquidContainerBase)sapi.World.GetBlock(new AssetLocation(block));
+                    var st = new ItemStack(b);
+                    if (litres > 0) b.TryPutLiquid(st, new ItemStack(sapi.World.GetItem(new AssetLocation(liquid))).Also(99999), litres);
+                    return st;
+                }
+                var slots = Enumerable.Range(0, 9).Select(_ => (ItemSlot)new DummySlot()).ToArray();
+                slots[0].Itemstack = Fill("game:woodbucket", "game:" + w[2], 5);
+                slots[1].Itemstack = Fill("game:jug-blue-fired", "game:oilportion-flax", 1);
+                slots[2].Itemstack = Fill("outdoorpower:jerrycan", "outdoorpower:fuelmixportion", (float)D(w[1]));
+                var hits = sapi.World.GridRecipes.Where(g => g.Output?.Code?.Path == "jerrycan" && g.Matches(player, sapi.World, slots, 3)).ToList();
+                if (hits.Count == 0) return "no recipe matches";
+                var outSlot = new DummySlot(hits[0].Output.ResolvedItemStack.Clone());
+                outSlot.Itemstack.Collectible.OnCreatedByCrafting(slots, outSlot, hits[0]);
+                float litres = ((Vintagestory.GameContent.BlockLiquidContainerBase)outSlot.Itemstack.Collectible).GetCurrentLitres(outSlot.Itemstack);
+                hits[0].ConsumeInput(player, slots, 3);
+                string Left(ItemSlot sl) => sl.Itemstack == null ? "empty" : sl.Itemstack.Collectible.Code.Path + " " + (sl.Itemstack.Collectible as Vintagestory.GameContent.BlockLiquidContainerBase)?.GetCurrentLitres(sl.Itemstack);
+                return $"{hits.Count} recipe(s), can with {litres} L; left: {string.Join(", ", slots.Take(3).Select(Left))}";
+            }
+            case "recipes":
+                return string.Join("; ", sapi.World.GridRecipes.Where(g => g.Output?.Code?.Domain == "outdoorpower").GroupBy(g => g.Output.Code.Path).Select(g => g.Key + " " + g.Count()));
+            case "store":
+            {
+                // /shot store dx dz: sets the held stack down there, as ctrl + shift + right click does
+                BlockPos g = Ground(at.X + (int)D(w[1]), at.Y - 12, at.Z + (int)D(w[2]));
+                var sel = new BlockSelection { Position = g, Face = BlockFacing.UP, HitPosition = new Vec3d(0.5, 1, 0.5) };
+                bool sh = me.Controls.ShiftKey, ct = me.Controls.CtrlKey;
+                me.Controls.ShiftKey = me.Controls.CtrlKey = true;
+                EnumHandHandling hh = EnumHandHandling.NotHandled;
+                ItemSlot slot = player.InventoryManager.ActiveHotbarSlot;
+                slot.Itemstack.Collectible.OnHeldInteractStart(slot, me, sel, null, true, ref hh);
+                me.Controls.ShiftKey = sh; me.Controls.CtrlKey = ct;
+                return "stored: " + hh + ", block " + ba.GetBlock(g.UpCopy()).Code;
+            }
             case "held":
             {
                 ItemStack s = player.InventoryManager.ActiveHotbarSlot?.Itemstack;
@@ -155,4 +204,9 @@ public class ShotBotServerSystem : ModSystem
         }
         throw new Exception("unknown " + w[0]);
     }
+}
+
+static class Ext
+{
+    public static ItemStack Also(this ItemStack s, int n) { s.StackSize = n; return s; }
 }

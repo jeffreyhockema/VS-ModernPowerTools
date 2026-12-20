@@ -22,7 +22,7 @@ namespace OutdoorPower
         readonly List<long> gone = new();
         readonly HashSet<long> seen = new();
         readonly HudGauges hud;
-        bool throttle;
+        bool throttle, stopForward, stopLeft, stopRight;
         float debrisIn;
         BlockPos highlighted;
 
@@ -63,11 +63,44 @@ namespace OutdoorPower
                 throttle = down;
                 sys.Send(new ThrottleMsg { On = down });
             }
+            PushPose();
+            Obstacles();
             Highlight();
+        }
+
+        /// <summary>The mower's collision: what its nose runs into stops the one who pushes it.</summary>
+        void Obstacles()
+        {
+            stopForward = stopLeft = stopRight = false;
+            if (MyMower is not { } mower) return;
+            EntityPlayer e = Me;
+            double sx = Math.Sin(e.Pos.Yaw), sz = Math.Cos(e.Pos.Yaw);
+            bool Hits(double ahead, double right) => EntityLawnMower.Blocked(capi.World.BlockAccessor, e.Pos.X + sx * ahead - sz * right, mower.Pos.Y, e.Pos.Z + sz * ahead + sx * right, e.Pos.Yaw, mower.Pos.Dimension);
+            bool stuck = Hits(0, 0);   // turned into a corner: only the way back and the sides are left
+            stopForward = stuck || Hits(0.15, 0);
+            stopLeft = !stuck && Hits(0, -0.12);
+            stopRight = !stuck && Hits(0, 0.12);
+            if (stopForward) e.Controls.Forward = false;
+            if (stopLeft) e.Controls.Left = false;
+            if (stopRight) e.Controls.Right = false;
+        }
+
+        /// <summary>The server starts the pose for everyone else; the player's own body is animated by their own client.</summary>
+        void PushPose()
+        {
+            if (Me?.AnimManager is not { } anims) return;
+            bool want = MyMower != null, on = anims.IsAnimationActive(EntityLawnMower.PushPose);
+            if (want && !on) anims.StartAnimation(EntityLawnMower.PushPose);
+            else if (!want && on) anims.StopAnimation(EntityLawnMower.PushPose);
         }
 
         void OnInWorldAction(EnumEntityAction action, bool on, ref EnumHandling handled)
         {
+            if (on && (action == EnumEntityAction.Forward && stopForward || action == EnumEntityAction.Left && stopLeft || action == EnumEntityAction.Right && stopRight))
+            {
+                handled = EnumHandling.PreventDefault;
+                return;
+            }
             if (!on || action != EnumEntityAction.InWorldLeftMouseDown && action != EnumEntityAction.InWorldRightMouseDown || MyMower == null) return;
             handled = EnumHandling.PreventDefault;   // both hands are on the bar
             if (action == EnumEntityAction.InWorldRightMouseDown) sys.Send(new ReleaseMowerMsg());
@@ -87,7 +120,7 @@ namespace OutdoorPower
             highlighted = at?.Copy();
             var blocks = new List<BlockPos>();
             if (at != null) blocks.Add(at);
-            capi.World.HighlightBlocks(capi.World.Player, ReachHighlightId, blocks, new List<int> { ColorUtil.ToRgba(70, 255, 200, 90) });
+            capi.World.HighlightBlocks(capi.World.Player, ReachHighlightId, blocks, new List<int> { ColorUtil.ToRgba(60, 90, 200, 255) });
         }
 
         BlockSelection Aim(EntityPlayer e, float reach)

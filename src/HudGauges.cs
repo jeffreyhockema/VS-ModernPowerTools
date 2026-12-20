@@ -36,7 +36,7 @@ namespace OutdoorPower
         {
             layout = want;
             int rows = 1 + (fuel ? 1 : 0) + (bag ? 1 : 0);
-            ElementBounds area = ElementBounds.Fixed(EnumDialogArea.CenterBottom, 0, -128, 250, rows * 17);
+            ElementBounds area = ElementBounds.Fixed(EnumDialogArea.CenterBottom, -285, -118, 250, rows * 17);
             CairoFont font = CairoFont.WhiteSmallText().WithFontSize(13).WithOrientation(EnumTextOrientation.Right).WithStroke(new double[] { 0, 0, 0, 0.6 }, 2);
             GuiComposer c = capi.Gui.CreateCompo("outdoorpower-gauges", area);
             int y = 0;

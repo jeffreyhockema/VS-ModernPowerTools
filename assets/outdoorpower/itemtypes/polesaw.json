@@ -65,14 +65,14 @@
 		},
 		"groundStorageTransform": {
 			"translation": {
-				"x": 1.397,
-				"y": 0,
+				"x": 1.399,
+				"y": -0.013,
 				"z": 0
 			},
 			"rotation": {
 				"x": 0,
 				"y": 0,
-				"z": 0
+				"z": 0.475
 			},
 			"origin": {
 				"x": 0.5,
@@ -83,21 +83,21 @@
 		},
 		"toolrackTransform": {
 			"translation": {
-				"x": 0.2,
-				"y": 0.35,
-				"z": 0.2
+				"x": 0.027,
+				"y": 0.125,
+				"z": -0.252
 			},
 			"rotation": {
-				"x": 0,
+				"x": -90,
 				"y": 0,
-				"z": -90
+				"z": 0
 			},
 			"origin": {
-				"x": -1.828,
+				"x": 0.806,
 				"y": 0.32,
-				"z": 0.5
+				"z": 0.752
 			},
-			"scale": 0.3
+			"scale": 0.417
 		}
 	},
 	"behaviors": [

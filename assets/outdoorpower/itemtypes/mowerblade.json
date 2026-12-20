@@ -27,7 +27,7 @@
 		"onDisplayTransform": {
 			"translation": {
 				"x": 0,
-				"y": 0,
+				"y": -0.06,
 				"z": 0
 			},
 			"rotation": {
@@ -45,7 +45,7 @@
 		"onshelfTransform": {
 			"translation": {
 				"x": 0,
-				"y": 0,
+				"y": -0.06,
 				"z": 0
 			},
 			"rotation": {

@@ -26,14 +26,14 @@
 		"shelvable": true,
 		"onDisplayTransform": {
 			"translation": {
-				"x": 0.053,
-				"y": 0,
+				"x": 0.047,
+				"y": -0.011,
 				"z": -0.011
 			},
 			"rotation": {
 				"x": 0,
 				"y": 0,
-				"z": 0
+				"z": -2.416
 			},
 			"origin": {
 				"x": 0.5,
@@ -44,14 +44,14 @@
 		},
 		"onshelfTransform": {
 			"translation": {
-				"x": 0.053,
-				"y": 0,
+				"x": 0.047,
+				"y": -0.011,
 				"z": -0.011
 			},
 			"rotation": {
 				"x": 0,
 				"y": 0,
-				"z": 0
+				"z": -2.416
 			},
 			"origin": {
 				"x": 0.5,

@@ -14,22 +14,22 @@ const has = id => fs.existsSync(path.join(A, 'shapes/item', id + '.json'));
 const PART = p => 'outdoorpower:' + p;
 const TOOLS = {
   chainsaw: {
-    tool: 'Axe', durability: 900, gui: { tiltX: 14, tiltY: 152, tiltZ: -30, fill: 0.93 },
+    tool: 'Axe', durability: 900, rack: 0.34, gui: { tiltX: 14, tiltY: 152, tiltZ: -30, fill: 0.93 },
     ope: { Kind: 'Chainsaw', Model: 'chainsaw', TankLitres: 0.5, BurnIdle: 0.02, BurnFull: 0.1, Part: PART('sawchain'), Reach: 4.3, CutSeconds: 0.45 },
     modes: ['fell', 'log', 'firewood'], weight: 1200,
   },
   polesaw: {
-    tool: 'Axe', durability: 600, gui: { tiltX: 8, tiltY: 180, tiltZ: -45, fill: 0.94 },
+    tool: 'Axe', durability: 600, rack: 0.25, gui: { tiltX: 8, tiltY: 180, tiltZ: -45, fill: 0.94 },
     ope: { Kind: 'PoleSaw', Model: 'polesaw', TankLitres: 0.4, BurnIdle: 0.02, BurnFull: 0.09, Part: PART('sawchain'), Reach: 7.5, CutSeconds: 0.7 },
     modes: ['prune', 'fell'], weight: 1300,
   },
   trimmer: {
-    tool: 'Scythe', durability: 500, gui: { tiltX: 10, tiltY: 168, tiltZ: 42, fill: 0.94 },
+    tool: 'Scythe', durability: 500, rack: 0.27, gui: { tiltX: 10, tiltY: 168, tiltZ: 42, fill: 0.94 },
     ope: { Kind: 'Trimmer', Model: 'trimmer', TankLitres: 0.4, BurnIdle: 0.02, BurnFull: 0.08, Part: PART('trimmerline'), Reach: 3.6, CutSeconds: 0.09, CutRadius: 1.35, DropShare: 0.6 },
     modes: ['trim', 'clear'], weight: 900,
   },
   brushcutter: {
-    tool: 'Scythe', durability: 1200, gui: { tiltX: 12, tiltY: 160, tiltZ: 42, fill: 0.92 },
+    tool: 'Scythe', durability: 1200, rack: 0.27, gui: { tiltX: 12, tiltY: 160, tiltZ: 42, fill: 0.92 },
     ope: { Kind: 'BrushCutter', Model: 'brushcutter', TankLitres: 0.6, BurnIdle: 0.025, BurnFull: 0.11, Part: PART('cutterblade'), Reach: 4, CutSeconds: 0.07, CutRadius: 1.75, DropShare: 1 },
     modes: ['trim', 'clear'], weight: 1500,
   },
@@ -76,10 +76,37 @@ const paintTex = id => ({ base: { base: `outdoorpower:item/${id}-base` }, paint:
 const colorGroup = [{ code: 'color', states: COLORS }];
 const creative = { general: ['*'], items: ['*'], tools: ['*'], outdoorpower: ['*'] };
 
-/** Lying on the ground as it stands, 0.55 of the modelled size (32 px = 1 m in the model, 16 px = 1 block in the game). */
+/**
+ * Set down on the ground, 0.6 of the modelled size or so (32 px = 1 m in the model, 16 px = 1 block in the game): tipped along its length
+ * until it rests on the two points it would come to rest on (engine and cutting head, say), not on the lowest one alone.
+ */
 function onGround(id, scale) {
-  const c = centre(id);
-  return { translation: { x: r3((0.5 - c[0]) * scale), y: 0, z: r3((0.5 - c[2]) * scale) }, rotation: { x: 0, y: 0, z: 0 }, origin: { x: 0.5, y: 0, z: 0.5 }, scale };
+  const c = centre(id), pts = mesh(id).flatMap(t => t.p).map(p => [p[0], p[1]]).sort((a, b) => a[0] - b[0] || a[1] - b[1]), hull = [];
+  for (const p of pts) {
+    while (hull.length > 1 && (hull.at(-1)[0] - hull.at(-2)[0]) * (p[1] - hull.at(-2)[1]) - (hull.at(-1)[1] - hull.at(-2)[1]) * (p[0] - hull.at(-2)[0]) <= 0) hull.pop();
+    hull.push(p);
+  }
+  const i = Math.max(1, hull.findIndex(p => p[0] >= c[0])), [p, q] = [hull[i - 1], hull[i]], a = -Math.atan2(q[1] - p[1], q[0] - p[0]);
+  const turn = v => [0.5 + (v[0] - 0.5) * Math.cos(a) - v[1] * Math.sin(a), (v[0] - 0.5) * Math.sin(a) + v[1] * Math.cos(a)];
+  const low = turn(p)[1], mid = turn([c[0], c[1]])[0];
+  return { translation: { x: r3((0.5 - mid) * scale), y: r3(-low * scale), z: r3((0.5 - c[2]) * scale) }, rotation: { x: 0, y: 0, z: r3(a / E.D2R) }, origin: { x: 0.5, y: 0, z: 0.5 }, scale };
+}
+/** What BlockEntityToolrack does to a tool's mesh after its own transform, for a slot of a rack with that side (turn 0-3: east north west south). */
+function rackSlot(slot, turn) {
+  const M = E.M, ccw = (turn + 1) % 4, about = (m, f) => M.T(f(M.T(m, 0.5, 0.5, 0.5)), -0.5, -0.5, -0.5), q = Math.PI / 2;
+  let m = about(M.ident(), x => M.RY(x, q));
+  m = about(m, x => M.RXYZ(x, 0, ccw * q, q));
+  m = M.T(m, slot > 1 ? -0.2 : 0.3, 0.433 + (slot > 1 ? -0.1125 : 0), (slot % 2 ? -0.2 : 0.23) * (ccw % 2 ? -1 : 1));
+  return about(m, x => M.S(x, 0.6, 0.6, 0.6));
+}
+/** Hung on a tool rack, cutting end down, flat side to the wall, scale of the modelled size. */
+function racked(id, scale) {
+  const M = E.M, b = E.bounds(mesh(id)), c = centre(id);
+  // the first slot of a south rack: the wall is at z = 1, x 0.73 is the middle of the slot, the rail's face is at z 0.9
+  const turn = [0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], o = [b.hi[0], c[1], b.hi[2]], at = [0.73, 1.0, 0.9];
+  const post = rackSlot(0, 3), inv = SV.inv(post), p = M.pt(inv, at), noShift = m => m.map((v, i) => i > 11 && i < 15 ? 0 : v);
+  const e = SV.eulerXYZ(M.mul(noShift(M.S(inv, 0.6, 0.6, 0.6)), turn));
+  return { translation: { x: r3(p[0] - o[0]), y: r3(p[1] - o[1]), z: r3(p[2] - o[2]) }, rotation: { x: r3(e[0]), y: r3(e[1]), z: r3(e[2]) }, origin: { x: r3(o[0]), y: r3(o[1]), z: r3(o[2]) }, scale: r3(scale / 0.6) };
 }
 function dropped(id, scale) {
   const c = centre(id);
@@ -97,7 +124,7 @@ for (const [id, t] of Object.entries(TOOLS)) {
       ope: t.ope, modes: t.modes, heldItemPitchFollow: 0.75, rotateWhenFalling: false,
       handbook: { groupBy: [id + '-*'], extraSections: [{ title: 'outdoorpower:handbook-fuel-title', text: 'outdoorpower:handbook-fuel-text' }] },
       groundStorageTransform: onGround(id, 0.6),
-      toolrackTransform: { translation: { x: 0.2, y: 0.35, z: 0.2 }, rotation: { x: 0, y: 0, z: -90 }, origin: { x: r3(c[0]), y: r3(c[1]), z: r3(c[2]) }, scale: 0.3 },
+      toolrackTransform: racked(id, t.rack),
     },
     behaviors: [{ name: 'GroundStorable', properties: { layout: 'SingleCenter', ctrlKey: true, selectionBox: { x1: 0, y1: 0, z1: 0.2, x2: 1, y2: 0.3, z2: 0.8 }, collisionBox: { x1: 0, y1: 0, z1: 0, x2: 0, y2: 0, z2: 0 } } }],
     creativeinventory: creative,
@@ -105,6 +132,19 @@ for (const [id, t] of Object.entries(TOOLS)) {
   });
 }
 
+/** Held in front of the body (third person, idle animation anim): the model's point o at world point at, its axes turned by rot (a rotation matrix). */
+function carried(anim, o, at, rot, scale) {
+  const pose = E.seraphPose(E.tpAnims(undefined, anim)), MA = E.M.mul(E.playerModelMat({}), pose.mats.ItemAnchor), inv = SV.inv(MA);
+  const ap = pose.elems.ItemAnchor.attachmentpoints.find(p => p.code === 'RightHand'), q = E.M.pt(inv, at);
+  const noShift = m => m.map((v, i) => i > 11 && i < 15 ? 0 : v), e = SV.eulerXYZ(E.M.mul(noShift(inv), rot));
+  const n = k => +(ap[k] || 0), deg = (v, k) => r3((((v - n(k) + 180) % 360) + 360) % 360 - 180);
+  return {
+    translation: { x: r3((q[0] - o[0]) / scale - n('posX') / 16), y: r3((q[1] - o[1]) / scale - n('posY') / 16), z: r3((q[2] - o[2]) / scale - n('posZ') / 16) },
+    rotation: { x: deg(e[0], 'rotationX'), y: deg(e[1], 'rotationY'), z: deg(e[2], 'rotationZ') }, origin: { x: r3(o[0]), y: r3(o[1]), z: r3(o[2]) }, scale,
+  };
+}
+
+module.exports = { mesh, rackSlot };   // for drawing the rack outside the game
 if (has('mower')) {
   const c = centre('mower');
   write('itemtypes/lawnmower.json', {
@@ -114,7 +154,8 @@ if (has('mower')) {
     attributes: { ope: MOWER.ope, rotateWhenFalling: false, handbook: { groupBy: ['lawnmower-*'], extraSections: [{ title: 'outdoorpower:handbook-fuel-title', text: 'outdoorpower:handbook-fuel-text' }] } },
     heldTpIdleAnimation: 'holdbothhandslarge', creativeinventory: creative,
     guiTransform: gui('mower', MOWER.gui),
-    tpHandTransform: { translation: { x: -1.4, y: -1.6, z: -1.1 }, rotation: { x: -102, y: 175.4, z: 103.5 }, origin: { x: r3(c[0]), y: r3(c[1] * 0.6), z: 0.5 }, scale: 0.36 },
+    // the deck across both forearms, handle out to the left
+    tpHandTransform: carried('holdbothhandslarge', [0.5, 0.1, 0.5], [0, 0.95, 0.5], E.M.RY(E.M.ident(), 0), 0.34),
     groundTransform: dropped('mower', 2.2),
   });
   write('entities/lawnmower.json', {

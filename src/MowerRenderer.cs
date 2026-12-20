@@ -80,6 +80,7 @@ namespace OutdoorPower
         float Pushed(EntityPlayer e, float dt)
         {
             yaw = EntityLawnMower.Follow(yaw, e.Pos.Yaw, dt);
+            e.BodyYaw = yaw;   // the operator squares up to the bar instead of only turning the head
             if (!EntityLawnMower.Place(capi.World.BlockAccessor, e.Pos.X, e.Pos.Y, e.Pos.Z, yaw, mower.Pos.Dimension, pos.Y, target, out float p)) return pitch;
             float k = inHand ? 1 : Ease(dt, 10);   // swings into the hands when it is grabbed, then stays there
             pos.X += (target.X - pos.X) * k;

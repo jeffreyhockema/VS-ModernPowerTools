@@ -191,6 +191,15 @@ namespace OutdoorPower
             return true;
         }
 
+        /// <summary>Would the nose of the deck stand in a wall or over a drop, with the operator there? y: where the mower is now.</summary>
+        public static bool Blocked(IBlockAccessor ba, double ox, double y, double oz, float yaw, int dimension)
+        {
+            double sx = Math.Sin(yaw), sz = Math.Cos(yaw), x = ox + sx * (Ahead + 0.42), z = oz + sz * (Ahead + 0.42);
+            for (double side = -0.3; side < 0.31; side += 0.3)
+                if (double.IsNaN(GroundAt(ba, x + sz * side, y, z - sx * side, dimension))) return true;
+            return false;
+        }
+
         readonly Vec3d at = new();
 
         public override void OnGameTick(float dt)

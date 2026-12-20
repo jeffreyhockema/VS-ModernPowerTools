@@ -17,6 +17,16 @@ namespace OutdoorPower
         public override int TryPutLiquid(BlockPos pos, ItemStack liquidStack, float desiredLitres) =>
             Fuel.IsFuel(liquidStack) ? base.TryPutLiquid(pos, liquidStack, desiredLitres) : 0;
 
+        // the can stands at the angle it was put down; the plain bucket it is based on is round and need not care
+        Cuboidf[] Turned(IBlockAccessor ba, BlockPos pos, Cuboidf[] boxes)
+        {
+            if (boxes == null || ba.GetBlockEntity(pos) is not BlockEntityBucket { MeshAngle: not 0 } can) return boxes;
+            return Array.ConvertAll(boxes, b => b.RotatedCopy(0, can.MeshAngle * GameMath.RAD2DEG, 0, new Vec3d(0.5, 0, 0.5)));
+        }
+
+        public override Cuboidf[] GetSelectionBoxes(IBlockAccessor ba, BlockPos pos) => Turned(ba, pos, base.GetSelectionBoxes(ba, pos));
+        public override Cuboidf[] GetCollisionBoxes(IBlockAccessor ba, BlockPos pos) => Turned(ba, pos, base.GetCollisionBoxes(ba, pos));
+
         static float LitresMade(IRecipeBase recipe)
         {
             ItemStack output = (recipe as GridRecipe)?.Output?.ResolvedItemStack;

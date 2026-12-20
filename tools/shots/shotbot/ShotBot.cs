@@ -95,9 +95,25 @@ public class ShotBotSystem : ModSystem, IRenderer
             try { File.AppendAllText(Path.Combine(dir, "chat.txt"), message + "\n"); } catch { }
         };
         api.Event.RegisterRenderer(this, EnumRenderStage.Done, "shotbot");
+        api.Event.RegisterRenderer(new Pin(this), EnumRenderStage.Before, "shotbot-pin");
     }
 
     public void Dispose() { }
+
+    /// <summary>The body faces the pinned way while the frame is drawn: the camera was placed before, from the mouse.</summary>
+    class Pin : IRenderer
+    {
+        readonly ShotBotSystem bot;
+        public Pin(ShotBotSystem bot) => this.bot = bot;
+        public double RenderOrder => 0.3;
+        public int RenderRange => 1;
+        public void Dispose() { }
+        public void OnRenderFrame(float dt, EnumRenderStage stage)
+        {
+            if (bot.pinBodyYaw is not float yaw || bot.capi.World.Player?.Entity is not { } e) return;
+            e.Pos.Yaw = yaw; e.BodyYaw = yaw; e.WalkYaw = yaw; e.Pos.Pitch = (float)Math.PI + 0.25f;
+        }
+    }
 
     void Log(string s)
     {
@@ -132,6 +148,7 @@ public class ShotBotSystem : ModSystem, IRenderer
     DateTime holdUntil = DateTime.MinValue;
     int[] holdKeys = Array.Empty<int>();
     bool? holdImmersive;
+    int useMs;
     DateTime useUntil = DateTime.MinValue;   // `use`: the right mouse button is held until then
     DateTime attackUntil = DateTime.MinValue;   // `attack`: the left mouse button is held until then
     string useSeen = "None";                 // `use`: the hand interaction the player was in while it was held (None: the click did nothing)
@@ -152,12 +169,21 @@ public class ShotBotSystem : ModSystem, IRenderer
     /// <summary>The client's own key state (ClientMain.KeyboardState), which the player's controls read every tick.</summary>
     bool[] KeyState() => capi.World.GetType().GetField("KeyboardState", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.GetValue(capi.World) as bool[];
 
+    void LetGo()
+    {
+        bool[] keys = KeyState();
+        if (keys != null) foreach (int k in holdKeys) if (k >= 0 && k < keys.Length) keys[k] = false;
+    }
+
     void Hold(DateTime now)
     {
         if (useUntil != DateTime.MinValue)
         {
             // the real input path: the game's own in-world mouse state, which its interaction code reads every frame
-            capi.Input.InWorldMouseButton.Right = now < useUntil;
+            // an unfocused window never grabs the mouse, so the game picks with the parked cursor: put it on the crosshair
+            foreach ((string f, int v) in new[] { ("MouseCurrentX", capi.Render.FrameWidth / 2), ("MouseCurrentY", capi.Render.FrameHeight / 2) })
+                capi.World.GetType().GetField(f, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.SetValue(capi.World, v);
+            capi.Input.InWorldMouseButton.Right = now < useUntil && now > useUntil.AddMilliseconds(-useMs + 120);
             var handUse = capi.World.Player?.Entity?.Controls.HandUse ?? EnumHandInteract.None;
             if (handUse != EnumHandInteract.None) useSeen = handUse.ToString();
             if (now >= useUntil) useUntil = DateTime.MinValue;
@@ -683,6 +709,7 @@ public class ShotBotSystem : ModSystem, IRenderer
             case "hold":
             {
                 int ms = (int)D(p[1]);
+                LetGo();
                 holdKeys = p.Skip(2).Select(code => capi.Input.GetHotKeyByCode(code)?.CurrentMapping?.KeyCode ?? -1).ToArray();
                 holdImmersive = capi.Settings.Bool["immersiveMouseMode"];
                 capi.Settings.Bool["immersiveMouseMode"] = true;
@@ -695,6 +722,7 @@ public class ShotBotSystem : ModSystem, IRenderer
             {
                 // VS Cycle: as hold, but the next command runs at once (a shot while the throttle is still held)
                 int ms = (int)D(p[1]);
+                LetGo();
                 holdKeys = p.Skip(2).Select(code => capi.Input.GetHotKeyByCode(code)?.CurrentMapping?.KeyCode ?? -1).ToArray();
                 holdImmersive ??= capi.Settings.Bool["immersiveMouseMode"];
                 capi.Settings.Bool["immersiveMouseMode"] = true;
@@ -778,7 +806,8 @@ public class ShotBotSystem : ModSystem, IRenderer
                 // use [ms] [hotkey...]: holds the RIGHT mouse button (use / place / interact) for ms (default 200) on whatever the
                 // crosshair targets, with the hotkeys held too (`use 300 sprint` = Ctrl + right click). `hold` holds keys only.
                 // Logs the held stack and the crosshair target before and after, so a scenario can read what the click did.
-                int ms = p.Length > 1 ? (int)D(p[1]) : 200;
+                int ms = p.Length > 1 ? (int)D(p[1]) + 120 : 320;   // (the first 120 ms only put the cursor on the crosshair)
+                useMs = ms;
                 var keys = p.Skip(2).Select(code => capi.Input.GetHotKeyByCode(code)?.CurrentMapping?.KeyCode ?? -1).ToArray();
                 var player = capi.World.Player;
                 string Stack() { var s = player.InventoryManager.ActiveHotbarSlot; return s?.Itemstack == null ? "nothing" : s.Itemstack.Collectible.Code + " x" + s.Itemstack.StackSize; }
@@ -788,6 +817,7 @@ public class ShotBotSystem : ModSystem, IRenderer
                 holdImmersive ??= capi.Settings.Bool["immersiveMouseMode"];
                 capi.Settings.Bool["immersiveMouseMode"] = true;
                 holdUntil = DateTime.UtcNow.AddMilliseconds(ms);
+                LetGo();
                 holdKeys = keys.Length > 0 ? keys : new[] { -1 };   // (-1: so Hold runs and restores the setting when the time is up)
                 useUntil = holdUntil;
                 useSeen = "None";
