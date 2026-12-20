@@ -212,12 +212,15 @@ public class ShotBotSystem : ModSystem, IRenderer
 
     void Hold(DateTime now)
     {
-        if (useUntil != DateTime.MinValue)
+        if (useUntil != DateTime.MinValue || attackUntil != DateTime.MinValue)
         {
-            // the real input path: the game's own in-world mouse state, which its interaction code reads every frame
             // an unfocused window never grabs the mouse, so the game picks with the parked cursor: put it on the crosshair
             foreach ((string f, int v) in new[] { ("MouseCurrentX", capi.Render.FrameWidth / 2), ("MouseCurrentY", capi.Render.FrameHeight / 2) })
                 capi.World.GetType().GetField(f, BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.SetValue(capi.World, v);
+        }
+        if (useUntil != DateTime.MinValue)
+        {
+            // the real input path: the game's own in-world mouse state, which its interaction code reads every frame
             capi.Input.InWorldMouseButton.Right = now < useUntil && now > useUntil.AddMilliseconds(-useMs + 120);
             var handUse = capi.World.Player?.Entity?.Controls.HandUse ?? EnumHandInteract.None;
             if (handUse != EnumHandInteract.None) useSeen = handUse + (capi.World.Player.Entity.Controls.ShiftKey ? " with shift" : "");

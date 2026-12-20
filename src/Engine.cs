@@ -3,7 +3,8 @@ using System;
 namespace OutdoorPower
 {
     /// <summary>
-    /// A small pull-start engine on the server: cord pulls, the chance to catch, idling and throttle. It knows
+    /// A small pull-start engine on the server: cord pulls, the chance to catch, idling and throttle; or an electric motor, which
+    /// runs while the trigger is held. It knows
     /// nothing about who holds it; <see cref="ToolSession"/> and <see cref="EntityLawnMower"/> feed it every tick.
     /// </summary>
     public class Engine
@@ -13,6 +14,8 @@ namespace OutdoorPower
         /// <summary>An engine that ran less than this many seconds ago is warm and catches at once.</summary>
         const double WarmSeconds = 90;
 
+        /// <summary>No cord and no idling.</summary>
+        public bool Electric;
         public EngineState State { get; private set; }
         /// <summary>Cord pulls so far (see EngineSync).</summary>
         public int Pulls { get; private set; }
@@ -47,6 +50,11 @@ namespace OutdoorPower
         /// <summary>Advances the pull, or follows the throttle. cutting only matters with the throttle open.</summary>
         public void Tick(float dt, bool throttle, bool cutting)
         {
+            if (Electric)
+            {
+                State = !throttle ? EngineState.Off : cutting ? EngineState.Cut : EngineState.Rev;
+                return;
+            }
             if (Pulling)
             {
                 timer += dt;

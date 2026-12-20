@@ -7873,6 +7873,6676 @@
   "op": "add",
   "path": "/animations/-",
   "value": {
+   "name": "ope-jackhammer-hold",
+   "code": "ope-jackhammer-hold",
+   "quantityframes": 96,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -5.52,
+       "rotationY": 11.48,
+       "rotationZ": 48.62
+      },
+      "LowerArmR": {
+       "rotationX": 0.07,
+       "rotationY": 0.1,
+       "rotationZ": -88.9
+      },
+      "ItemAnchor": {
+       "rotationX": -3.85,
+       "rotationY": 0.01,
+       "rotationZ": 2.76
+      },
+      "UpperArmL": {
+       "rotationX": 43.09,
+       "rotationY": 4.45,
+       "rotationZ": -46.02
+      },
+      "LowerArmL": {
+       "rotationX": -4.71,
+       "rotationY": 104.61,
+       "rotationZ": -5.41
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -5.58,
+       "rotationY": 11.47,
+       "rotationZ": 49.52
+      },
+      "LowerArmR": {
+       "rotationX": -0.07,
+       "rotationY": 0.3,
+       "rotationZ": -90.26
+      },
+      "ItemAnchor": {
+       "rotationX": -3.68,
+       "rotationY": -0.1,
+       "rotationZ": 2.17
+      },
+      "UpperArmL": {
+       "rotationX": 41.63,
+       "rotationY": 3.2,
+       "rotationZ": -45.87
+      },
+      "LowerArmL": {
+       "rotationX": 0.43,
+       "rotationY": 98.61,
+       "rotationZ": -9.5
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -5.85,
+       "rotationY": 11.89,
+       "rotationZ": 49.69
+      },
+      "LowerArmR": {
+       "rotationX": -0.39,
+       "rotationY": 0.37,
+       "rotationZ": -90.35
+      },
+      "ItemAnchor": {
+       "rotationX": -2.88,
+       "rotationY": -0.4,
+       "rotationZ": 1.37
+      },
+      "UpperArmL": {
+       "rotationX": 41.78,
+       "rotationY": 3.38,
+       "rotationZ": -46.05
+      },
+      "LowerArmL": {
+       "rotationX": 0.42,
+       "rotationY": 97.91,
+       "rotationZ": -9.15
+      }
+     }
+    },
+    {
+     "frame": 48,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -6.07,
+       "rotationY": 12.3,
+       "rotationZ": 48.95
+      },
+      "LowerArmR": {
+       "rotationX": -0.57,
+       "rotationY": 0.22,
+       "rotationZ": -89.07
+      },
+      "ItemAnchor": {
+       "rotationX": -2.27,
+       "rotationY": -0.6,
+       "rotationZ": 1.16
+      },
+      "UpperArmL": {
+       "rotationX": 41.75,
+       "rotationY": 1.89,
+       "rotationZ": -45.9
+      },
+      "LowerArmL": {
+       "rotationX": 0.44,
+       "rotationY": 99.74,
+       "rotationZ": -10.11
+      }
+     }
+    },
+    {
+     "frame": 64,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -6.01,
+       "rotationY": 12.3,
+       "rotationZ": 48.04
+      },
+      "LowerArmR": {
+       "rotationX": -0.44,
+       "rotationY": 0,
+       "rotationZ": -87.7
+      },
+      "ItemAnchor": {
+       "rotationX": -2.46,
+       "rotationY": -0.48,
+       "rotationZ": 1.75
+      },
+      "UpperArmL": {
+       "rotationX": 41.85,
+       "rotationY": 1.94,
+       "rotationZ": -45.49
+      },
+      "LowerArmL": {
+       "rotationX": 0.2,
+       "rotationY": 100.83,
+       "rotationZ": -10.46
+      }
+     }
+    },
+    {
+     "frame": 80,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -5.74,
+       "rotationY": 11.89,
+       "rotationZ": 47.87
+      },
+      "LowerArmR": {
+       "rotationX": -0.11,
+       "rotationY": -0.05,
+       "rotationZ": -87.61
+      },
+      "ItemAnchor": {
+       "rotationX": -3.24,
+       "rotationY": -0.17,
+       "rotationZ": 2.54
+      },
+      "UpperArmL": {
+       "rotationX": 41.67,
+       "rotationY": 2.18,
+       "rotationZ": -45.23
+      },
+      "LowerArmL": {
+       "rotationX": 0.22,
+       "rotationY": 100.91,
+       "rotationZ": -10.56
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-jackhammer-hold-fp",
+   "code": "ope-jackhammer-hold-fp",
+   "quantityframes": 96,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.76,
+       "rotationY": -20.33,
+       "rotationZ": 8.27,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -4.56,
+       "rotationY": -1.06,
+       "rotationZ": -98.57
+      },
+      "ItemAnchor": {
+       "rotationX": -55.54,
+       "rotationY": -18.04,
+       "rotationZ": 8.53
+      },
+      "UpperArmL": {
+       "rotationX": -24.95,
+       "rotationY": -28.76,
+       "rotationZ": -58.35,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.98,
+       "rotationZ": -65.77
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.86,
+       "rotationY": -20.62,
+       "rotationZ": 8.11,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -4.81,
+       "rotationY": -0.92,
+       "rotationZ": -99.07
+      },
+      "ItemAnchor": {
+       "rotationX": -55.18,
+       "rotationY": -18.7,
+       "rotationZ": 8.41
+      },
+      "UpperArmL": {
+       "rotationX": -25.6,
+       "rotationY": -28.17,
+       "rotationZ": -59.44,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.92,
+       "rotationZ": -66.11
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.7,
+       "rotationY": -20.53,
+       "rotationZ": 8.23,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -4.85,
+       "rotationY": -0.84,
+       "rotationZ": -99.35
+      },
+      "ItemAnchor": {
+       "rotationX": -54.42,
+       "rotationY": -18.77,
+       "rotationZ": 8.28
+      },
+      "UpperArmL": {
+       "rotationX": -25.79,
+       "rotationY": -27.91,
+       "rotationZ": -60.25,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.01,
+       "rotationZ": -65.58
+      }
+     }
+    },
+    {
+     "frame": 48,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.43,
+       "rotationY": -20.14,
+       "rotationZ": 8.51,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -4.64,
+       "rotationY": -0.91,
+       "rotationZ": -99.12
+      },
+      "ItemAnchor": {
+       "rotationX": -54.04,
+       "rotationY": -18.2,
+       "rotationZ": 8.25
+      },
+      "UpperArmL": {
+       "rotationX": -25.33,
+       "rotationY": -28.24,
+       "rotationZ": -59.97,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.14,
+       "rotationZ": -64.73
+      }
+     }
+    },
+    {
+     "frame": 64,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.33,
+       "rotationY": -19.86,
+       "rotationZ": 8.67,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -4.4,
+       "rotationY": -1.05,
+       "rotationZ": -98.6
+      },
+      "ItemAnchor": {
+       "rotationX": -54.4,
+       "rotationY": -17.55,
+       "rotationZ": 8.37
+      },
+      "UpperArmL": {
+       "rotationX": -24.68,
+       "rotationY": -28.81,
+       "rotationZ": -58.91,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.2,
+       "rotationZ": -64.36
+      }
+     }
+    },
+    {
+     "frame": 80,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.49,
+       "rotationY": -19.95,
+       "rotationZ": 8.55,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -4.36,
+       "rotationY": -1.12,
+       "rotationZ": -98.32
+      },
+      "ItemAnchor": {
+       "rotationX": -55.15,
+       "rotationY": -17.47,
+       "rotationZ": 8.51
+      },
+      "UpperArmL": {
+       "rotationX": -24.49,
+       "rotationY": -29.07,
+       "rotationZ": -58.1,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.12,
+       "rotationZ": -64.87
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-jackhammer-rev",
+   "code": "ope-jackhammer-rev",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.66,
+       "rotationY": 7.68,
+       "rotationZ": 45.8
+      },
+      "LowerArmR": {
+       "rotationX": -0.03,
+       "rotationY": 1.86,
+       "rotationZ": -99.24
+      },
+      "ItemAnchor": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "UpperArmL": {
+       "rotationX": 8.92,
+       "rotationY": -31.78,
+       "rotationZ": -48.5
+      },
+      "LowerArmL": {
+       "rotationX": -0.33,
+       "rotationY": 14.65,
+       "rotationZ": -24.23
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 5
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 4
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-jackhammer-rev-fp",
+   "code": "ope-jackhammer-rev-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.44,
+       "rotationY": -20.01,
+       "rotationZ": 5.17,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -4.75,
+       "rotationY": -1.24,
+       "rotationZ": -97.46
+      },
+      "ItemAnchor": {
+       "rotationX": -52.6,
+       "rotationY": -19.4,
+       "rotationZ": 9.27
+      },
+      "UpperArmL": {
+       "rotationX": -25.54,
+       "rotationY": -27.13,
+       "rotationZ": -64.04,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.06,
+       "rotationY": 3.97,
+       "rotationZ": -59.76
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-jackhammer-cut",
+   "code": "ope-jackhammer-cut",
+   "quantityframes": 12,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.53,
+       "rotationY": 5.42,
+       "rotationZ": 36.18
+      },
+      "LowerArmR": {
+       "rotationX": -0.72,
+       "rotationY": 2.24,
+       "rotationZ": -100.86
+      },
+      "ItemAnchor": {
+       "rotationX": 0.3,
+       "rotationY": -0.72,
+       "rotationZ": 0.45
+      },
+      "UpperArmL": {
+       "rotationX": 4.88,
+       "rotationY": -31.36,
+       "rotationZ": -61.25
+      },
+      "LowerArmL": {
+       "rotationX": -0.33,
+       "rotationY": 14.79,
+       "rotationZ": -23.98
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 12
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 2
+      }
+     }
+    },
+    {
+     "frame": 3,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.27,
+       "rotationY": 4.37,
+       "rotationZ": 40.06
+      },
+      "LowerArmR": {
+       "rotationX": -0.4,
+       "rotationY": 2.51,
+       "rotationZ": -103.17
+      },
+      "ItemAnchor": {
+       "rotationX": -0.81,
+       "rotationY": -0.32,
+       "rotationZ": -1.91
+      },
+      "UpperArmL": {
+       "rotationX": -0.26,
+       "rotationY": -34.19,
+       "rotationZ": -57.81
+      },
+      "LowerArmL": {
+       "rotationX": -0.18,
+       "rotationY": 9.71,
+       "rotationZ": -35.33
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 12
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 2
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.83,
+       "rotationY": 6.65,
+       "rotationZ": 41.81
+      },
+      "LowerArmR": {
+       "rotationX": -0.39,
+       "rotationY": 2.41,
+       "rotationZ": -101.42
+      },
+      "ItemAnchor": {
+       "rotationX": 1.37,
+       "rotationY": -0.52,
+       "rotationZ": -4.81
+      },
+      "UpperArmL": {
+       "rotationX": -0.75,
+       "rotationY": -34.95,
+       "rotationZ": -54.84
+      },
+      "LowerArmL": {
+       "rotationX": -0.16,
+       "rotationY": 9.1,
+       "rotationZ": -37.22
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 12
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 2
+      }
+     }
+    },
+    {
+     "frame": 9,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.06,
+       "rotationY": 7.48,
+       "rotationZ": 37.95
+      },
+      "LowerArmR": {
+       "rotationX": -0.69,
+       "rotationY": 2.14,
+       "rotationZ": -99.23
+      },
+      "ItemAnchor": {
+       "rotationX": 2.25,
+       "rotationY": -0.84,
+       "rotationZ": -2.31
+      },
+      "UpperArmL": {
+       "rotationX": 3.52,
+       "rotationY": -32.28,
+       "rotationZ": -58.36
+      },
+      "LowerArmL": {
+       "rotationX": -0.28,
+       "rotationY": 13.44,
+       "rotationZ": -26.42
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 12
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 2
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-jackhammer-cut-fp",
+   "code": "ope-jackhammer-cut-fp",
+   "quantityframes": 12,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 23.25,
+       "rotationY": -17.71,
+       "rotationZ": -2.91,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -4.16,
+       "rotationY": -2.12,
+       "rotationZ": -92.93
+      },
+      "ItemAnchor": {
+       "rotationX": -46.8,
+       "rotationY": -20.96,
+       "rotationZ": 13.65
+      },
+      "UpperArmL": {
+       "rotationX": -22.8,
+       "rotationY": -24.94,
+       "rotationZ": -73.85,
+       "offsetX": -0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.14,
+       "rotationY": 8.03,
+       "rotationZ": -40.82
+      }
+     }
+    },
+    {
+     "frame": 3,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.03,
+       "rotationY": -19.02,
+       "rotationZ": -1.18,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -4.51,
+       "rotationY": -1.71,
+       "rotationZ": -94.94
+      },
+      "ItemAnchor": {
+       "rotationX": -47.74,
+       "rotationY": -21.64,
+       "rotationZ": 13.19
+      },
+      "UpperArmL": {
+       "rotationX": -24.42,
+       "rotationY": -25.06,
+       "rotationZ": -72.68,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.11,
+       "rotationY": 6.71,
+       "rotationZ": -46
+      }
+     }
+    },
+    {
+     "frame": 6,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 23.84,
+       "rotationY": -18.8,
+       "rotationZ": 1.73,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -4.25,
+       "rotationY": -1.32,
+       "rotationZ": -96.76
+      },
+      "ItemAnchor": {
+       "rotationX": -48,
+       "rotationY": -20.47,
+       "rotationZ": 12.9
+      },
+      "UpperArmL": {
+       "rotationX": -24.43,
+       "rotationY": -25.96,
+       "rotationZ": -69.32,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.09,
+       "rotationY": 5.87,
+       "rotationZ": -49.77
+      }
+     }
+    },
+    {
+     "frame": 9,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 23.06,
+       "rotationY": -17.46,
+       "rotationZ": -0.04,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -3.91,
+       "rotationY": -1.71,
+       "rotationZ": -94.79
+      },
+      "ItemAnchor": {
+       "rotationX": -46.99,
+       "rotationY": -19.85,
+       "rotationZ": 13.41
+      },
+      "UpperArmL": {
+       "rotationX": -23.09,
+       "rotationY": -25.8,
+       "rotationZ": -70.43,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.11,
+       "rotationY": 6.99,
+       "rotationZ": -44.86
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-jackhammer-pull",
+   "code": "ope-jackhammer-pull",
+   "quantityframes": 26,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.79,
+       "rotationY": 8.26,
+       "rotationZ": 22.31
+      },
+      "LowerArmR": {
+       "rotationX": -0.01,
+       "rotationY": -1.02,
+       "rotationZ": -78.98
+      },
+      "ItemAnchor": {
+       "rotationX": 0.09,
+       "rotationY": -0.03,
+       "rotationZ": -1.13
+      },
+      "UpperArmL": {
+       "rotationX": -4.07,
+       "rotationY": -44.36,
+       "rotationZ": -24.18
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.61,
+       "rotationZ": -61.92
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 12
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.84,
+       "rotationY": 8.46,
+       "rotationZ": 21.92
+      },
+      "LowerArmR": {
+       "rotationX": 0.15,
+       "rotationY": -1.15,
+       "rotationZ": -77.58
+      },
+      "ItemAnchor": {
+       "rotationX": 0.4,
+       "rotationY": 0.11,
+       "rotationZ": -2.95
+      },
+      "UpperArmL": {
+       "rotationX": -4,
+       "rotationY": -44.55,
+       "rotationZ": -23.93
+      },
+      "LowerArmL": {
+       "rotationX": -0.06,
+       "rotationY": 3.67,
+       "rotationZ": -61.55
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 12
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 7,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.16,
+       "rotationY": 3.34,
+       "rotationZ": 24.92
+      },
+      "LowerArmR": {
+       "rotationX": -0.34,
+       "rotationY": -0.72,
+       "rotationZ": -82.04
+      },
+      "ItemAnchor": {
+       "rotationX": -0.72,
+       "rotationY": -0.39,
+       "rotationZ": 1.54
+      },
+      "UpperArmL": {
+       "rotationX": -7.48,
+       "rotationY": -48.64,
+       "rotationZ": -17.34
+      },
+      "LowerArmL": {
+       "rotationX": 0.01,
+       "rotationY": -0.65,
+       "rotationZ": -90.76
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 4.5,
+       "rotationZ": 12
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": -4.5,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.48,
+       "rotationY": -2.86,
+       "rotationZ": 27.82
+      },
+      "LowerArmR": {
+       "rotationX": -0.61,
+       "rotationY": -0.41,
+       "rotationZ": -85.02
+      },
+      "ItemAnchor": {
+       "rotationX": -1.78,
+       "rotationY": -0.75,
+       "rotationZ": 3.98
+      },
+      "UpperArmL": {
+       "rotationX": -11.76,
+       "rotationY": -51.85,
+       "rotationZ": -22.14
+      },
+      "LowerArmL": {
+       "rotationX": 0.06,
+       "rotationY": -4.37,
+       "rotationZ": -114.35
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 10,
+       "rotationZ": 12
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": -10,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 13,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.52,
+       "rotationY": -2.66,
+       "rotationZ": 27.54
+      },
+      "LowerArmR": {
+       "rotationX": -0.5,
+       "rotationY": -0.53,
+       "rotationZ": -83.96
+      },
+      "ItemAnchor": {
+       "rotationX": -1.56,
+       "rotationY": -0.59,
+       "rotationZ": 2.54
+      },
+      "UpperArmL": {
+       "rotationX": -11.52,
+       "rotationY": -52.33,
+       "rotationZ": -20.56
+      },
+      "LowerArmL": {
+       "rotationX": 0.06,
+       "rotationY": -4.48,
+       "rotationZ": -114.96
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 10,
+       "rotationZ": 12
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": -10,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 18,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.22,
+       "rotationY": 3.6,
+       "rotationZ": 24.47
+      },
+      "LowerArmR": {
+       "rotationX": -0.16,
+       "rotationY": -0.88,
+       "rotationZ": -80.41
+      },
+      "ItemAnchor": {
+       "rotationX": -0.36,
+       "rotationY": -0.18,
+       "rotationZ": -0.63
+      },
+      "UpperArmL": {
+       "rotationX": -7.37,
+       "rotationY": -49.07,
+       "rotationZ": -16.31
+      },
+      "LowerArmL": {
+       "rotationX": 0.01,
+       "rotationY": -0.66,
+       "rotationZ": -90.84
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 4.5,
+       "rotationZ": 12
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": -4.5,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 22,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.79,
+       "rotationY": 8.26,
+       "rotationZ": 22.31
+      },
+      "LowerArmR": {
+       "rotationX": -0.01,
+       "rotationY": -1.02,
+       "rotationZ": -78.98
+      },
+      "ItemAnchor": {
+       "rotationX": 0.09,
+       "rotationY": -0.03,
+       "rotationZ": -1.13
+      },
+      "UpperArmL": {
+       "rotationX": -4.07,
+       "rotationY": -44.36,
+       "rotationZ": -24.18
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.61,
+       "rotationZ": -61.92
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 12
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-jackhammer-pull-fp",
+   "code": "ope-jackhammer-pull-fp",
+   "quantityframes": 26,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 14.06,
+       "rotationY": -4.06,
+       "rotationZ": -1.73,
+       "offsetX": 0,
+       "offsetY": 0.03,
+       "offsetZ": 0
+      },
+      "LowerArmR": {
+       "rotationX": -2.02,
+       "rotationY": -0.46,
+       "rotationZ": -97.21
+      },
+      "ItemAnchor": {
+       "rotationX": -20.03,
+       "rotationY": -18.87,
+       "rotationZ": 33.32
+      },
+      "UpperArmL": {
+       "rotationX": -23.8,
+       "rotationY": -34.37,
+       "rotationZ": -61.07,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.58,
+       "rotationZ": -68.25
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 13.83,
+       "rotationY": -3.89,
+       "rotationZ": -0.58,
+       "offsetX": 0,
+       "offsetY": 0.03,
+       "offsetZ": 0
+      },
+      "LowerArmR": {
+       "rotationX": -1.93,
+       "rotationY": -0.41,
+       "rotationZ": -97.38
+      },
+      "ItemAnchor": {
+       "rotationX": -20.37,
+       "rotationY": -17.99,
+       "rotationZ": 31.55
+      },
+      "UpperArmL": {
+       "rotationX": -23.64,
+       "rotationY": -34.88,
+       "rotationZ": -59.96,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.4,
+       "rotationZ": -69.44
+      }
+     }
+    },
+    {
+     "frame": 7,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 14.52,
+       "rotationY": -4.42,
+       "rotationZ": -4.07,
+       "offsetX": 0,
+       "offsetY": 0.04,
+       "offsetZ": 0
+      },
+      "LowerArmR": {
+       "rotationX": -2.21,
+       "rotationY": -0.57,
+       "rotationZ": -96.78
+      },
+      "ItemAnchor": {
+       "rotationX": -19.26,
+       "rotationY": -20.6,
+       "rotationZ": 36.86
+      },
+      "UpperArmL": {
+       "rotationX": -29.83,
+       "rotationY": -29.84,
+       "rotationZ": -67.79,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.01,
+       "rotationY": 0.52,
+       "rotationZ": -82.35
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 14.97,
+       "rotationY": -4.78,
+       "rotationZ": -6.45,
+       "offsetX": 0,
+       "offsetY": 0.04,
+       "offsetZ": 0
+      },
+      "LowerArmR": {
+       "rotationX": -2.4,
+       "rotationY": -0.7,
+       "rotationZ": -96.22
+      },
+      "ItemAnchor": {
+       "rotationX": -18.37,
+       "rotationY": -22.25,
+       "rotationZ": 40.38
+      },
+      "UpperArmL": {
+       "rotationX": -37.83,
+       "rotationY": -16.73,
+       "rotationZ": -83.94,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0,
+       "rotationY": -0.1,
+       "rotationZ": -86.88
+      }
+     }
+    },
+    {
+     "frame": 13,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 14.79,
+       "rotationY": -4.63,
+       "rotationZ": -5.49,
+       "offsetX": 0,
+       "offsetY": 0.04,
+       "offsetZ": 0
+      },
+      "LowerArmR": {
+       "rotationX": -2.32,
+       "rotationY": -0.65,
+       "rotationZ": -96.46
+      },
+      "ItemAnchor": {
+       "rotationX": -18.74,
+       "rotationY": -21.6,
+       "rotationZ": 38.97
+      },
+      "UpperArmL": {
+       "rotationX": -37.79,
+       "rotationY": -17.5,
+       "rotationZ": -82.98,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.01,
+       "rotationY": -0.36,
+       "rotationZ": -88.72
+      }
+     }
+    },
+    {
+     "frame": 18,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 14.24,
+       "rotationY": -4.2,
+       "rotationZ": -2.66,
+       "offsetX": 0,
+       "offsetY": 0.03,
+       "offsetZ": 0
+      },
+      "LowerArmR": {
+       "rotationX": -2.1,
+       "rotationY": -0.5,
+       "rotationZ": -97.06
+      },
+      "ItemAnchor": {
+       "rotationX": -19.74,
+       "rotationY": -19.57,
+       "rotationZ": 34.74
+      },
+      "UpperArmL": {
+       "rotationX": -29.58,
+       "rotationY": -30.79,
+       "rotationZ": -66.21,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0,
+       "rotationY": 0.25,
+       "rotationZ": -84.31
+      }
+     }
+    },
+    {
+     "frame": 22,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 14.06,
+       "rotationY": -4.06,
+       "rotationZ": -1.73,
+       "offsetX": 0,
+       "offsetY": 0.03,
+       "offsetZ": 0
+      },
+      "LowerArmR": {
+       "rotationX": -2.02,
+       "rotationY": -0.46,
+       "rotationZ": -97.21
+      },
+      "ItemAnchor": {
+       "rotationX": -20.03,
+       "rotationY": -18.87,
+       "rotationZ": 33.32
+      },
+      "UpperArmL": {
+       "rotationX": -23.8,
+       "rotationY": -34.37,
+       "rotationZ": -61.07,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.58,
+       "rotationZ": -68.25
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-cutoffsaw-hold",
+   "code": "ope-cutoffsaw-hold",
+   "quantityframes": 96,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -4.57,
+       "rotationY": 9.26,
+       "rotationZ": 31.36
+      },
+      "LowerArmR": {
+       "rotationX": 1.25,
+       "rotationY": -1.01,
+       "rotationZ": -81.07
+      },
+      "ItemAnchor": {
+       "rotationX": -7.42,
+       "rotationY": 1.43,
+       "rotationZ": 0.91
+      },
+      "UpperArmL": {
+       "rotationX": 13.55,
+       "rotationY": -28.92,
+       "rotationZ": -36.17
+      },
+      "LowerArmL": {
+       "rotationX": -0.45,
+       "rotationY": 17.89,
+       "rotationZ": -19.53
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -4.62,
+       "rotationY": 9.28,
+       "rotationZ": 32.23
+      },
+      "LowerArmR": {
+       "rotationX": 1.03,
+       "rotationY": -0.82,
+       "rotationZ": -82.73
+      },
+      "ItemAnchor": {
+       "rotationX": -7.16,
+       "rotationY": 1.25,
+       "rotationZ": 0.47
+      },
+      "UpperArmL": {
+       "rotationX": 10.65,
+       "rotationY": -31.91,
+       "rotationZ": -34.64
+      },
+      "LowerArmL": {
+       "rotationX": -0.3,
+       "rotationY": 13.8,
+       "rotationZ": -25.75
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -4.84,
+       "rotationY": 9.61,
+       "rotationZ": 32.37
+      },
+      "LowerArmR": {
+       "rotationX": 0.74,
+       "rotationY": -0.79,
+       "rotationZ": -82.83
+      },
+      "ItemAnchor": {
+       "rotationX": -6.28,
+       "rotationY": 1.01,
+       "rotationZ": -0.4
+      },
+      "UpperArmL": {
+       "rotationX": 10.21,
+       "rotationY": -32.42,
+       "rotationZ": -34.52
+      },
+      "LowerArmL": {
+       "rotationX": -0.27,
+       "rotationY": 13.16,
+       "rotationZ": -27
+      }
+     }
+    },
+    {
+     "frame": 48,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -5,
+       "rotationY": 9.9,
+       "rotationZ": 31.64
+      },
+      "LowerArmR": {
+       "rotationX": 0.65,
+       "rotationY": -0.96,
+       "rotationZ": -81.28
+      },
+      "ItemAnchor": {
+       "rotationX": -5.69,
+       "rotationY": 0.94,
+       "rotationZ": -0.83
+      },
+      "UpperArmL": {
+       "rotationX": 12.13,
+       "rotationY": -30.63,
+       "rotationZ": -35.8
+      },
+      "LowerArmL": {
+       "rotationX": -0.37,
+       "rotationY": 15.73,
+       "rotationZ": -22.52
+      }
+     }
+    },
+    {
+     "frame": 64,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -4.96,
+       "rotationY": 9.87,
+       "rotationZ": 30.75
+      },
+      "LowerArmR": {
+       "rotationX": 0.85,
+       "rotationY": -1.16,
+       "rotationZ": -79.6
+      },
+      "ItemAnchor": {
+       "rotationX": -5.97,
+       "rotationY": 1.12,
+       "rotationZ": -0.39
+      },
+      "UpperArmL": {
+       "rotationX": 16.32,
+       "rotationY": -26.02,
+       "rotationZ": -37.53
+      },
+      "LowerArmL": {
+       "rotationX": -0.64,
+       "rotationY": 21.81,
+       "rotationZ": -15.38
+      }
+     }
+    },
+    {
+     "frame": 80,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -4.74,
+       "rotationY": 9.55,
+       "rotationZ": 30.61
+      },
+      "LowerArmR": {
+       "rotationX": 1.16,
+       "rotationY": -1.18,
+       "rotationZ": -79.49
+      },
+      "ItemAnchor": {
+       "rotationX": -6.82,
+       "rotationY": 1.38,
+       "rotationZ": 0.48
+      },
+      "UpperArmL": {
+       "rotationX": 17.81,
+       "rotationY": -24.11,
+       "rotationZ": -37.86
+      },
+      "LowerArmL": {
+       "rotationX": -0.77,
+       "rotationY": 24.2,
+       "rotationZ": -13.41
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-cutoffsaw-hold-fp",
+   "code": "ope-cutoffsaw-hold-fp",
+   "quantityframes": 96,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 19.84,
+       "rotationY": -12.87,
+       "rotationZ": -2.79,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -3.85,
+       "rotationY": -3.42,
+       "rotationZ": -87.28
+      },
+      "ItemAnchor": {
+       "rotationX": -51.6,
+       "rotationY": -11.68,
+       "rotationZ": -0.02
+      },
+      "UpperArmL": {
+       "rotationX": 4.81,
+       "rotationY": -31.16,
+       "rotationZ": -40.84,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.66,
+       "rotationZ": -67.88
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 19.88,
+       "rotationY": -13.1,
+       "rotationZ": -2.88,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -4.06,
+       "rotationY": -3.31,
+       "rotationZ": -87.88
+      },
+      "ItemAnchor": {
+       "rotationX": -51.24,
+       "rotationY": -12.28,
+       "rotationZ": -0.18
+      },
+      "UpperArmL": {
+       "rotationX": 4.51,
+       "rotationY": -31.12,
+       "rotationZ": -41.62,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.57,
+       "rotationZ": -68.44
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 19.73,
+       "rotationY": -13.01,
+       "rotationZ": -2.78,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -4.1,
+       "rotationY": -3.24,
+       "rotationZ": -88.13
+      },
+      "ItemAnchor": {
+       "rotationX": -50.51,
+       "rotationY": -12.35,
+       "rotationZ": -0.39
+      },
+      "UpperArmL": {
+       "rotationX": 4.39,
+       "rotationY": -31.02,
+       "rotationZ": -42.19,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.62,
+       "rotationZ": -68.17
+      }
+     }
+    },
+    {
+     "frame": 48,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 19.52,
+       "rotationY": -12.69,
+       "rotationZ": -2.57,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -3.93,
+       "rotationY": -3.28,
+       "rotationZ": -87.79
+      },
+      "ItemAnchor": {
+       "rotationX": -50.14,
+       "rotationY": -11.83,
+       "rotationZ": -0.44
+      },
+      "UpperArmL": {
+       "rotationX": 4.57,
+       "rotationY": -30.94,
+       "rotationZ": -41.98,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.74,
+       "rotationZ": -67.34
+      }
+     }
+    },
+    {
+     "frame": 64,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 19.48,
+       "rotationY": -12.46,
+       "rotationZ": -2.48,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -3.73,
+       "rotationY": -3.39,
+       "rotationZ": -87.18
+      },
+      "ItemAnchor": {
+       "rotationX": -50.49,
+       "rotationY": -11.24,
+       "rotationZ": -0.28
+      },
+      "UpperArmL": {
+       "rotationX": 4.87,
+       "rotationY": -30.97,
+       "rotationZ": -41.22,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.84,
+       "rotationZ": -66.75
+      }
+     }
+    },
+    {
+     "frame": 80,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 19.63,
+       "rotationY": -12.55,
+       "rotationZ": -2.59,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -3.69,
+       "rotationY": -3.46,
+       "rotationZ": -86.93
+      },
+      "ItemAnchor": {
+       "rotationX": -51.22,
+       "rotationY": -11.16,
+       "rotationZ": -0.06
+      },
+      "UpperArmL": {
+       "rotationX": 4.98,
+       "rotationY": -31.08,
+       "rotationZ": -40.65,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.8,
+       "rotationZ": -67.01
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-cutoffsaw-rev",
+   "code": "ope-cutoffsaw-rev",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.89,
+       "rotationY": 5.96,
+       "rotationZ": 21.63
+      },
+      "LowerArmR": {
+       "rotationX": -0.01,
+       "rotationY": 0.61,
+       "rotationZ": -90.62
+      },
+      "ItemAnchor": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "UpperArmL": {
+       "rotationX": 3.97,
+       "rotationY": -33.2,
+       "rotationZ": -50.99
+      },
+      "LowerArmL": {
+       "rotationX": -0.18,
+       "rotationY": 9.8,
+       "rotationZ": -35.1
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 5
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 4
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-cutoffsaw-rev-fp",
+   "code": "ope-cutoffsaw-rev-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 19.31,
+       "rotationY": -12.59,
+       "rotationZ": -2.38,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -3.92,
+       "rotationY": -2.81,
+       "rotationZ": -89.59
+      },
+      "ItemAnchor": {
+       "rotationX": -47.41,
+       "rotationY": -12.19,
+       "rotationZ": -0.16
+      },
+      "UpperArmL": {
+       "rotationX": 3.95,
+       "rotationY": -30.45,
+       "rotationZ": -43.97,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.81,
+       "rotationZ": -66.92
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-cutoffsaw-cut",
+   "code": "ope-cutoffsaw-cut",
+   "quantityframes": 42,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.01,
+       "rotationY": 4.43,
+       "rotationZ": 9.17
+      },
+      "LowerArmR": {
+       "rotationX": -1.08,
+       "rotationY": 0.42,
+       "rotationZ": -88.85
+      },
+      "ItemAnchor": {
+       "rotationX": 2.46,
+       "rotationY": -1.03,
+       "rotationZ": 4.78
+      },
+      "UpperArmL": {
+       "rotationX": 15.85,
+       "rotationY": -26.59,
+       "rotationZ": -67.25
+      },
+      "LowerArmL": {
+       "rotationX": -0.81,
+       "rotationY": 25.01,
+       "rotationZ": -12.8
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 3
+      }
+     }
+    },
+    {
+     "frame": 5,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.01,
+       "rotationY": 4.29,
+       "rotationZ": 11.4
+      },
+      "LowerArmR": {
+       "rotationX": -0.94,
+       "rotationY": 0.93,
+       "rotationZ": -91.96
+      },
+      "ItemAnchor": {
+       "rotationX": 2.52,
+       "rotationY": -0.87,
+       "rotationZ": 4.64
+      },
+      "UpperArmL": {
+       "rotationX": 4.64,
+       "rotationY": -30.82,
+       "rotationZ": -65.62
+      },
+      "LowerArmL": {
+       "rotationX": -0.31,
+       "rotationY": 14.23,
+       "rotationZ": -24.95
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 3
+      }
+     }
+    },
+    {
+     "frame": 11,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.14,
+       "rotationY": 4.4,
+       "rotationZ": 15.39
+      },
+      "LowerArmR": {
+       "rotationX": -0.55,
+       "rotationY": 1.39,
+       "rotationZ": -94.83
+      },
+      "ItemAnchor": {
+       "rotationX": 2.67,
+       "rotationY": -0.5,
+       "rotationZ": 3.05
+      },
+      "UpperArmL": {
+       "rotationX": -0.11,
+       "rotationY": -32.95,
+       "rotationZ": -61.45
+      },
+      "LowerArmL": {
+       "rotationX": -0.17,
+       "rotationY": 9.61,
+       "rotationZ": -35.64
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 3
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.31,
+       "rotationY": 4.74,
+       "rotationZ": 18.75
+      },
+      "LowerArmR": {
+       "rotationX": -0.15,
+       "rotationY": 1.52,
+       "rotationZ": -95.65
+      },
+      "ItemAnchor": {
+       "rotationX": 2.94,
+       "rotationY": -0.18,
+       "rotationZ": 0.89
+      },
+      "UpperArmL": {
+       "rotationX": -1.57,
+       "rotationY": -34.27,
+       "rotationZ": -57.78
+      },
+      "LowerArmL": {
+       "rotationX": -0.14,
+       "rotationY": 7.98,
+       "rotationZ": -41.02
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 3
+      }
+     }
+    },
+    {
+     "frame": 21,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.42,
+       "rotationY": 5.16,
+       "rotationZ": 19.38
+      },
+      "LowerArmR": {
+       "rotationX": -0.02,
+       "rotationY": 1.3,
+       "rotationZ": -94.02
+      },
+      "ItemAnchor": {
+       "rotationX": 3.19,
+       "rotationY": -0.11,
+       "rotationZ": -0.37
+      },
+      "UpperArmL": {
+       "rotationX": -1.05,
+       "rotationY": -34.58,
+       "rotationZ": -56.66
+      },
+      "LowerArmL": {
+       "rotationX": -0.14,
+       "rotationY": 8.36,
+       "rotationZ": -39.66
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 3
+      }
+     }
+    },
+    {
+     "frame": 26,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.4,
+       "rotationY": 5.31,
+       "rotationZ": 16.99
+      },
+      "LowerArmR": {
+       "rotationX": -0.19,
+       "rotationY": 0.87,
+       "rotationZ": -91.03
+      },
+      "ItemAnchor": {
+       "rotationX": 3.16,
+       "rotationY": -0.28,
+       "rotationZ": 0.06
+      },
+      "UpperArmL": {
+       "rotationX": 1.54,
+       "rotationY": -33.42,
+       "rotationZ": -58.84
+      },
+      "LowerArmL": {
+       "rotationX": -0.21,
+       "rotationY": 10.93,
+       "rotationZ": -31.99
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 3
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.28,
+       "rotationY": 5.12,
+       "rotationZ": 13.08
+      },
+      "LowerArmR": {
+       "rotationX": -0.55,
+       "rotationY": 0.43,
+       "rotationZ": -88.33
+      },
+      "ItemAnchor": {
+       "rotationX": 2.87,
+       "rotationY": -0.59,
+       "rotationZ": 1.74
+      },
+      "UpperArmL": {
+       "rotationX": 8.1,
+       "rotationY": -30.25,
+       "rotationZ": -63
+      },
+      "LowerArmL": {
+       "rotationX": -0.43,
+       "rotationY": 17.33,
+       "rotationZ": -20.22
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 3
+      }
+     }
+    },
+    {
+     "frame": 37,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.13,
+       "rotationY": 4.75,
+       "rotationZ": 9.89
+      },
+      "LowerArmR": {
+       "rotationX": -0.91,
+       "rotationY": 0.22,
+       "rotationZ": -87.39
+      },
+      "ItemAnchor": {
+       "rotationX": 2.58,
+       "rotationY": -0.9,
+       "rotationZ": 3.61
+      },
+      "UpperArmL": {
+       "rotationX": 20.69,
+       "rotationY": -24.44,
+       "rotationZ": -65.81
+      },
+      "LowerArmL": {
+       "rotationX": -1.13,
+       "rotationY": 30.08,
+       "rotationZ": -9.73
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 3
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-cutoffsaw-cut-fp",
+   "code": "ope-cutoffsaw-cut-fp",
+   "quantityframes": 42,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 18.45,
+       "rotationY": -11.02,
+       "rotationZ": -10.99,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -3.29,
+       "rotationY": -3.81,
+       "rotationZ": -83.36
+      },
+      "ItemAnchor": {
+       "rotationX": -41.88,
+       "rotationY": -12.86,
+       "rotationZ": 3.59
+      },
+      "UpperArmL": {
+       "rotationX": 4.41,
+       "rotationY": -27.3,
+       "rotationZ": -55.39,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.1,
+       "rotationY": 5.99,
+       "rotationZ": -49.32
+      }
+     }
+    },
+    {
+     "frame": 5,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 18.82,
+       "rotationY": -11.69,
+       "rotationZ": -10.1,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -3.57,
+       "rotationY": -3.42,
+       "rotationZ": -85.55
+      },
+      "ItemAnchor": {
+       "rotationX": -41.85,
+       "rotationY": -13.83,
+       "rotationZ": 3.6
+      },
+      "UpperArmL": {
+       "rotationX": 3.65,
+       "rotationY": -27.68,
+       "rotationZ": -54.95,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.08,
+       "rotationY": 5.26,
+       "rotationZ": -52.87
+      }
+     }
+    },
+    {
+     "frame": 11,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 19.2,
+       "rotationY": -12.32,
+       "rotationZ": -7.17,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -3.69,
+       "rotationY": -2.75,
+       "rotationZ": -88.92
+      },
+      "ItemAnchor": {
+       "rotationX": -42.06,
+       "rotationY": -14.01,
+       "rotationZ": 3.41
+      },
+      "UpperArmL": {
+       "rotationX": 3.2,
+       "rotationY": -28.51,
+       "rotationZ": -52.28,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.07,
+       "rotationY": 4.25,
+       "rotationZ": -58.25
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 19.35,
+       "rotationY": -12.56,
+       "rotationZ": -3.87,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -3.56,
+       "rotationY": -2.23,
+       "rotationZ": -91.44
+      },
+      "ItemAnchor": {
+       "rotationX": -42.47,
+       "rotationY": -13.19,
+       "rotationZ": 3.02
+      },
+      "UpperArmL": {
+       "rotationX": 3.39,
+       "rotationY": -29.35,
+       "rotationZ": -48.86,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.56,
+       "rotationZ": -62.27
+      }
+     }
+    },
+    {
+     "frame": 21,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 19.15,
+       "rotationY": -12.21,
+       "rotationZ": -2.16,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -3.24,
+       "rotationY": -2.16,
+       "rotationZ": -91.69
+      },
+      "ItemAnchor": {
+       "rotationX": -42.72,
+       "rotationY": -11.89,
+       "rotationZ": 2.72
+      },
+      "UpperArmL": {
+       "rotationX": 3.92,
+       "rotationY": -29.7,
+       "rotationZ": -46.61,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.47,
+       "rotationZ": -62.8
+      }
+     }
+    },
+    {
+     "frame": 26,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 18.76,
+       "rotationY": -11.47,
+       "rotationZ": -3.09,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -2.94,
+       "rotationY": -2.53,
+       "rotationZ": -89.59
+      },
+      "ItemAnchor": {
+       "rotationX": -42.61,
+       "rotationY": -10.98,
+       "rotationZ": 2.77
+      },
+      "UpperArmL": {
+       "rotationX": 4.42,
+       "rotationY": -29.33,
+       "rotationZ": -46.93,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.06,
+       "rotationY": 4.02,
+       "rotationZ": -59.58
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 18.41,
+       "rotationY": -10.83,
+       "rotationZ": -6.08,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -2.85,
+       "rotationY": -3.14,
+       "rotationZ": -86.31
+      },
+      "ItemAnchor": {
+       "rotationX": -42.3,
+       "rotationY": -10.95,
+       "rotationZ": 3.08
+      },
+      "UpperArmL": {
+       "rotationX": 4.74,
+       "rotationY": -28.46,
+       "rotationZ": -49.71,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.08,
+       "rotationY": 4.98,
+       "rotationZ": -54.31
+      }
+     }
+    },
+    {
+     "frame": 37,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 18.29,
+       "rotationY": -10.67,
+       "rotationZ": -9.35,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -3,
+       "rotationY": -3.67,
+       "rotationZ": -83.7
+      },
+      "ItemAnchor": {
+       "rotationX": -42.04,
+       "rotationY": -11.7,
+       "rotationZ": 3.4
+      },
+      "UpperArmL": {
+       "rotationX": 4.81,
+       "rotationY": -27.61,
+       "rotationZ": -53.25,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.09,
+       "rotationY": 5.86,
+       "rotationZ": -49.95
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-cutoffsaw-pull",
+   "code": "ope-cutoffsaw-pull",
+   "quantityframes": 26,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.6,
+       "rotationY": 4.3,
+       "rotationZ": -7.12
+      },
+      "LowerArmR": {
+       "rotationX": 1.72,
+       "rotationY": -3.87,
+       "rotationZ": -55.56
+      },
+      "ItemAnchor": {
+       "rotationX": -4.37,
+       "rotationY": 2.53,
+       "rotationZ": -10.27
+      },
+      "UpperArmL": {
+       "rotationX": 41.18,
+       "rotationY": 0.59,
+       "rotationZ": -54.23
+      },
+      "LowerArmL": {
+       "rotationX": -0.69,
+       "rotationY": -82.8,
+       "rotationZ": 15.46
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 14
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.69,
+       "rotationY": 4.31,
+       "rotationZ": -7.5
+      },
+      "LowerArmR": {
+       "rotationX": 1.99,
+       "rotationY": -3.9,
+       "rotationZ": -54
+      },
+      "ItemAnchor": {
+       "rotationX": -4.17,
+       "rotationY": 2.86,
+       "rotationZ": -12.24
+      },
+      "UpperArmL": {
+       "rotationX": 40.96,
+       "rotationY": 0.17,
+       "rotationZ": -53.98
+      },
+      "LowerArmL": {
+       "rotationX": -0.72,
+       "rotationY": -82.17,
+       "rotationZ": 16.42
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 14
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 7,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.95,
+       "rotationY": -0.3,
+       "rotationZ": -4.41
+      },
+      "LowerArmR": {
+       "rotationX": 1.15,
+       "rotationY": -3.68,
+       "rotationZ": -59.61
+      },
+      "ItemAnchor": {
+       "rotationX": -4.92,
+       "rotationY": 1.82,
+       "rotationZ": -6.75
+      },
+      "UpperArmL": {
+       "rotationX": -7.91,
+       "rotationY": -41.13,
+       "rotationZ": -36.27
+      },
+      "LowerArmL": {
+       "rotationX": -0.06,
+       "rotationY": 3.99,
+       "rotationZ": -59.68
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 4.5,
+       "rotationZ": 14
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": -4.5,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.36,
+       "rotationY": -6.13,
+       "rotationZ": -1.44
+      },
+      "LowerArmR": {
+       "rotationX": 0.63,
+       "rotationY": -3.44,
+       "rotationZ": -63.57
+      },
+      "ItemAnchor": {
+       "rotationX": -5.61,
+       "rotationY": 1.09,
+       "rotationZ": -3.41
+      },
+      "UpperArmL": {
+       "rotationX": -13,
+       "rotationY": -45.05,
+       "rotationZ": -33.31
+      },
+      "LowerArmL": {
+       "rotationX": 0.01,
+       "rotationY": -0.71,
+       "rotationZ": -91.17
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 10,
+       "rotationZ": 14
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": -10,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 13,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.41,
+       "rotationY": -6.08,
+       "rotationZ": -1.67
+      },
+      "LowerArmR": {
+       "rotationX": 0.8,
+       "rotationY": -3.5,
+       "rotationZ": -62.47
+      },
+      "ItemAnchor": {
+       "rotationX": -5.52,
+       "rotationY": 1.4,
+       "rotationZ": -4.94
+      },
+      "UpperArmL": {
+       "rotationX": -12.95,
+       "rotationY": -45.39,
+       "rotationZ": -32.26
+      },
+      "LowerArmL": {
+       "rotationX": 0.01,
+       "rotationY": -0.77,
+       "rotationZ": -91.55
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 10,
+       "rotationZ": 14
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": -10,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 18,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.05,
+       "rotationY": -0.25,
+       "rotationZ": -4.81
+      },
+      "LowerArmR": {
+       "rotationX": 1.43,
+       "rotationY": -3.75,
+       "rotationZ": -57.85
+      },
+      "ItemAnchor": {
+       "rotationX": -4.72,
+       "rotationY": 2.25,
+       "rotationZ": -9.08
+      },
+      "UpperArmL": {
+       "rotationX": -7.86,
+       "rotationY": -41.42,
+       "rotationZ": -35.7
+      },
+      "LowerArmL": {
+       "rotationX": -0.06,
+       "rotationY": 4.04,
+       "rotationZ": -59.37
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 4.5,
+       "rotationZ": 14
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": -4.5,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 22,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.6,
+       "rotationY": 4.3,
+       "rotationZ": -7.12
+      },
+      "LowerArmR": {
+       "rotationX": 1.72,
+       "rotationY": -3.87,
+       "rotationZ": -55.56
+      },
+      "ItemAnchor": {
+       "rotationX": -4.37,
+       "rotationY": 2.53,
+       "rotationZ": -10.27
+      },
+      "UpperArmL": {
+       "rotationX": 39.61,
+       "rotationY": -1.06,
+       "rotationZ": -53.81
+      },
+      "LowerArmL": {
+       "rotationX": 0.32,
+       "rotationY": 95.52,
+       "rotationZ": -8.08
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 14
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-cutoffsaw-pull-fp",
+   "code": "ope-cutoffsaw-pull-fp",
+   "quantityframes": 26,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 13.42,
+       "rotationY": -3.4,
+       "rotationZ": -15.95,
+       "offsetX": 0,
+       "offsetY": 0.02,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -2.45,
+       "rotationY": -3.2,
+       "rotationZ": -82.77
+      },
+      "ItemAnchor": {
+       "rotationX": -21.74,
+       "rotationY": -18.85,
+       "rotationZ": 25.4
+      },
+      "UpperArmL": {
+       "rotationX": -18.66,
+       "rotationY": -35.53,
+       "rotationZ": -63.46,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.09,
+       "rotationY": 5.91,
+       "rotationZ": -49.55
+      }
+     }
+    },
+    {
+     "frame": 4,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 13.24,
+       "rotationY": -3.24,
+       "rotationZ": -14.86,
+       "offsetX": 0,
+       "offsetY": 0.02,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -2.39,
+       "rotationY": -3.1,
+       "rotationZ": -83.09
+      },
+      "ItemAnchor": {
+       "rotationX": -22.04,
+       "rotationY": -18.05,
+       "rotationZ": 23.83
+      },
+      "UpperArmL": {
+       "rotationX": -18.59,
+       "rotationY": -35.94,
+       "rotationZ": -62.48,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.09,
+       "rotationY": 5.7,
+       "rotationZ": -50.53
+      }
+     }
+    },
+    {
+     "frame": 7,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 13.78,
+       "rotationY": -3.75,
+       "rotationZ": -18.16,
+       "offsetX": 0,
+       "offsetY": 0.02,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -2.57,
+       "rotationY": -3.41,
+       "rotationZ": -82.04
+      },
+      "ItemAnchor": {
+       "rotationX": -21.07,
+       "rotationY": -20.38,
+       "rotationZ": 28.53
+      },
+      "UpperArmL": {
+       "rotationX": -25.79,
+       "rotationY": -32.65,
+       "rotationZ": -67.08,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.5,
+       "rotationZ": -68.8
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 14.13,
+       "rotationY": -4.1,
+       "rotationZ": -20.42,
+       "offsetX": 0,
+       "offsetY": 0.02,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -2.7,
+       "rotationY": -3.65,
+       "rotationZ": -81.18
+      },
+      "ItemAnchor": {
+       "rotationX": -20.32,
+       "rotationY": -21.84,
+       "rotationZ": 31.63
+      },
+      "UpperArmL": {
+       "rotationX": -33.39,
+       "rotationY": -23.56,
+       "rotationZ": -80.78,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.02,
+       "rotationY": 1.25,
+       "rotationZ": -77.25
+      }
+     }
+    },
+    {
+     "frame": 13,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 13.99,
+       "rotationY": -3.96,
+       "rotationZ": -19.51,
+       "offsetX": 0,
+       "offsetY": 0.02,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -2.65,
+       "rotationY": -3.55,
+       "rotationZ": -81.54
+      },
+      "ItemAnchor": {
+       "rotationX": -20.63,
+       "rotationY": -21.26,
+       "rotationZ": 30.39
+      },
+      "UpperArmL": {
+       "rotationX": -33.29,
+       "rotationY": -24.29,
+       "rotationZ": -79.63,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": -0.01,
+       "rotationY": 1,
+       "rotationZ": -79.01
+      }
+     }
+    },
+    {
+     "frame": 18,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 13.56,
+       "rotationY": -3.54,
+       "rotationZ": -16.83,
+       "offsetX": 0,
+       "offsetY": 0.02,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -2.5,
+       "rotationY": -3.28,
+       "rotationZ": -82.5
+      },
+      "ItemAnchor": {
+       "rotationX": -21.48,
+       "rotationY": -19.47,
+       "rotationZ": 26.65
+      },
+      "UpperArmL": {
+       "rotationX": -25.56,
+       "rotationY": -33.42,
+       "rotationZ": -65.51,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.03,
+       "rotationY": 2.23,
+       "rotationZ": -70.53
+      }
+     }
+    },
+    {
+     "frame": 22,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 13.42,
+       "rotationY": -3.4,
+       "rotationZ": -15.95,
+       "offsetX": 0,
+       "offsetY": 0.02,
+       "offsetZ": -0.01
+      },
+      "LowerArmR": {
+       "rotationX": -2.45,
+       "rotationY": -3.2,
+       "rotationZ": -82.77
+      },
+      "ItemAnchor": {
+       "rotationX": -21.74,
+       "rotationY": -18.85,
+       "rotationZ": 25.4
+      },
+      "UpperArmL": {
+       "rotationX": -18.66,
+       "rotationY": -35.53,
+       "rotationZ": -63.46,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.09,
+       "rotationY": 5.91,
+       "rotationZ": -49.55
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-grinder-hold",
+   "code": "ope-grinder-hold",
+   "quantityframes": 96,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.11,
+       "rotationY": 6.08,
+       "rotationZ": 23.93
+      },
+      "LowerArmR": {
+       "rotationX": 0.46,
+       "rotationY": 0.21,
+       "rotationZ": -88.98
+      },
+      "ItemAnchor": {
+       "rotationX": -3.44,
+       "rotationY": 0.88,
+       "rotationZ": -4.71
+      },
+      "UpperArmL": {
+       "rotationX": 2.95,
+       "rotationY": -35.82,
+       "rotationZ": -8.82
+      },
+      "LowerArmL": {
+       "rotationX": -0.06,
+       "rotationY": 4.04,
+       "rotationZ": -59.44
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.14,
+       "rotationY": 6.08,
+       "rotationZ": 24.41
+      },
+      "LowerArmR": {
+       "rotationX": 0.24,
+       "rotationY": 0.39,
+       "rotationZ": -90.21
+      },
+      "ItemAnchor": {
+       "rotationX": -3.22,
+       "rotationY": 0.63,
+       "rotationZ": -4.95
+      },
+      "UpperArmL": {
+       "rotationX": 2.7,
+       "rotationY": -35.61,
+       "rotationZ": -8.38
+      },
+      "LowerArmL": {
+       "rotationX": -0.06,
+       "rotationY": 3.67,
+       "rotationZ": -61.56
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.3,
+       "rotationY": 6.33,
+       "rotationZ": 24.51
+      },
+      "LowerArmR": {
+       "rotationX": 0.07,
+       "rotationY": 0.46,
+       "rotationZ": -90.28
+      },
+      "ItemAnchor": {
+       "rotationX": -2.44,
+       "rotationY": 0.39,
+       "rotationZ": -5.65
+      },
+      "UpperArmL": {
+       "rotationX": 2.57,
+       "rotationY": -35.32,
+       "rotationZ": -8.64
+      },
+      "LowerArmL": {
+       "rotationX": -0.06,
+       "rotationY": 3.64,
+       "rotationZ": -61.76
+      }
+     }
+    },
+    {
+     "frame": 48,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.43,
+       "rotationY": 6.57,
+       "rotationZ": 24.12
+      },
+      "LowerArmR": {
+       "rotationX": 0.11,
+       "rotationY": 0.34,
+       "rotationZ": -89.12
+      },
+      "ItemAnchor": {
+       "rotationX": -1.89,
+       "rotationY": 0.38,
+       "rotationZ": -6.11
+      },
+      "UpperArmL": {
+       "rotationX": 2.7,
+       "rotationY": -35.25,
+       "rotationZ": -9.31
+      },
+      "LowerArmL": {
+       "rotationX": -0.06,
+       "rotationY": 3.96,
+       "rotationZ": -59.86
+      }
+     }
+    },
+    {
+     "frame": 64,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.4,
+       "rotationY": 6.56,
+       "rotationZ": 23.63
+      },
+      "LowerArmR": {
+       "rotationX": 0.32,
+       "rotationY": 0.15,
+       "rotationZ": -87.88
+      },
+      "ItemAnchor": {
+       "rotationX": -2.12,
+       "rotationY": 0.63,
+       "rotationZ": -5.87
+      },
+      "UpperArmL": {
+       "rotationX": 2.97,
+       "rotationY": -35.44,
+       "rotationZ": -9.79
+      },
+      "LowerArmL": {
+       "rotationX": -0.07,
+       "rotationY": 4.35,
+       "rotationZ": -57.7
+      }
+     }
+    },
+    {
+     "frame": 80,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.24,
+       "rotationY": 6.32,
+       "rotationZ": 23.53
+      },
+      "LowerArmR": {
+       "rotationX": 0.5,
+       "rotationY": 0.09,
+       "rotationZ": -87.81
+      },
+      "ItemAnchor": {
+       "rotationX": -2.89,
+       "rotationY": 0.89,
+       "rotationZ": -5.17
+      },
+      "UpperArmL": {
+       "rotationX": 3.1,
+       "rotationY": -35.72,
+       "rotationZ": -9.55
+      },
+      "LowerArmL": {
+       "rotationX": -0.07,
+       "rotationY": 4.38,
+       "rotationZ": -57.47
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-grinder-hold-fp",
+   "code": "ope-grinder-hold-fp",
+   "quantityframes": 96,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.51,
+       "rotationY": -17.97,
+       "rotationZ": -23.71,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -11.53,
+       "rotationY": -7.14,
+       "rotationZ": -78.37
+      },
+      "ItemAnchor": {
+       "rotationX": -56.21,
+       "rotationY": -26.03,
+       "rotationZ": -13.46
+      },
+      "UpperArmL": {
+       "rotationX": -50.42,
+       "rotationY": -37.57,
+       "rotationZ": -57.24,
+       "offsetX": 0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.04,
+       "rotationY": -2.64,
+       "rotationZ": -103.99
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.42,
+       "rotationY": -18.31,
+       "rotationZ": -24.1,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -11.75,
+       "rotationY": -7.07,
+       "rotationZ": -78.62
+      },
+      "ItemAnchor": {
+       "rotationX": -55.7,
+       "rotationY": -26.74,
+       "rotationZ": -13.47
+      },
+      "UpperArmL": {
+       "rotationX": -51.25,
+       "rotationY": -36.14,
+       "rotationZ": -58.02,
+       "offsetX": 0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.04,
+       "rotationY": -2.66,
+       "rotationZ": -104.18
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.32,
+       "rotationY": -18.2,
+       "rotationZ": -24,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -11.76,
+       "rotationY": -6.94,
+       "rotationZ": -78.9
+      },
+      "ItemAnchor": {
+       "rotationX": -54.86,
+       "rotationY": -26.97,
+       "rotationZ": -13.56
+      },
+      "UpperArmL": {
+       "rotationX": -51.53,
+       "rotationY": -35.4,
+       "rotationZ": -58.05,
+       "offsetX": 0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.04,
+       "rotationY": -2.64,
+       "rotationZ": -104.03
+      }
+     }
+    },
+    {
+     "frame": 48,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.33,
+       "rotationY": -17.75,
+       "rotationZ": -23.51,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -11.57,
+       "rotationY": -6.88,
+       "rotationZ": -78.94
+      },
+      "ItemAnchor": {
+       "rotationX": -54.54,
+       "rotationY": -26.5,
+       "rotationZ": -13.65
+      },
+      "UpperArmL": {
+       "rotationX": -51,
+       "rotationY": -36.11,
+       "rotationZ": -57.31,
+       "offsetX": 0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.04,
+       "rotationY": -2.59,
+       "rotationZ": -103.72
+      }
+     }
+    },
+    {
+     "frame": 64,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.42,
+       "rotationY": -17.41,
+       "rotationZ": -23.13,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -11.36,
+       "rotationY": -6.95,
+       "rotationZ": -78.68
+      },
+      "ItemAnchor": {
+       "rotationX": -55.05,
+       "rotationY": -25.79,
+       "rotationZ": -13.64
+      },
+      "UpperArmL": {
+       "rotationX": -50.18,
+       "rotationY": -37.51,
+       "rotationZ": -56.53,
+       "offsetX": 0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.04,
+       "rotationY": -2.56,
+       "rotationZ": -103.52
+      }
+     }
+    },
+    {
+     "frame": 80,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.51,
+       "rotationY": -17.52,
+       "rotationZ": -23.24,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -11.34,
+       "rotationY": -7.08,
+       "rotationZ": -78.4
+      },
+      "ItemAnchor": {
+       "rotationX": -55.88,
+       "rotationY": -25.55,
+       "rotationZ": -13.55
+      },
+      "UpperArmL": {
+       "rotationX": -49.88,
+       "rotationY": -38.24,
+       "rotationZ": -56.48,
+       "offsetX": 0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.04,
+       "rotationY": -2.58,
+       "rotationZ": -103.65
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-grinder-rev",
+   "code": "ope-grinder-rev",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.82,
+       "rotationY": 3.42,
+       "rotationZ": 18.49
+      },
+      "LowerArmR": {
+       "rotationX": -0.04,
+       "rotationY": 2.49,
+       "rotationZ": -103.43
+      },
+      "ItemAnchor": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "UpperArmL": {
+       "rotationX": -2.16,
+       "rotationY": -30.72,
+       "rotationZ": -17.86
+      },
+      "LowerArmL": {
+       "rotationX": -0.02,
+       "rotationY": 1.49,
+       "rotationZ": -75.72
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 4
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-grinder-rev-fp",
+   "code": "ope-grinder-rev-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.56,
+       "rotationY": -17.8,
+       "rotationZ": -28.84,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.04
+      },
+      "LowerArmR": {
+       "rotationX": -10.01,
+       "rotationY": -7.51,
+       "rotationZ": -75.96
+      },
+      "ItemAnchor": {
+       "rotationX": -49.9,
+       "rotationY": -24.72,
+       "rotationZ": -11.38
+      },
+      "UpperArmL": {
+       "rotationX": -51.8,
+       "rotationY": -31.7,
+       "rotationZ": -59.39,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0
+      },
+      "LowerArmL": {
+       "rotationX": 0.02,
+       "rotationY": -1.57,
+       "rotationZ": -96.99
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-grinder-cut",
+   "code": "ope-grinder-cut",
+   "quantityframes": 42,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.48,
+       "rotationY": 3.58,
+       "rotationZ": 5.69
+      },
+      "LowerArmR": {
+       "rotationX": -5.36,
+       "rotationY": 3.35,
+       "rotationZ": -100.8
+      },
+      "ItemAnchor": {
+       "rotationX": 7.25,
+       "rotationY": -4.29,
+       "rotationZ": 11.27
+      },
+      "UpperArmL": {
+       "rotationX": -4.7,
+       "rotationY": -26.24,
+       "rotationZ": -33.32
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.6,
+       "rotationZ": -68.31
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 5,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.46,
+       "rotationY": 3.53,
+       "rotationZ": 7.17
+      },
+      "LowerArmR": {
+       "rotationX": -5.03,
+       "rotationY": 3.49,
+       "rotationZ": -102.66
+      },
+      "ItemAnchor": {
+       "rotationX": 3.39,
+       "rotationY": -4.58,
+       "rotationZ": 10.95
+      },
+      "UpperArmL": {
+       "rotationX": -5.04,
+       "rotationY": -26.14,
+       "rotationZ": -29.26
+      },
+      "LowerArmL": {
+       "rotationX": -0.03,
+       "rotationY": 1.7,
+       "rotationZ": -74.33
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 11,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.65,
+       "rotationY": 3.54,
+       "rotationZ": 10.72
+      },
+      "LowerArmR": {
+       "rotationX": -4.5,
+       "rotationY": 3.92,
+       "rotationZ": -105.29
+      },
+      "ItemAnchor": {
+       "rotationX": 1.43,
+       "rotationY": -4.3,
+       "rotationZ": 9.59
+      },
+      "UpperArmL": {
+       "rotationX": -5.12,
+       "rotationY": -26.96,
+       "rotationZ": -25.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.01,
+       "rotationY": 0.96,
+       "rotationZ": -79.45
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.92,
+       "rotationY": 3.59,
+       "rotationZ": 14.3
+      },
+      "LowerArmR": {
+       "rotationX": -4.02,
+       "rotationY": 4.33,
+       "rotationZ": -107.08
+      },
+      "ItemAnchor": {
+       "rotationX": 2.53,
+       "rotationY": -3.68,
+       "rotationZ": 7.9
+      },
+      "UpperArmL": {
+       "rotationX": -4.97,
+       "rotationY": -28.21,
+       "rotationZ": -23.07
+      },
+      "LowerArmL": {
+       "rotationX": -0.01,
+       "rotationY": 0.76,
+       "rotationZ": -80.84
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 21,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.09,
+       "rotationY": 3.7,
+       "rotationZ": 15.69
+      },
+      "LowerArmR": {
+       "rotationX": -3.92,
+       "rotationY": 4.55,
+       "rotationZ": -107.01
+      },
+      "ItemAnchor": {
+       "rotationX": 6.1,
+       "rotationY": -3.27,
+       "rotationZ": 7.04
+      },
+      "UpperArmL": {
+       "rotationX": -4.75,
+       "rotationY": -29.18,
+       "rotationZ": -24.57
+      },
+      "LowerArmL": {
+       "rotationX": -0.02,
+       "rotationY": 1.18,
+       "rotationZ": -77.9
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 26,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.06,
+       "rotationY": 3.78,
+       "rotationZ": 14.06
+      },
+      "LowerArmR": {
+       "rotationX": -4.31,
+       "rotationY": 4.49,
+       "rotationZ": -105.22
+      },
+      "ItemAnchor": {
+       "rotationX": 10.03,
+       "rotationY": -3.22,
+       "rotationZ": 7.61
+      },
+      "UpperArmL": {
+       "rotationX": -4.5,
+       "rotationY": -29.28,
+       "rotationZ": -28.59
+      },
+      "LowerArmL": {
+       "rotationX": -0.03,
+       "rotationY": 2,
+       "rotationZ": -72.25
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.88,
+       "rotationY": 3.76,
+       "rotationZ": 10.47
+      },
+      "LowerArmR": {
+       "rotationX": -4.92,
+       "rotationY": 4.11,
+       "rotationZ": -102.71
+      },
+      "ItemAnchor": {
+       "rotationX": 11.97,
+       "rotationY": -3.4,
+       "rotationZ": 9.09
+      },
+      "UpperArmL": {
+       "rotationX": -4.29,
+       "rotationY": -28.45,
+       "rotationZ": -32.8
+      },
+      "LowerArmL": {
+       "rotationX": -0.04,
+       "rotationY": 2.81,
+       "rotationZ": -66.91
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 37,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.65,
+       "rotationY": 3.67,
+       "rotationZ": 7.05
+      },
+      "LowerArmR": {
+       "rotationX": -5.33,
+       "rotationY": 3.61,
+       "rotationZ": -100.86
+      },
+      "ItemAnchor": {
+       "rotationX": 10.8,
+       "rotationY": -3.78,
+       "rotationZ": 10.54
+      },
+      "UpperArmL": {
+       "rotationX": -4.34,
+       "rotationY": -27.19,
+       "rotationZ": -34.78
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.09,
+       "rotationZ": -65.16
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-grinder-cut-fp",
+   "code": "ope-grinder-cut-fp",
+   "quantityframes": 42,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 27.95,
+       "rotationY": -15.94,
+       "rotationZ": -37.81,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -7.72,
+       "rotationY": -9.83,
+       "rotationZ": -66.14
+      },
+      "ItemAnchor": {
+       "rotationX": -44.4,
+       "rotationY": -19.67,
+       "rotationZ": -9.68
+      },
+      "UpperArmL": {
+       "rotationX": -51.18,
+       "rotationY": -27.92,
+       "rotationZ": -64.29,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.01,
+       "rotationY": 0.61,
+       "rotationZ": -81.69
+      }
+     }
+    },
+    {
+     "frame": 5,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 27.99,
+       "rotationY": -16.49,
+       "rotationZ": -37.38,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -8.39,
+       "rotationY": -9.79,
+       "rotationZ": -67.37
+      },
+      "ItemAnchor": {
+       "rotationX": -47.15,
+       "rotationY": -20.34,
+       "rotationZ": -11.14
+      },
+      "UpperArmL": {
+       "rotationX": -51.81,
+       "rotationY": -27.99,
+       "rotationZ": -63.05,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": 0,
+       "rotationY": -0.03,
+       "rotationZ": -86.22
+      }
+     }
+    },
+    {
+     "frame": 11,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.37,
+       "rotationY": -17.02,
+       "rotationZ": -35.07,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.04
+      },
+      "LowerArmR": {
+       "rotationX": -8.8,
+       "rotationY": -8.88,
+       "rotationZ": -70.59
+      },
+      "ItemAnchor": {
+       "rotationX": -48.1,
+       "rotationY": -21.17,
+       "rotationZ": -11.82
+      },
+      "UpperArmL": {
+       "rotationX": -51.95,
+       "rotationY": -28.88,
+       "rotationZ": -61.52,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": 0.01,
+       "rotationY": -0.58,
+       "rotationZ": -90.17
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.83,
+       "rotationY": -17.22,
+       "rotationZ": -32.24,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.04
+      },
+      "LowerArmR": {
+       "rotationX": -8.65,
+       "rotationY": -7.72,
+       "rotationZ": -73.82
+      },
+      "ItemAnchor": {
+       "rotationX": -46.75,
+       "rotationY": -21.54,
+       "rotationZ": -11.26
+      },
+      "UpperArmL": {
+       "rotationX": -51.5,
+       "rotationY": -30.08,
+       "rotationZ": -60.36,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": 0.01,
+       "rotationY": -0.76,
+       "rotationZ": -91.39
+      }
+     }
+    },
+    {
+     "frame": 21,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 29.1,
+       "rotationY": -16.95,
+       "rotationZ": -30.53,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -8.03,
+       "rotationY": -7,
+       "rotationZ": -75.26
+      },
+      "ItemAnchor": {
+       "rotationX": -43.87,
+       "rotationY": -21.28,
+       "rotationZ": -9.71
+      },
+      "UpperArmL": {
+       "rotationX": -50.76,
+       "rotationY": -30.81,
+       "rotationZ": -60.32,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": 0.01,
+       "rotationY": -0.45,
+       "rotationZ": -89.2
+      }
+     }
+    },
+    {
+     "frame": 26,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 29.05,
+       "rotationY": -16.35,
+       "rotationZ": -30.93,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -7.35,
+       "rotationY": -7.06,
+       "rotationZ": -74.13
+      },
+      "ItemAnchor": {
+       "rotationX": -41.07,
+       "rotationY": -20.65,
+       "rotationZ": -8.12
+      },
+      "UpperArmL": {
+       "rotationX": -50.19,
+       "rotationY": -30.63,
+       "rotationZ": -61.64,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": 0,
+       "rotationY": 0.18,
+       "rotationZ": -84.7
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.72,
+       "rotationY": -15.81,
+       "rotationZ": -33.21,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -7.02,
+       "rotationY": -7.84,
+       "rotationZ": -71.03
+      },
+      "ItemAnchor": {
+       "rotationX": -40.03,
+       "rotationY": -20,
+       "rotationZ": -7.51
+      },
+      "UpperArmL": {
+       "rotationX": -50.06,
+       "rotationY": -29.74,
+       "rotationZ": -63.49,
+       "offsetX": 0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.01,
+       "rotationY": 0.78,
+       "rotationZ": -80.51
+      }
+     }
+    },
+    {
+     "frame": 37,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.27,
+       "rotationY": -15.65,
+       "rotationZ": -36.07,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -7.18,
+       "rotationY": -8.98,
+       "rotationZ": -67.69
+      },
+      "ItemAnchor": {
+       "rotationX": -41.42,
+       "rotationY": -19.59,
+       "rotationZ": -8.21
+      },
+      "UpperArmL": {
+       "rotationX": -50.45,
+       "rotationY": -28.65,
+       "rotationZ": -64.57,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.01,
+       "rotationY": 0.96,
+       "rotationZ": -79.24
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-circularsaw-hold",
+   "code": "ope-circularsaw-hold",
+   "quantityframes": 96,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.08,
+       "rotationY": 4.41,
+       "rotationZ": 25.14
+      },
+      "LowerArmR": {
+       "rotationX": 1.4,
+       "rotationY": -0.31,
+       "rotationZ": -86.33
+      },
+      "ItemAnchor": {
+       "rotationX": -7.22,
+       "rotationY": 2.77,
+       "rotationZ": -8.42
+      },
+      "UpperArmL": {
+       "rotationX": 19.08,
+       "rotationY": -35.86,
+       "rotationZ": -32.6
+      },
+      "LowerArmL": {
+       "rotationX": -0.5,
+       "rotationY": 18.92,
+       "rotationZ": -18.27
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.1,
+       "rotationY": 4.4,
+       "rotationZ": 25.69
+      },
+      "LowerArmR": {
+       "rotationX": 1.25,
+       "rotationY": -0.14,
+       "rotationZ": -87.6
+      },
+      "ItemAnchor": {
+       "rotationX": -6.92,
+       "rotationY": 2.6,
+       "rotationZ": -8.73
+      },
+      "UpperArmL": {
+       "rotationX": 16.66,
+       "rotationY": -38.48,
+       "rotationZ": -31.82
+      },
+      "LowerArmL": {
+       "rotationX": -0.36,
+       "rotationY": 15.55,
+       "rotationZ": -22.76
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.26,
+       "rotationY": 4.65,
+       "rotationZ": 25.8
+      },
+      "LowerArmR": {
+       "rotationX": 1.13,
+       "rotationY": -0.08,
+       "rotationZ": -87.68
+      },
+      "ItemAnchor": {
+       "rotationX": -6.05,
+       "rotationY": 2.39,
+       "rotationZ": -9.47
+      },
+      "UpperArmL": {
+       "rotationX": 16.28,
+       "rotationY": -38.78,
+       "rotationZ": -31.8
+      },
+      "LowerArmL": {
+       "rotationX": -0.34,
+       "rotationY": 15.08,
+       "rotationZ": -23.51
+      }
+     }
+    },
+    {
+     "frame": 48,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.4,
+       "rotationY": 4.92,
+       "rotationZ": 25.36
+      },
+      "LowerArmR": {
+       "rotationX": 1.15,
+       "rotationY": -0.18,
+       "rotationZ": -86.49
+      },
+      "ItemAnchor": {
+       "rotationX": -5.5,
+       "rotationY": 2.35,
+       "rotationZ": -9.89
+      },
+      "UpperArmL": {
+       "rotationX": 18.04,
+       "rotationY": -36.88,
+       "rotationZ": -32.52
+      },
+      "LowerArmL": {
+       "rotationX": -0.44,
+       "rotationY": 17.5,
+       "rotationZ": -19.99
+      }
+     }
+    },
+    {
+     "frame": 64,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.38,
+       "rotationY": 4.92,
+       "rotationZ": 24.8
+      },
+      "LowerArmR": {
+       "rotationX": 1.28,
+       "rotationY": -0.35,
+       "rotationZ": -85.2
+      },
+      "ItemAnchor": {
+       "rotationX": -5.8,
+       "rotationY": 2.52,
+       "rotationZ": -9.57
+      },
+      "UpperArmL": {
+       "rotationX": 21.3,
+       "rotationY": -33.04,
+       "rotationZ": -33.37
+      },
+      "LowerArmL": {
+       "rotationX": -0.66,
+       "rotationY": 22.3,
+       "rotationZ": -14.91
+      }
+     }
+    },
+    {
+     "frame": 80,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.22,
+       "rotationY": 4.67,
+       "rotationZ": 24.69
+      },
+      "LowerArmR": {
+       "rotationX": 1.42,
+       "rotationY": -0.41,
+       "rotationZ": -85.12
+      },
+      "ItemAnchor": {
+       "rotationX": -6.66,
+       "rotationY": 2.74,
+       "rotationZ": -8.84
+      },
+      "UpperArmL": {
+       "rotationX": 22.14,
+       "rotationY": -32.04,
+       "rotationZ": -33.44
+      },
+      "LowerArmL": {
+       "rotationX": -0.73,
+       "rotationY": 23.58,
+       "rotationZ": -13.85
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-circularsaw-hold-fp",
+   "code": "ope-circularsaw-hold-fp",
+   "quantityframes": 96,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 29.54,
+       "rotationY": -22.25,
+       "rotationZ": -30.84,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -13.66,
+       "rotationY": -8.03,
+       "rotationZ": -77.76
+      },
+      "ItemAnchor": {
+       "rotationX": -65.89,
+       "rotationY": -32.36,
+       "rotationZ": -7.09
+      },
+      "UpperArmL": {
+       "rotationX": -30.17,
+       "rotationY": -42.19,
+       "rotationZ": -66.03,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.02,
+       "rotationY": 1.34,
+       "rotationZ": -76.5
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 29.41,
+       "rotationY": -22.57,
+       "rotationZ": -31.34,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -13.87,
+       "rotationY": -8.02,
+       "rotationZ": -77.87
+      },
+      "ItemAnchor": {
+       "rotationX": -65.33,
+       "rotationY": -32.92,
+       "rotationZ": -7.17
+      },
+      "UpperArmL": {
+       "rotationX": -30.83,
+       "rotationY": -41.36,
+       "rotationZ": -66.82,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.02,
+       "rotationY": 1.31,
+       "rotationZ": -76.74
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 29.33,
+       "rotationY": -22.45,
+       "rotationZ": -31.24,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -13.86,
+       "rotationY": -7.88,
+       "rotationZ": -78.17
+      },
+      "ItemAnchor": {
+       "rotationX": -64.46,
+       "rotationY": -33.07,
+       "rotationZ": -7.24
+      },
+      "UpperArmL": {
+       "rotationX": -31.09,
+       "rotationY": -40.88,
+       "rotationZ": -67.01,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.02,
+       "rotationY": 1.32,
+       "rotationZ": -76.64
+      }
+     }
+    },
+    {
+     "frame": 48,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 29.38,
+       "rotationY": -22.02,
+       "rotationZ": -30.64,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -13.65,
+       "rotationY": -7.77,
+       "rotationZ": -78.36
+      },
+      "ItemAnchor": {
+       "rotationX": -64.16,
+       "rotationY": -32.67,
+       "rotationZ": -7.23
+      },
+      "UpperArmL": {
+       "rotationX": -30.7,
+       "rotationY": -41.23,
+       "rotationZ": -66.4,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.02,
+       "rotationY": 1.37,
+       "rotationZ": -76.32
+      }
+     }
+    },
+    {
+     "frame": 64,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 29.5,
+       "rotationY": -21.69,
+       "rotationZ": -30.15,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -13.45,
+       "rotationY": -7.78,
+       "rotationZ": -78.25
+      },
+      "ItemAnchor": {
+       "rotationX": -64.71,
+       "rotationY": -32.11,
+       "rotationZ": -7.15
+      },
+      "UpperArmL": {
+       "rotationX": -30.05,
+       "rotationY": -42.05,
+       "rotationZ": -65.61,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.02,
+       "rotationY": 1.4,
+       "rotationZ": -76.08
+      }
+     }
+    },
+    {
+     "frame": 80,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 29.58,
+       "rotationY": -21.81,
+       "rotationZ": -30.25,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -13.45,
+       "rotationY": -7.91,
+       "rotationZ": -77.95
+      },
+      "ItemAnchor": {
+       "rotationX": -65.58,
+       "rotationY": -31.95,
+       "rotationZ": -7.07
+      },
+      "UpperArmL": {
+       "rotationX": -29.77,
+       "rotationY": -42.53,
+       "rotationZ": -65.42,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.02,
+       "rotationY": 1.39,
+       "rotationZ": -76.16
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-circularsaw-rev",
+   "code": "ope-circularsaw-rev",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.25,
+       "rotationY": 2.66,
+       "rotationZ": 10.46
+      },
+      "LowerArmR": {
+       "rotationX": -0.02,
+       "rotationY": 1.17,
+       "rotationZ": -94.57
+      },
+      "ItemAnchor": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "UpperArmL": {
+       "rotationX": 8.1,
+       "rotationY": -36.9,
+       "rotationZ": -50.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.26,
+       "rotationY": 12.82,
+       "rotationZ": -27.64
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 6
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 10
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-circularsaw-rev-fp",
+   "code": "ope-circularsaw-rev-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 29.22,
+       "rotationY": -23.1,
+       "rotationZ": -35.79,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -13.06,
+       "rotationY": -9.12,
+       "rotationZ": -74.73
+      },
+      "ItemAnchor": {
+       "rotationX": -62.3,
+       "rotationY": -33,
+       "rotationZ": -4.91
+      },
+      "UpperArmL": {
+       "rotationX": -32.07,
+       "rotationY": -38.38,
+       "rotationZ": -71.41,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.03,
+       "rotationY": 2.06,
+       "rotationZ": -71.56
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-circularsaw-cut",
+   "code": "ope-circularsaw-cut",
+   "quantityframes": 42,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -0.54,
+       "rotationY": 1.35,
+       "rotationZ": -6.07
+      },
+      "LowerArmR": {
+       "rotationX": -0.98,
+       "rotationY": 0.41,
+       "rotationZ": -88.79
+      },
+      "ItemAnchor": {
+       "rotationX": 2.28,
+       "rotationY": -0.97,
+       "rotationZ": 3.88
+      },
+      "UpperArmL": {
+       "rotationX": 52.97,
+       "rotationY": -10.45,
+       "rotationZ": -64.36
+      },
+      "LowerArmL": {
+       "rotationX": -0.72,
+       "rotationY": -82.3,
+       "rotationZ": 16.23
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 5,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -0.59,
+       "rotationY": 1.35,
+       "rotationZ": -3.27
+      },
+      "LowerArmR": {
+       "rotationX": -0.84,
+       "rotationY": 0.83,
+       "rotationZ": -91.31
+      },
+      "ItemAnchor": {
+       "rotationX": 2.25,
+       "rotationY": -0.87,
+       "rotationZ": 2.55
+      },
+      "UpperArmL": {
+       "rotationX": 19.42,
+       "rotationY": -28.47,
+       "rotationZ": -63.79
+      },
+      "LowerArmL": {
+       "rotationX": 3.28,
+       "rotationY": -139.56,
+       "rotationZ": 20.8
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 11,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -0.81,
+       "rotationY": 1.39,
+       "rotationZ": 3.36
+      },
+      "LowerArmR": {
+       "rotationX": -0.37,
+       "rotationY": 1.58,
+       "rotationZ": -96.27
+      },
+      "ItemAnchor": {
+       "rotationX": 2.12,
+       "rotationY": -0.42,
+       "rotationZ": 0.43
+      },
+      "UpperArmL": {
+       "rotationX": 3.02,
+       "rotationY": -36.7,
+       "rotationZ": -59.14
+      },
+      "LowerArmL": {
+       "rotationX": 2.23,
+       "rotationY": -164.64,
+       "rotationZ": 37.76
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.1,
+       "rotationY": 1.43,
+       "rotationZ": 10.02
+      },
+      "LowerArmR": {
+       "rotationX": 0.18,
+       "rotationY": 2.13,
+       "rotationZ": -100.39
+      },
+      "ItemAnchor": {
+       "rotationX": 1.91,
+       "rotationY": 0.11,
+       "rotationZ": -1.68
+      },
+      "UpperArmL": {
+       "rotationX": -0.46,
+       "rotationY": -39.86,
+       "rotationZ": -53.38
+      },
+      "LowerArmL": {
+       "rotationX": 1.61,
+       "rotationY": -170.26,
+       "rotationZ": 48.19
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 21,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.23,
+       "rotationY": 1.49,
+       "rotationZ": 12.69
+      },
+      "LowerArmR": {
+       "rotationX": 0.45,
+       "rotationY": 2.26,
+       "rotationZ": -101.63
+      },
+      "ItemAnchor": {
+       "rotationX": 1.84,
+       "rotationY": 0.38,
+       "rotationZ": -2.08
+      },
+      "UpperArmL": {
+       "rotationX": -0.95,
+       "rotationY": -40.98,
+       "rotationZ": -51.12
+      },
+      "LowerArmL": {
+       "rotationX": 1.48,
+       "rotationY": -171.27,
+       "rotationZ": 50.78
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 26,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -1.11,
+       "rotationY": 1.55,
+       "rotationZ": 9.73
+      },
+      "LowerArmR": {
+       "rotationX": 0.26,
+       "rotationY": 1.99,
+       "rotationZ": -99.63
+      },
+      "ItemAnchor": {
+       "rotationX": 1.96,
+       "rotationY": 0.24,
+       "rotationZ": -0.07
+      },
+      "UpperArmL": {
+       "rotationX": 0.44,
+       "rotationY": -39.68,
+       "rotationZ": -53.51
+      },
+      "LowerArmL": {
+       "rotationX": 1.76,
+       "rotationY": -169.08,
+       "rotationZ": 45.47
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -0.85,
+       "rotationY": 1.54,
+       "rotationZ": 3.01
+      },
+      "LowerArmR": {
+       "rotationX": -0.26,
+       "rotationY": 1.39,
+       "rotationZ": -95.19
+      },
+      "ItemAnchor": {
+       "rotationX": 2.17,
+       "rotationY": -0.21,
+       "rotationZ": 2.67
+      },
+      "UpperArmL": {
+       "rotationX": 5.72,
+       "rotationY": -35.83,
+       "rotationZ": -59.28
+      },
+      "LowerArmL": {
+       "rotationX": 2.56,
+       "rotationY": -160.69,
+       "rotationZ": 33.04
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    },
+    {
+     "frame": 37,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -0.62,
+       "rotationY": 1.44,
+       "rotationZ": -3.49
+      },
+      "LowerArmR": {
+       "rotationX": -0.75,
+       "rotationY": 0.69,
+       "rotationZ": -90.55
+      },
+      "ItemAnchor": {
+       "rotationX": 2.27,
+       "rotationY": -0.71,
+       "rotationZ": 4.11
+      },
+      "UpperArmL": {
+       "rotationX": 48.25,
+       "rotationY": -10.15,
+       "rotationZ": -62.12
+      },
+      "LowerArmL": {
+       "rotationX": 0.91,
+       "rotationY": -99.13,
+       "rotationZ": 12.16
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 11
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-circularsaw-cut-fp",
+   "code": "ope-circularsaw-cut-fp",
+   "quantityframes": 42,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 27.57,
+       "rotationY": -20.55,
+       "rotationZ": -47.08,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.04
+      },
+      "LowerArmR": {
+       "rotationX": -10.59,
+       "rotationY": -13.65,
+       "rotationZ": -61.56
+      },
+      "ItemAnchor": {
+       "rotationX": -58.17,
+       "rotationY": -28.4,
+       "rotationZ": -2.21
+      },
+      "UpperArmL": {
+       "rotationX": -31.46,
+       "rotationY": -33.55,
+       "rotationZ": -79.55,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.08,
+       "rotationY": 5,
+       "rotationZ": -53.95
+      }
+     }
+    },
+    {
+     "frame": 5,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 27.85,
+       "rotationY": -21.1,
+       "rotationZ": -45.18,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -11.06,
+       "rotationY": -12.64,
+       "rotationZ": -64.44
+      },
+      "ItemAnchor": {
+       "rotationX": -57.86,
+       "rotationY": -29.61,
+       "rotationZ": -2.9
+      },
+      "UpperArmL": {
+       "rotationX": -32.15,
+       "rotationY": -33.57,
+       "rotationZ": -78.65,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.07,
+       "rotationY": 4.42,
+       "rotationZ": -57.08
+      }
+     }
+    },
+    {
+     "frame": 11,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.77,
+       "rotationY": -22.15,
+       "rotationZ": -40.32,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -11.79,
+       "rotationY": -10.25,
+       "rotationZ": -70.93
+      },
+      "ItemAnchor": {
+       "rotationX": -57.51,
+       "rotationY": -31.91,
+       "rotationZ": -3.21
+      },
+      "UpperArmL": {
+       "rotationX": -32.77,
+       "rotationY": -34.83,
+       "rotationZ": -75.75,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.24,
+       "rotationZ": -63.96
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 29.68,
+       "rotationY": -23.19,
+       "rotationZ": -35.52,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -12.32,
+       "rotationY": -8.06,
+       "rotationZ": -76.87
+      },
+      "ItemAnchor": {
+       "rotationX": -57.49,
+       "rotationY": -33.65,
+       "rotationZ": -2.86
+      },
+      "UpperArmL": {
+       "rotationX": -32.73,
+       "rotationY": -36.8,
+       "rotationZ": -72.68,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.03,
+       "rotationY": 2.28,
+       "rotationZ": -70.13
+      }
+     }
+    },
+    {
+     "frame": 21,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 30.13,
+       "rotationY": -23.51,
+       "rotationZ": -33.38,
+       "offsetX": 0.01,
+       "offsetY": 0,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -12.38,
+       "rotationY": -7.17,
+       "rotationZ": -79.21
+      },
+      "ItemAnchor": {
+       "rotationX": -57.71,
+       "rotationY": -34.11,
+       "rotationZ": -2.21
+      },
+      "UpperArmL": {
+       "rotationX": -32.27,
+       "rotationY": -38.2,
+       "rotationZ": -71.01,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.03,
+       "rotationY": 1.94,
+       "rotationZ": -72.43
+      }
+     }
+    },
+    {
+     "frame": 26,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 29.96,
+       "rotationY": -22.79,
+       "rotationZ": -35,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -11.96,
+       "rotationY": -7.97,
+       "rotationZ": -76.91
+      },
+      "ItemAnchor": {
+       "rotationX": -57.87,
+       "rotationY": -33.28,
+       "rotationZ": -1.73
+      },
+      "UpperArmL": {
+       "rotationX": -31.89,
+       "rotationY": -38.03,
+       "rotationZ": -71.64,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": 0.01
+      },
+      "LowerArmL": {
+       "rotationX": -0.03,
+       "rotationY": 2.31,
+       "rotationZ": -69.89
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 29.22,
+       "rotationY": -21.6,
+       "rotationZ": -39.58,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.05
+      },
+      "LowerArmR": {
+       "rotationX": -11.29,
+       "rotationY": -10.07,
+       "rotationZ": -70.97
+      },
+      "ItemAnchor": {
+       "rotationX": -57.99,
+       "rotationY": -31.44,
+       "rotationZ": -1.59
+      },
+      "UpperArmL": {
+       "rotationX": -31.65,
+       "rotationY": -36.49,
+       "rotationZ": -74.37,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.29,
+       "rotationZ": -63.67
+      }
+     }
+    },
+    {
+     "frame": 37,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 28.21,
+       "rotationY": -20.72,
+       "rotationZ": -44.66,
+       "offsetX": 0.01,
+       "offsetY": -0.01,
+       "offsetZ": -0.04
+      },
+      "LowerArmR": {
+       "rotationX": -10.72,
+       "rotationY": -12.47,
+       "rotationZ": -64.45
+      },
+      "ItemAnchor": {
+       "rotationX": -58.15,
+       "rotationY": -29.32,
+       "rotationZ": -1.75
+      },
+      "UpperArmL": {
+       "rotationX": -31.4,
+       "rotationY": -34.68,
+       "rotationZ": -77.71,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.07,
+       "rotationY": 4.45,
+       "rotationZ": -56.91
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-recipsaw-hold",
+   "code": "ope-recipsaw-hold",
+   "quantityframes": 96,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.87,
+       "rotationY": 7.72,
+       "rotationZ": 42.45
+      },
+      "LowerArmR": {
+       "rotationX": 0.62,
+       "rotationY": 0.75,
+       "rotationZ": -93.3
+      },
+      "ItemAnchor": {
+       "rotationX": -2.8,
+       "rotationY": 0.56,
+       "rotationZ": 4.14
+      },
+      "UpperArmL": {
+       "rotationX": 13.13,
+       "rotationY": -42.06,
+       "rotationZ": -22.55
+      },
+      "LowerArmL": {
+       "rotationX": -0.22,
+       "rotationY": 11.27,
+       "rotationZ": -31.15
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -3.91,
+       "rotationY": 7.67,
+       "rotationZ": 43.21
+      },
+      "LowerArmR": {
+       "rotationX": 0.45,
+       "rotationY": 0.94,
+       "rotationZ": -94.61
+      },
+      "ItemAnchor": {
+       "rotationX": -2.67,
+       "rotationY": 0.41,
+       "rotationZ": 3.68
+      },
+      "UpperArmL": {
+       "rotationX": 12.13,
+       "rotationY": -42.98,
+       "rotationZ": -21.64
+      },
+      "LowerArmL": {
+       "rotationX": -0.18,
+       "rotationY": 9.84,
+       "rotationZ": -34.96
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -4.13,
+       "rotationY": 8.02,
+       "rotationZ": 43.35
+      },
+      "LowerArmR": {
+       "rotationX": 0.17,
+       "rotationY": 1.03,
+       "rotationZ": -94.69
+      },
+      "ItemAnchor": {
+       "rotationX": -1.86,
+       "rotationY": 0.16,
+       "rotationZ": 2.92
+      },
+      "UpperArmL": {
+       "rotationX": 11.92,
+       "rotationY": -43.07,
+       "rotationZ": -21.66
+      },
+      "LowerArmL": {
+       "rotationX": -0.17,
+       "rotationY": 9.6,
+       "rotationZ": -35.68
+      }
+     }
+    },
+    {
+     "frame": 48,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -4.31,
+       "rotationY": 8.41,
+       "rotationZ": 42.74
+      },
+      "LowerArmR": {
+       "rotationX": 0.05,
+       "rotationY": 0.91,
+       "rotationZ": -93.47
+      },
+      "ItemAnchor": {
+       "rotationX": -1.21,
+       "rotationY": 0.05,
+       "rotationZ": 2.63
+      },
+      "UpperArmL": {
+       "rotationX": 12.64,
+       "rotationY": -42.35,
+       "rotationZ": -22.54
+      },
+      "LowerArmL": {
+       "rotationX": -0.2,
+       "rotationY": 10.65,
+       "rotationZ": -32.73
+      }
+     }
+    },
+    {
+     "frame": 64,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -4.27,
+       "rotationY": 8.44,
+       "rotationZ": 41.98
+      },
+      "LowerArmR": {
+       "rotationX": 0.21,
+       "rotationY": 0.71,
+       "rotationZ": -92.16
+      },
+      "ItemAnchor": {
+       "rotationX": -1.37,
+       "rotationY": 0.2,
+       "rotationZ": 3.09
+      },
+      "UpperArmL": {
+       "rotationX": 13.81,
+       "rotationY": -41.19,
+       "rotationZ": -23.51
+      },
+      "LowerArmL": {
+       "rotationX": -0.25,
+       "rotationY": 12.33,
+       "rotationZ": -28.68
+      }
+     }
+    },
+    {
+     "frame": 80,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -4.05,
+       "rotationY": 8.1,
+       "rotationZ": 41.84
+      },
+      "LowerArmR": {
+       "rotationX": 0.5,
+       "rotationY": 0.63,
+       "rotationZ": -92.07
+      },
+      "ItemAnchor": {
+       "rotationX": -2.15,
+       "rotationY": 0.47,
+       "rotationZ": 3.84
+      },
+      "UpperArmL": {
+       "rotationX": 14.11,
+       "rotationY": -40.95,
+       "rotationZ": -23.55
+      },
+      "LowerArmL": {
+       "rotationX": -0.26,
+       "rotationY": 12.74,
+       "rotationZ": -27.81
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-recipsaw-hold-fp",
+   "code": "ope-recipsaw-hold-fp",
+   "quantityframes": 96,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.97,
+       "rotationY": -20.81,
+       "rotationZ": -19.1,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -7.15,
+       "rotationY": -4.38,
+       "rotationZ": -85.1
+      },
+      "ItemAnchor": {
+       "rotationX": -50.51,
+       "rotationY": -29.6,
+       "rotationZ": 12.04
+      },
+      "UpperArmL": {
+       "rotationX": -20.19,
+       "rotationY": -36.21,
+       "rotationZ": -80.3,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.1,
+       "rotationY": 6.04,
+       "rotationZ": -48.87
+      }
+     }
+    },
+    {
+     "frame": 16,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 25.03,
+       "rotationY": -21.04,
+       "rotationZ": -19.44,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -7.34,
+       "rotationY": -4.34,
+       "rotationZ": -85.38
+      },
+      "ItemAnchor": {
+       "rotationX": -49.94,
+       "rotationY": -30.22,
+       "rotationZ": 11.95
+      },
+      "UpperArmL": {
+       "rotationX": -20.78,
+       "rotationY": -35.75,
+       "rotationZ": -81.35,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.1,
+       "rotationY": 6.05,
+       "rotationZ": -48.84
+      }
+     }
+    },
+    {
+     "frame": 32,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.9,
+       "rotationY": -20.94,
+       "rotationZ": -19.36,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -7.34,
+       "rotationY": -4.25,
+       "rotationZ": -85.66
+      },
+      "ItemAnchor": {
+       "rotationX": -49.11,
+       "rotationY": -30.31,
+       "rotationZ": 11.92
+      },
+      "UpperArmL": {
+       "rotationX": -20.9,
+       "rotationY": -35.56,
+       "rotationZ": -81.81,
+       "offsetX": -0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.1,
+       "rotationY": 6.13,
+       "rotationZ": -48.46
+      }
+     }
+    },
+    {
+     "frame": 48,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.7,
+       "rotationY": -20.6,
+       "rotationZ": -18.94,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -7.15,
+       "rotationY": -4.22,
+       "rotationZ": -85.67
+      },
+      "ItemAnchor": {
+       "rotationX": -48.85,
+       "rotationY": -29.8,
+       "rotationZ": 11.97
+      },
+      "UpperArmL": {
+       "rotationX": -20.44,
+       "rotationY": -35.83,
+       "rotationZ": -81.22,
+       "offsetX": -0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.1,
+       "rotationY": 6.21,
+       "rotationZ": -48.12
+      }
+     }
+    },
+    {
+     "frame": 64,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.64,
+       "rotationY": -20.37,
+       "rotationZ": -18.61,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -6.96,
+       "rotationY": -4.27,
+       "rotationZ": -85.39
+      },
+      "ItemAnchor": {
+       "rotationX": -49.41,
+       "rotationY": -29.19,
+       "rotationZ": 12.06
+      },
+      "UpperArmL": {
+       "rotationX": -19.85,
+       "rotationY": -36.28,
+       "rotationZ": -80.19,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.1,
+       "rotationY": 6.21,
+       "rotationZ": -48.13
+      }
+     }
+    },
+    {
+     "frame": 80,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.78,
+       "rotationY": -20.47,
+       "rotationZ": -18.69,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -6.96,
+       "rotationY": -4.35,
+       "rotationZ": -85.1
+      },
+      "ItemAnchor": {
+       "rotationX": -50.24,
+       "rotationY": -29.09,
+       "rotationZ": 12.1
+      },
+      "UpperArmL": {
+       "rotationX": -19.73,
+       "rotationY": -36.47,
+       "rotationZ": -79.72,
+       "offsetX": -0.01,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.1,
+       "rotationY": 6.12,
+       "rotationZ": -48.5
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-recipsaw-rev",
+   "code": "ope-recipsaw-rev",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.59,
+       "rotationY": 3.49,
+       "rotationZ": 41.66
+      },
+      "LowerArmR": {
+       "rotationX": -0.05,
+       "rotationY": 3.24,
+       "rotationZ": -108.07
+      },
+      "ItemAnchor": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 0
+      },
+      "UpperArmL": {
+       "rotationX": 3.62,
+       "rotationY": -43.39,
+       "rotationZ": -29.29
+      },
+      "LowerArmL": {
+       "rotationX": -0.06,
+       "rotationY": 4.06,
+       "rotationZ": -59.29
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 3
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 6
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-recipsaw-rev-fp",
+   "code": "ope-recipsaw-rev-fp",
+   "quantityframes": 30,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.79,
+       "rotationY": -20.88,
+       "rotationZ": -20.96,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -7.17,
+       "rotationY": -4.62,
+       "rotationZ": -84.22
+      },
+      "ItemAnchor": {
+       "rotationX": -48.11,
+       "rotationY": -30.27,
+       "rotationZ": 12.36
+      },
+      "UpperArmL": {
+       "rotationX": -20.36,
+       "rotationY": -35.15,
+       "rotationZ": -83.92,
+       "offsetX": -0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.12,
+       "rotationY": 7.02,
+       "rotationZ": -44.64
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-recipsaw-cut",
+   "code": "ope-recipsaw-cut",
+   "quantityframes": 40,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.01,
+       "rotationY": 2.01,
+       "rotationZ": 31.55
+      },
+      "LowerArmR": {
+       "rotationX": -0.96,
+       "rotationY": 3.79,
+       "rotationZ": -109.3
+      },
+      "ItemAnchor": {
+       "rotationX": 1.69,
+       "rotationY": -0.74,
+       "rotationZ": 6.71
+      },
+      "UpperArmL": {
+       "rotationX": -0.77,
+       "rotationY": -40.82,
+       "rotationZ": -42.2
+      },
+      "LowerArmL": {
+       "rotationX": -0.08,
+       "rotationY": 5.04,
+       "rotationZ": -53.91
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 5
+      }
+     }
+    },
+    {
+     "frame": 5,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.04,
+       "rotationY": 1.51,
+       "rotationZ": 33.52
+      },
+      "LowerArmR": {
+       "rotationX": -1,
+       "rotationY": 4.22,
+       "rotationZ": -111.47
+      },
+      "ItemAnchor": {
+       "rotationX": 0.92,
+       "rotationY": -0.89,
+       "rotationZ": 2.79
+      },
+      "UpperArmL": {
+       "rotationX": -1.87,
+       "rotationY": -41.25,
+       "rotationZ": -41.29
+      },
+      "LowerArmL": {
+       "rotationX": -0.06,
+       "rotationY": 3.82,
+       "rotationZ": -60.66
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 5
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.13,
+       "rotationY": 1.25,
+       "rotationZ": 36.36
+      },
+      "LowerArmR": {
+       "rotationX": -0.64,
+       "rotationY": 4.38,
+       "rotationZ": -112.98
+      },
+      "ItemAnchor": {
+       "rotationX": 0.58,
+       "rotationY": -0.57,
+       "rotationZ": -0.38
+      },
+      "UpperArmL": {
+       "rotationX": -2.31,
+       "rotationY": -42.12,
+       "rotationZ": -39.49
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.05,
+       "rotationZ": -65.3
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 5
+      }
+     }
+    },
+    {
+     "frame": 15,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.22,
+       "rotationY": 1.44,
+       "rotationZ": 38.35
+      },
+      "LowerArmR": {
+       "rotationX": -0.06,
+       "rotationY": 4.15,
+       "rotationZ": -112.94
+      },
+      "ItemAnchor": {
+       "rotationX": 0.95,
+       "rotationY": -0.05,
+       "rotationZ": -0.92
+      },
+      "UpperArmL": {
+       "rotationX": -2.01,
+       "rotationY": -42.94,
+       "rotationZ": -37.62
+      },
+      "LowerArmL": {
+       "rotationX": -0.05,
+       "rotationY": 3.02,
+       "rotationZ": -65.52
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 5
+      }
+     }
+    },
+    {
+     "frame": 20,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.27,
+       "rotationY": 2,
+       "rotationZ": 38.23
+      },
+      "LowerArmR": {
+       "rotationX": 0.36,
+       "rotationY": 3.74,
+       "rotationZ": -111.37
+      },
+      "ItemAnchor": {
+       "rotationX": 1.79,
+       "rotationY": 0.4,
+       "rotationZ": 1.61
+      },
+      "UpperArmL": {
+       "rotationX": -1.17,
+       "rotationY": -43.27,
+       "rotationZ": -36.9
+      },
+      "LowerArmL": {
+       "rotationX": -0.06,
+       "rotationY": 3.75,
+       "rotationZ": -61.07
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 5
+      }
+     }
+    },
+    {
+     "frame": 25,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.25,
+       "rotationY": 2.54,
+       "rotationZ": 36.12
+      },
+      "LowerArmR": {
+       "rotationX": 0.38,
+       "rotationY": 3.39,
+       "rotationZ": -109.21
+      },
+      "ItemAnchor": {
+       "rotationX": 2.48,
+       "rotationY": 0.59,
+       "rotationZ": 5.7
+      },
+      "UpperArmL": {
+       "rotationX": -0.1,
+       "rotationY": -42.86,
+       "rotationZ": -37.96
+      },
+      "LowerArmL": {
+       "rotationX": -0.08,
+       "rotationY": 4.99,
+       "rotationZ": -54.17
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 5
+      }
+     }
+    },
+    {
+     "frame": 30,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.17,
+       "rotationY": 2.7,
+       "rotationZ": 33.35
+      },
+      "LowerArmR": {
+       "rotationX": -0.01,
+       "rotationY": 3.26,
+       "rotationZ": -107.71
+      },
+      "ItemAnchor": {
+       "rotationX": 2.68,
+       "rotationY": 0.37,
+       "rotationZ": 8.83
+      },
+      "UpperArmL": {
+       "rotationX": 0.66,
+       "rotationY": -41.88,
+       "rotationZ": -40.08
+      },
+      "LowerArmL": {
+       "rotationX": -0.1,
+       "rotationY": 6.07,
+       "rotationZ": -48.88
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 5
+      }
+     }
+    },
+    {
+     "frame": 35,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": -2.07,
+       "rotationY": 2.48,
+       "rotationZ": 31.5
+      },
+      "LowerArmR": {
+       "rotationX": -0.55,
+       "rotationY": 3.4,
+       "rotationZ": -107.75
+      },
+      "ItemAnchor": {
+       "rotationX": 2.38,
+       "rotationY": -0.19,
+       "rotationZ": 9.2
+      },
+      "UpperArmL": {
+       "rotationX": 0.39,
+       "rotationY": -41.04,
+       "rotationZ": -41.79
+      },
+      "LowerArmL": {
+       "rotationX": -0.1,
+       "rotationY": 6.08,
+       "rotationZ": -48.82
+      },
+      "UpperTorso": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 8
+      },
+      "Head": {
+       "rotationX": 0,
+       "rotationY": 0,
+       "rotationZ": 5
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
+   "name": "ope-recipsaw-cut-fp",
+   "code": "ope-recipsaw-cut-fp",
+   "quantityframes": 40,
+   "onActivityStopped": "EaseOut",
+   "onAnimationEnd": "Repeat",
+   "keyframes": [
+    {
+     "frame": 0,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 23.61,
+       "rotationY": -19.2,
+       "rotationZ": -28.27,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -6.28,
+       "rotationY": -6.12,
+       "rotationZ": -77.82
+      },
+      "ItemAnchor": {
+       "rotationX": -44,
+       "rotationY": -30.03,
+       "rotationZ": 15.58
+      },
+      "UpperArmL": {
+       "rotationX": -14.39,
+       "rotationY": -33.38,
+       "rotationZ": -90.64,
+       "offsetX": -0.03,
+       "offsetY": 0.01,
+       "offsetZ": 0.03
+      },
+      "LowerArmL": {
+       "rotationX": -0.28,
+       "rotationY": 13.25,
+       "rotationZ": -26.66
+      }
+     }
+    },
+    {
+     "frame": 5,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 23.74,
+       "rotationY": -20.01,
+       "rotationZ": -28.18,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -6.97,
+       "rotationY": -5.97,
+       "rotationZ": -79.11
+      },
+      "ItemAnchor": {
+       "rotationX": -43.57,
+       "rotationY": -31.17,
+       "rotationZ": 13.6
+      },
+      "UpperArmL": {
+       "rotationX": -17.59,
+       "rotationY": -32.47,
+       "rotationZ": -92.72,
+       "offsetX": -0.03,
+       "offsetY": 0,
+       "offsetZ": 0.03
+      },
+      "LowerArmL": {
+       "rotationX": -0.24,
+       "rotationY": 11.91,
+       "rotationZ": -29.5
+      }
+     }
+    },
+    {
+     "frame": 10,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.16,
+       "rotationY": -20.65,
+       "rotationZ": -26.49,
+       "offsetX": 0,
+       "offsetY": 0,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -7.28,
+       "rotationY": -5.37,
+       "rotationZ": -81.52
+      },
+      "ItemAnchor": {
+       "rotationX": -43.36,
+       "rotationY": -31.69,
+       "rotationZ": 12.68
+      },
+      "UpperArmL": {
+       "rotationX": -20.4,
+       "rotationY": -32.15,
+       "rotationZ": -92.26,
+       "offsetX": -0.03,
+       "offsetY": 0,
+       "offsetZ": 0.03
+      },
+      "LowerArmL": {
+       "rotationX": -0.18,
+       "rotationY": 9.96,
+       "rotationZ": -34.51
+      }
+     }
+    },
+    {
+     "frame": 15,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.57,
+       "rotationY": -20.76,
+       "rotationZ": -24.16,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.03
+      },
+      "LowerArmR": {
+       "rotationX": -7.04,
+       "rotationY": -4.74,
+       "rotationZ": -83.65
+      },
+      "ItemAnchor": {
+       "rotationX": -43.63,
+       "rotationY": -31.19,
+       "rotationZ": 13.32
+      },
+      "UpperArmL": {
+       "rotationX": -21.09,
+       "rotationY": -32.86,
+       "rotationZ": -89.51,
+       "offsetX": -0.02,
+       "offsetY": 0,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.15,
+       "rotationY": 8.58,
+       "rotationZ": -38.79
+      }
+     }
+    },
+    {
+     "frame": 20,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.71,
+       "rotationY": -20.23,
+       "rotationZ": -22.56,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -6.38,
+       "rotationY": -4.44,
+       "rotationZ": -84.27
+      },
+      "ItemAnchor": {
+       "rotationX": -44.22,
+       "rotationY": -29.96,
+       "rotationZ": 15.12
+      },
+      "UpperArmL": {
+       "rotationX": -19.81,
+       "rotationY": -34.15,
+       "rotationZ": -86.11,
+       "offsetX": -0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0.02
+      },
+      "LowerArmL": {
+       "rotationX": -0.14,
+       "rotationY": 8.21,
+       "rotationZ": -40.08
+      }
+     }
+    },
+    {
+     "frame": 25,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.52,
+       "rotationY": -19.38,
+       "rotationZ": -22.65,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -5.69,
+       "rotationY": -4.61,
+       "rotationZ": -83.02
+      },
+      "ItemAnchor": {
+       "rotationX": -44.67,
+       "rotationY": -28.8,
+       "rotationZ": 17.08
+      },
+      "UpperArmL": {
+       "rotationX": -17.5,
+       "rotationY": -35.06,
+       "rotationZ": -84.16,
+       "offsetX": -0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0.03
+      },
+      "LowerArmL": {
+       "rotationX": -0.16,
+       "rotationY": 8.94,
+       "rotationZ": -37.6
+      }
+     }
+    },
+    {
+     "frame": 30,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 24.15,
+       "rotationY": -18.73,
+       "rotationZ": -24.38,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -5.38,
+       "rotationY": -5.13,
+       "rotationZ": -80.6
+      },
+      "ItemAnchor": {
+       "rotationX": -44.7,
+       "rotationY": -28.38,
+       "rotationZ": 18.07
+      },
+      "UpperArmL": {
+       "rotationX": -15.09,
+       "rotationY": -35.06,
+       "rotationZ": -84.76,
+       "offsetX": -0.02,
+       "offsetY": 0.01,
+       "offsetZ": 0.03
+      },
+      "LowerArmL": {
+       "rotationX": -0.2,
+       "rotationY": 10.63,
+       "rotationZ": -32.64
+      }
+     }
+    },
+    {
+     "frame": 35,
+     "elements": {
+      "UpperArmR": {
+       "rotationX": 23.79,
+       "rotationY": -18.67,
+       "rotationZ": -26.71,
+       "offsetX": 0,
+       "offsetY": 0.01,
+       "offsetZ": -0.02
+      },
+      "LowerArmR": {
+       "rotationX": -5.63,
+       "rotationY": -5.75,
+       "rotationZ": -78.44
+      },
+      "ItemAnchor": {
+       "rotationX": -44.42,
+       "rotationY": -28.9,
+       "rotationZ": 17.45
+      },
+      "UpperArmL": {
+       "rotationX": -13.53,
+       "rotationY": -34.34,
+       "rotationZ": -87.4,
+       "offsetX": -0.03,
+       "offsetY": 0.01,
+       "offsetZ": 0.03
+      },
+      "LowerArmL": {
+       "rotationX": -0.26,
+       "rotationY": 12.59,
+       "rotationZ": -28
+      }
+     }
+    }
+   ]
+  },
+  "file": "game:shapes/entity/humanoid/seraph-faceless.json",
+  "side": "Universal"
+ },
+ {
+  "op": "add",
+  "path": "/animations/-",
+  "value": {
    "name": "ope-mower-push",
    "code": "ope-mower-push",
    "quantityframes": 30,
@@ -9484,6 +16154,924 @@
    "animation": "ope-polesaw-pull-fp",
    "blendMode": "Add",
    "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-jackhammer-hold",
+   "animation": "ope-jackhammer-hold",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-jackhammer-hold-fp",
+   "animation": "ope-jackhammer-hold-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-jackhammer-rev",
+   "animation": "ope-jackhammer-rev",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-jackhammer-rev-fp",
+   "animation": "ope-jackhammer-rev-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-jackhammer-cut",
+   "animation": "ope-jackhammer-cut",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-jackhammer-cut-fp",
+   "animation": "ope-jackhammer-cut-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-jackhammer-pull",
+   "animation": "ope-jackhammer-pull",
+   "blendMode": "Add",
+   "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-jackhammer-pull-fp",
+   "animation": "ope-jackhammer-pull-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-cutoffsaw-hold",
+   "animation": "ope-cutoffsaw-hold",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-cutoffsaw-hold-fp",
+   "animation": "ope-cutoffsaw-hold-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-cutoffsaw-rev",
+   "animation": "ope-cutoffsaw-rev",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-cutoffsaw-rev-fp",
+   "animation": "ope-cutoffsaw-rev-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-cutoffsaw-cut",
+   "animation": "ope-cutoffsaw-cut",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-cutoffsaw-cut-fp",
+   "animation": "ope-cutoffsaw-cut-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-cutoffsaw-pull",
+   "animation": "ope-cutoffsaw-pull",
+   "blendMode": "Add",
+   "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-cutoffsaw-pull-fp",
+   "animation": "ope-cutoffsaw-pull-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 14,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-grinder-hold",
+   "animation": "ope-grinder-hold",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-grinder-hold-fp",
+   "animation": "ope-grinder-hold-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-grinder-rev",
+   "animation": "ope-grinder-rev",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-grinder-rev-fp",
+   "animation": "ope-grinder-rev-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-grinder-cut",
+   "animation": "ope-grinder-cut",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-grinder-cut-fp",
+   "animation": "ope-grinder-cut-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-circularsaw-hold",
+   "animation": "ope-circularsaw-hold",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-circularsaw-hold-fp",
+   "animation": "ope-circularsaw-hold-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-circularsaw-rev",
+   "animation": "ope-circularsaw-rev",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-circularsaw-rev-fp",
+   "animation": "ope-circularsaw-rev-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-circularsaw-cut",
+   "animation": "ope-circularsaw-cut",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-circularsaw-cut-fp",
+   "animation": "ope-circularsaw-cut-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-recipsaw-hold",
+   "animation": "ope-recipsaw-hold",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-recipsaw-hold-fp",
+   "animation": "ope-recipsaw-hold-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-recipsaw-rev",
+   "animation": "ope-recipsaw-rev",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-recipsaw-rev-fp",
+   "animation": "ope-recipsaw-rev-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-recipsaw-cut",
+   "animation": "ope-recipsaw-cut",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
+   "easeOutSpeed": 9,
+   "elementWeight": {
+    "UpperArmR": 500,
+    "LowerArmR": 500,
+    "ItemAnchor": 500,
+    "UpperArmL": 500,
+    "LowerArmL": 500
+   },
+   "elementBlendMode": {
+    "UpperArmR": "AddAverage",
+    "LowerArmR": "AddAverage",
+    "ItemAnchor": "AddAverage",
+    "UpperArmL": "AddAverage",
+    "LowerArmL": "AddAverage"
+   }
+  },
+  "file": "game:entities/humanoid/player.json",
+  "side": "Server"
+ },
+ {
+  "op": "add",
+  "path": "/client/animations/-",
+  "value": {
+   "code": "ope-recipsaw-cut-fp",
+   "animation": "ope-recipsaw-cut-fp",
+   "blendMode": "Add",
+   "easeInSpeed": 9,
    "easeOutSpeed": 9,
    "elementWeight": {
     "UpperArmR": 500,

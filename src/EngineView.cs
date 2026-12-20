@@ -15,7 +15,7 @@ namespace OutdoorPower
 
         readonly ICoreClientAPI capi;
         readonly string sounds;
-        readonly bool saw;
+        readonly ToolSpec spec;
         readonly ILoadedSound[] loops = new ILoadedSound[3];
         readonly float[] gain = new float[3];
         readonly bool[] missing = new bool[3];
@@ -35,7 +35,7 @@ namespace OutdoorPower
         {
             this.capi = capi;
             sounds = "sounds/" + spec.Model + "/";
-            saw = spec.IsSaw;
+            this.spec = spec;
         }
 
         public void Update(float dt, int sync, double x, double y, double z, float volume, bool bladeAtIdle = false)
@@ -52,15 +52,15 @@ namespace OutdoorPower
             load += ((State == EngineState.Cut ? 1 : 0) - load) * (1 - MathF.Exp(-dt * 10));
 
             bool on = Running;
-            Mix(0, on ? 1 - Smooth((Rpm - 0.12f) / 0.45f) : 0, 0.95f + Rpm * 0.4f, dt, x, y, z, volume);
+            Mix(0, on && !spec.Electric ? 1 - Smooth((Rpm - 0.12f) / 0.45f) : 0, 0.95f + Rpm * 0.4f, dt, x, y, z, volume);
             Mix(1, on ? Smooth((Rpm - 0.12f) / 0.45f) * (1 - load) : 0, 0.78f + 0.22f * Rpm, dt, x, y, z, volume);
             Mix(2, on ? Smooth((Rpm - 0.12f) / 0.45f) * load : 0, 0.85f + 0.15f * Rpm + 0.015f * MathF.Sin((float)now * 5.3f), dt, x, y, z, volume);
 
             // the cutter turns from a little above idle on (clutch), and shows its blurred frames then
             bool turns = Rpm > 0.3f;
             phase += dt * (turns ? 26 + 14 * Rpm : 0);
-            Frame.Chain = saw && turns ? (int)phase & 3 : 0;
-            Frame.Spin = !saw && turns ? 1 + ((int)phase & 3) : 0;
+            Frame.Chain = spec.Reciprocates && turns ? (int)phase & 3 : 0;
+            Frame.Spin = !spec.Reciprocates && turns ? 1 + ((int)phase & 3) : 0;
             Frame.Cord = (int)MathF.Round(3 * CordAt((float)((now - pullAt) / Engine.PullSeconds)));
 
             // a single cylinder: slow and lumpy at idle, a fine buzz at full speed, and it works against the wood
@@ -68,7 +68,7 @@ namespace OutdoorPower
             kick *= MathF.Exp(-dt * 7);
             Puff = Math.Max(0, Puff - dt * 0.7f);
             Frame.Phase = spun;
-            Frame.Shake = !on ? 0 : 1 - 0.55f * Rpm + 0.5f * load;
+            Frame.Shake = spec.Shake * (!on ? 0 : spec.Electric ? 0.2f + 0.5f * load : 1 - 0.55f * Rpm + 0.5f * load);
             Frame.Kick = kick < 0.01f ? 0 : kick;
         }
 
@@ -90,6 +90,11 @@ namespace OutdoorPower
             {
                 pullAt = now;
                 Once(State == EngineState.PullCatch ? "start" : capi.World.Rand.Next(2) == 0 ? "pull1" : "pull2", x, y, z, volume);
+            }
+            if (spec.Electric && !wasOn && State >= EngineState.Rev)
+            {
+                Once("start", x, y, z, volume);
+                kick = 0.4f;
             }
             if (was == EngineState.PullCatch && State >= EngineState.Idle) { kick = 1; Puff = 1; }
             if (wasOn && State == EngineState.Off) Once("stop", x, y, z, volume);

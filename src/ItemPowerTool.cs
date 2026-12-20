@@ -6,14 +6,13 @@ using Vintagestory.API.Util;
 namespace OutdoorPower
 {
     /// <summary>
-    /// The hand-held machines: chainsaw, pole saw, string trimmer, brush cutter. The item holds the poses, its picture in the
+    /// The hand-held machines, except for the angle grinder (<see cref="ItemAngleGrinder"/>). The item holds the poses, its picture in the
     /// hand and the repair. The engine and the cutting run on the server in <see cref="ToolSession"/>.
     /// </summary>
-    public class ItemPowerTool : Item, IHeldHandAnimOverrider
+    public class ItemPowerTool : Item, IPowerTool, IHeldHandAnimOverrider
     {
         public ToolSpec Spec { get; private set; }
         ToolMeshes meshes;
-        /// <summary>Anchor points of the model (client).</summary>
         public ModelInfo Model => meshes.Info;
 
         public override void OnLoaded(ICoreAPI api)
@@ -44,18 +43,7 @@ namespace OutdoorPower
 
         // ---- poses
 
-        string Pose(Entity e)
-        {
-            int engine = e.WatchedAttributes.GetInt(EngineSync.Key);
-            string state = EngineSync.State(engine) switch
-            {
-                EngineState.PullFail or EngineState.PullCatch => "pull",
-                EngineState.Rev => "rev",
-                EngineState.Cut => EngineSync.Felling(engine) ? "fell" : "cut",
-                _ => "hold"
-            };
-            return "ope-" + Spec.Model + "-" + state;
-        }
+        string Pose(Entity e) => IPowerTool.Pose(Spec, e);
 
         public override string GetHeldTpIdleAnimation(ItemSlot activeHotbarSlot, Entity forEntity, EnumHand hand) => hand == EnumHand.Right ? Pose(forEntity) : null;
         public override string GetHeldTpHitAnimation(ItemSlot slot, Entity byEntity) => Pose(byEntity);

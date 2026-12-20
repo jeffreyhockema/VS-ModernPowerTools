@@ -21,6 +21,12 @@ namespace ShotBot;
 ///   /shot craft durability material n             repairs the held tool in the player's crafting grid
 ///   /shot count prefix radius                     counts blocks whose code starts with prefix
 ///   /shot inv prefix                              counts items in the player's inventories
+///   /shot clutter [text] | dx dy dz type         lists clutter types, or places one
+///   /shot block dx dy dz                          what is there, with its voxels
+///   /shot grid slot code n ...                    what the held tool makes of these in the crafting grid
+///   /shot rack dx dy dz code ...                  a tool rack with these on it, seen looking north
+///   /shot cfg name value                         changes one of the mod's settings until the server stops
+///   /shot caveins                                 switches cave-ins on until the server stops
 ///   /shot clear radius                            removes mowers and dropped items
 /// </summary>
 public class ShotBotServerSystem : ModSystem
@@ -182,6 +188,72 @@ public class ShotBotServerSystem : ModSystem
                 foreach (string cls in new[] { "hotbar", "backpack" }) foreach (ItemSlot s in player.InventoryManager.GetOwnInventory(cls)) if (s.Itemstack?.Collectible.Code.Path.StartsWith(w[1]) == true) n += s.StackSize;
                 int dropped = sapi.World.GetEntitiesAround(me.Pos.XYZ, 40, 40, e => e is EntityItem).Cast<EntityItem>().Where(e => e.Itemstack?.Collectible.Code.Path.StartsWith(w[1]) == true).Sum(e => e.Itemstack.StackSize);
                 return $"{n} carried, {dropped} on the ground of {w[1]}";
+            }
+            case "clutter":
+            {
+                // without a type: the names of the types
+                Block b = sapi.World.GetBlock(new AssetLocation("clutter"));
+                var types = ((Vintagestory.GameContent.BlockClutter)b).clutterByCode.Keys;
+                if (w.Length < 5) return string.Join(" ", types.Where(t => w.Length < 2 || t.Contains(w[1])).Take(40));
+                var stack = new ItemStack(b);
+                stack.Attributes.SetString("type", w[4]);
+                ba.SetBlock(b.Id, at.AddCopy((int)D(w[1]), (int)D(w[2]), (int)D(w[3])), stack);
+                return "clutter " + w[4];
+            }
+            case "block":
+            {
+                BlockPos p = at.AddCopy((int)D(w[1]), (int)D(w[2]), (int)D(w[3]));
+                var be = ba.GetBlockEntity(p) as Vintagestory.GameContent.BlockEntityMicroBlock;
+                return ba.GetBlock(p).Code + (be == null ? "" : " " + (int)Math.Round(be.VolumeRel * 4096) + " voxels");
+            }
+            case "grid":
+            {
+                // /shot grid slot code n ...: the held stack in slot 0 and these in the crafting grid: what is offered
+                IInventory grid = player.InventoryManager.GetOwnInventory("craftinggrid");
+                grid[0].Itemstack = player.InventoryManager.ActiveHotbarSlot.Itemstack.Clone(); grid[0].MarkDirty();
+                for (int i = 1; i + 2 < w.Length; i += 3)
+                {
+                    var code = new AssetLocation(w[i + 1]);
+                    CollectibleObject c = (CollectibleObject)sapi.World.GetItem(code) ?? sapi.World.GetBlock(code) ?? throw new Exception("no " + w[i + 1]);
+                    ItemSlot g = grid[(int)D(w[i])]; g.Itemstack = new ItemStack(c, (int)D(w[i + 2])); g.MarkDirty();
+                }
+                string offered = grid[9].Empty ? "nothing" : grid[9].StackSize + "x " + grid[9].Itemstack.Collectible.Code;
+                for (int i = 0; i < 9; i++) { grid[i].Itemstack = null; grid[i].MarkDirty(); }
+                return "offered " + offered;
+            }
+            case "rack":
+            {
+                // /shot rack dx dy dz code code code code: a rack on the north side of a plank wall, with these on it
+                BlockPos p = at.AddCopy((int)D(w[1]), (int)D(w[2]), (int)D(w[3]));
+                ba.SetBlock(sapi.World.GetBlock(new AssetLocation("planks-oak-ud")).Id, p.NorthCopy());
+                Block rack = sapi.World.Blocks.First(b => b?.Code != null && b.Code.Path.StartsWith("toolrack") && b.Code.Path.EndsWith("north"));
+                ba.SetBlock(rack.Id, p);
+                var be = (Vintagestory.GameContent.BlockEntityToolrack)ba.GetBlockEntity(p);
+                for (int i = 4; i < w.Length; i++) be.inventory[i - 4].Itemstack = new ItemStack(sapi.World.GetItem(new AssetLocation(w[i])));
+                be.MarkDirty(true);
+                return rack.Code.ToString();
+            }
+            case "cfg":
+            {
+                // /shot cfg SawSpeed 0.1: a setting of the mod, until the server stops
+                object sys = sapi.ModLoader.Systems.First(m => m.GetType().Name == "OutdoorPowerSystem");
+                object cfg = sys.GetType().GetProperty("Config").GetValue(sys);
+                var field = cfg.GetType().GetField(w[1]);
+                field.SetValue(cfg, Convert.ChangeType(D(w[2]), field.FieldType));
+                return w[1] + " = " + field.GetValue(cfg);
+            }
+            case "caveins":
+            {
+                // as if the world had them on; it is read when the world loads
+                int n = 0;
+                foreach (Block b in sapi.World.Blocks)
+                    if (b?.GetBehavior<Vintagestory.GameContent.BlockBehaviorUnstableRock>() is { } u)
+                    {
+                        const System.Reflection.BindingFlags any = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+                        foreach (string name in new[] { "AllowFallingBlocks", "CaveIns" }) u.GetType().GetField(name, any)?.SetValue(u, true);
+                        n++;
+                    }
+                return "cave-ins on for " + n;
             }
             case "clear":
             {

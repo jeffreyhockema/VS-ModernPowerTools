@@ -8,7 +8,7 @@ namespace OutdoorPower
     {
         /// <summary>Multiplies how fast the tools wear. 0 = they last forever.</summary>
         public float Wear = 1f;
-        /// <summary>Multiplies how fast the saws cut.</summary>
+        /// <summary>Multiplies how fast the saws, the jackhammer and the grinder work.</summary>
         public float SawSpeed = 1f;
         /// <summary>true: an engine always starts on the first pull.</summary>
         public bool EasyStart = false;
@@ -18,6 +18,11 @@ namespace OutdoorPower
         public float CreatureDamage = 3f;
         /// <summary>Most blocks one felling cut brings down.</summary>
         public int MaxTreeBlocks = 2500;
+        /// <summary>Hammering rock shakes the roof: multiplies how often that brings unsupported rock down (0 = never more than normal mining).
+        /// Needs cave-ins switched on in the world.</summary>
+        public float JackhammerCaveIns = 1f;
+        /// <summary>Chance (0 to 1) that the reciprocating saw takes a piece of ruin clutter down in one piece.</summary>
+        public float SalvageChance = 0.5f;
         /// <summary>The mower slows its operator down by this share while it is cutting.</summary>
         public float MowerSlowdown = 0.12f;
         /// <summary>Bundles of dry grass the mower's bag holds.</summary>
@@ -34,6 +39,8 @@ namespace OutdoorPower
             IdleShutoffSeconds = Clamp(IdleShutoffSeconds, 0, 3600);
             CreatureDamage = Clamp(CreatureDamage, 0, 1000);
             MaxTreeBlocks = System.Math.Clamp(MaxTreeBlocks, 1, 2500);
+            JackhammerCaveIns = Clamp(JackhammerCaveIns, 0, 100);
+            SalvageChance = Clamp(SalvageChance, 0, 1);
             MowerSlowdown = Clamp(MowerSlowdown, 0, 0.9f);
             BagCapacity = System.Math.Clamp(BagCapacity, 1, 4096);
         }

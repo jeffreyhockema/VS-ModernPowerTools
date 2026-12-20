@@ -1,7 +1,7 @@
 """Builds every sound of the Modern Power Tools mod from real CC0 recordings (see CREDITS-SOUNDS.md).
 
     python tools/sound/build_sounds.py            # download (cached in the git-ignored src/) and build everything
-    python tools/sound/build_sounds.py chainsaw   # only some tools (the common sounds are always rebuilt)
+    python tools/sound/build_sounds.py chainsaw   # only some tools ("common": the common sounds and mower/clang)
 
 Needs numpy, scipy, soundfile, ffmpeg (libvorbis) and curl. Writes mono 44.1 kHz Ogg Vorbis (q5) to
 assets/outdoorpower/sounds/<tool>/ and sounds/common/, a report to src/report.json, and prints the measurements.
@@ -178,7 +178,9 @@ import re, subprocess, json, urllib.request
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 # (freesound user, sound id): every source is CC0 - the sound page is re-checked on download and anything else is refused.
 SOURCES = [
-    ("fkurz", 169127), ("lonemonk", 185579), ("gthall", 222809), ("ivolipa", 345992), ("ivolipa", 345995), ("BeeProductive", 384925), ("Jedo", 396463), ("straget", 404340), ("straget", 408203), ("forfie", 413550), ("cgoulao", 426416), ("KieranKeegan", 431478), ("Stefan021", 431741), ("caquet", 432222), ("kyles", 453259), ("AugustSandberg", 508846), ("TheSupremeMuffinPooter", 525268), ("guyburns", 558414), ("Pagey1969", 566048), ("prpl.jlyfsh", 625642), ("prpl.jlyfsh", 625643), ("hardwareshaba", 651715), ("LiezelDippenaar", 707540), ("Mihacappy", 861293)]
+    ("fkurz", 169127), ("lonemonk", 185579), ("gthall", 222809), ("ivolipa", 345992), ("ivolipa", 345995), ("BeeProductive", 384925), ("Jedo", 396463), ("straget", 404340), ("straget", 408203), ("forfie", 413550), ("cgoulao", 426416), ("KieranKeegan", 431478), ("Stefan021", 431741), ("caquet", 432222), ("kyles", 453259), ("AugustSandberg", 508846), ("TheSupremeMuffinPooter", 525268), ("guyburns", 558414), ("Pagey1969", 566048), ("prpl.jlyfsh", 625642), ("prpl.jlyfsh", 625643), ("hardwareshaba", 651715), ("LiezelDippenaar", 707540), ("Mihacappy", 861293),
+    # jackhammer, cutoffsaw, grinder, circularsaw, recipsaw
+    ("AchimEngels", 168847), ("rodrigocswm", 584862), ("CLaforet", 434660), ("kyles", 637387), ("itinerantmonk108", 696455), ("Stefan021", 431740), ("Mihacappy", 807194), ("domiscz", 461728), ("Beethovenboy", 339147), ("LiezelDippenaar", 707512), ("LiezelDippenaar", 707513), ("Mystikuum", 400869), ("Fwughox_Official", 746813), ("vladik6344", 885533)]
 
 def _get(url):  # curl uses the OS certificate store (python's bundled one rejects freesound's chain on some machines)
     return subprocess.run(["curl", "-sSL", "--fail", "-A", UA, url], capture_output=True, check=True, timeout=180).stdout
@@ -201,7 +203,18 @@ import numpy as np
 OUT = HERE.parent.parent / "assets" / "outdoorpower" / "sounds"
 IDLE_DB, REV_DB, CUT_DB = -18.0, -14.0, -14.0
 
+# layers shared by the rev and cut of one tool, so that the two cross-fade at the same pitch
+BREAKER_ENGINE = dict(src=168847, t0=48.5, t1=56.0, ratio=1.12, L=4.0, flatten=True)
+BREAKER_BLOWS  = dict(src=584862, t0=28.0, t1=34.5, ratio=1.0, L=4.0, flatten=True, punch=(0.7, 70))
+GRINDER_WHINE  = dict(src=461728, t0=1.2, t1=4.2, ratio=1.0, L=2.7, flatten=True, hp=130, warp=(560, 650), sing=7.0, shelf=(5000, -5.0))
+SAW_WHINE      = dict(src=707512, t0=2.0, t1=5.3, ratio=1.0, L=2.8, flatten=True, hp=90, shelf=(5000, -4.0))
+RECIP_RATTLE   = dict(src=746813, t0=98.95, t1=100.45, splice=(101.75, 102.9), ratio=1.0, L=2.2, flatten=True, hp=90, warp=(155, 190), punch=(0.8, 60))
+
 # loops: (src, t0, t1, resample ratio, loop length s, extras)
+#   extras: flatten = slow levelling, hp = high-pass Hz, shelf = (Hz, dB) treble shelf, warp = (lo, hi) Hz: the motor line
+#   in that band is tracked and held at a constant pitch, sing = dB of boost on that line and its harmonics, punch =
+#   (exponent, Hz): deepens the blows or strokes already there, splice = (t0, t1) a second steady piece of the same
+#   recording joined on, layers = [(loop, dB)] looped one by one and mixed
 LOOPS = {
  "chainsaw": {
   "idle": dict(src=185579, t0=38.0, t1=43.4, ratio=0.95, L=2.8, flatten=True),
@@ -229,7 +242,33 @@ LOOPS = {
   "rev":  dict(src=431478, t0=4.9, t1=9.2, ratio=0.98, L=3.0, flatten=True),
   "cut":  dict(src=408203, t0=30.0, t1=34.2, ratio=1.0, L=3.0, flatten=True),
  },
+ "jackhammer": {
+  "idle": dict(src=168847, t0=37.2, t1=46.0, ratio=1.0, L=4.0, flatten=True),
+  "rev":  dict(layers=[(BREAKER_ENGINE, 0.0), (BREAKER_BLOWS, -9.0)]),
+  "cut":  dict(layers=[(BREAKER_BLOWS, 0.0), (BREAKER_ENGINE, -8.0)]),
+ },
+ "cutoffsaw": {
+  "idle": dict(src=637387, t0=20.0, t1=25.0, ratio=1.0, L=3.0, flatten=True),
+  "rev":  dict(src=637387, t0=240.0, t1=245.0, ratio=1.0, L=3.0, flatten=True, warp=(135, 175), shelf=(2500, -12.0)),
+  "cut":  dict(src=696455, t0=58.2, t1=61.8, ratio=1.0, L=3.0, flatten=True, hp=60, warp=(135, 175)),
+ },
+ "grinder": {
+  "rev":  GRINDER_WHINE,
+  "cut":  dict(layers=[(dict(src=339147, t0=100.0, t1=105.0, ratio=1.0, L=2.8, flatten=True, hp=150, shelf=(2500, -14.0)), 0.0), (GRINDER_WHINE, -6.0)]),
+ },
+ "circularsaw": {
+  "rev":  SAW_WHINE,
+  "cut":  dict(layers=[(dict(src=707513, t0=4.0, t1=9.4, ratio=1.0, L=3.0, flatten=True, hp=90, shelf=(5000, -4.0)), 0.0),
+                       (dict(src=400869, t0=3.0, t1=8.2, ratio=1.0, L=3.0, flatten=True, hp=90), -2.0)]),
+ },
+ "recipsaw": {
+  "rev":  RECIP_RATTLE,
+  "cut":  dict(layers=[(dict(src=885533, t0=18.5, t1=24.0, ratio=1.0, L=3.0, flatten=True, punch=(0.8, 60)), 0.0), (RECIP_RATTLE, -5.0)]),
+ },
 }
+# the battery tools are all treble: a little less level makes them about as loud to the ear as the engines
+TRIM_DB = {"grinder": -2.0, "circularsaw": -2.0, "recipsaw": -2.0, "cutoffsaw": -0.5}
+
 # one-shots: list of pieces [(src,t0,t1)] joined with short crossfades; ratio resamples the whole thing
 PULLS = {
  "chainsaw":    [dict(pieces=[(625642, 3.80, 4.50)]), dict(pieces=[(625642, 6.88, 7.50)])],
@@ -237,6 +276,8 @@ PULLS = {
  "trimmer":     [dict(pieces=[(625643, 2.92, 3.80)], ratio=1.1), dict(pieces=[(625643, 5.48, 6.20)], ratio=1.1)],
  "brushcutter": [dict(pieces=[(426416, 0.30, 1.13)]), dict(pieces=[(426416, 3.36, 4.25)])],
  "mower":       [dict(pieces=[(566048, 7.12, 8.00)]), dict(pieces=[(222809, 12.00, 12.80)])],
+ "jackhammer":  [dict(pieces=[(434660, 1.78, 2.55)], ratio=0.95, tame=16), dict(pieces=[(434660, 5.98, 6.80)], ratio=0.95, tame=16)],
+ "cutoffsaw":   [dict(pieces=[(431740, 6.35, 7.20)], ratio=0.95, tame=16), dict(pieces=[(431740, 10.15, 11.00)], ratio=0.95, tame=16)],
 }
 STARTS = {
  "chainsaw":    dict(pieces=[(453259, 0.55, 0.95), (453259, 1.95, 4.0)], ratio=0.87),
@@ -244,6 +285,13 @@ STARTS = {
  "trimmer":     dict(pieces=[(651715, 0.04, 0.75), (508846, 34.0, 35.5)], ratio=1.0),
  "brushcutter": dict(pieces=[(625643, 5.45, 7.95)], ratio=0.85),
  "mower":       dict(pieces=[(566048, 7.2, 7.75), (431478, 1.7, 3.9)], ratio=1.0),
+ "jackhammer":  dict(pieces=[(434660, 9.65, 10.25), (168847, 36.55, 38.9)], ratio=1.0),
+ "cutoffsaw":   dict(pieces=[(431740, 11.50, 12.25), (637387, 2.2, 4.5)], ratio=1.0, join=0.08),
+ # electric: a real spin-up, shortened in time without changing its pitch, ending at the speed of rev ...
+ "grinder":     dict(spin=(461728, 0.32, 1.40), dur=0.40, hp=130),
+ "circularsaw": dict(spin=(707512, 0.72, 2.20), dur=0.40, hp=90),
+ # ... or, where the recording has none, the rev loop itself run up from a crawl
+ "recipsaw":    dict(glide="rev", dur=0.32),
 }
 STOPS = {
  "chainsaw":    dict(pieces=[(413550, 6.7, 8.2)]),
@@ -251,6 +299,11 @@ STOPS = {
  "trimmer":     dict(pieces=[(707540, 3.95, 5.3)], ratio=0.9),
  "brushcutter": dict(pieces=[(625643, 16.3, 17.7)]),
  "mower":       dict(pieces=[(431478, 9.4, 10.8)]),
+ "jackhammer":  dict(pieces=[(168847, 96.9, 98.1)]),
+ "cutoffsaw":   dict(pieces=[(807194, 49.9, 51.15)], tame=14),
+ "grinder":     dict(spin=(461728, 6.7, 9.2), dur=0.85, hp=130, ratio=1.08),
+ "circularsaw": dict(spin=(707512, 5.30, 6.40), dur=0.80, hp=130),
+ "recipsaw":    dict(pieces=[(746813, 102.9, 103.85)], hp=150),
 }
 
 # ---- Build ----
@@ -271,6 +324,52 @@ def psola_slow(x, f_src, f_out):
     ok = ws > 0.5*ws.max(); y[ok] /= ws[ok]
     idx = np.where(ok)[0]; return y[idx[0]+G//2: idx[-1]-G//2]
 
+def rms_ratio(a, b): return float(np.sqrt(np.mean(a**2)/np.mean(b**2)))
+
+def hold_pitch(x, lo, hi):
+    """Tracks the strongest line between lo and hi Hz and re-times the recording so that the line stays at its median."""
+    n, hop = 8192, 1024; N = 4*n; w = np.hanning(n); fq = np.fft.rfftfreq(N, 1/SR); m = (fq >= lo) & (fq <= hi)
+    c = np.arange(0, len(x)-n+1, hop)
+    f = np.array([fq[m][np.argmax(np.abs(np.fft.rfft(x[s:s+n]*w, N))[m])] for s in c])
+    f = signal.savgol_filter(signal.medfilt(f, 5), 9, 2); T = np.median(f)
+    speed = np.interp(np.arange(len(x)), c + n/2, T/f); pos = np.cumsum(speed); pos = pos[pos < len(x)-1]
+    return varispeed(x, pos), float(T)
+
+def lift_lines(x, f0, db, width=24.0):
+    """Boosts f0 and its harmonics up to 6 kHz by db."""
+    X = np.fft.rfft(x); fq = np.fft.rfftfreq(len(x), 1/SR); g = np.zeros(len(fq))
+    for h in range(1, int(6000/f0)+1): g = np.maximum(g, np.exp(-0.5*((fq-h*f0)/width)**2))
+    return np.fft.irfft(X*10**(g*db/20), len(x))
+
+def deepen(x, p, fc):
+    """Expands the envelope (fc Hz fast) around its own slow mean, so that single blows stand out of the din."""
+    e = np.maximum(lowpass(np.abs(bandpass(x, 800, 8000)), fc, 2), 1e-6); m = np.maximum(lowpass(e, 3, 1), 1e-6)
+    return x*np.clip((e/m)**p, 0.2, 3.0)
+
+def tame(x, crest_db):
+    """Holds clicks at crest_db above the rms, so that the rest of a one-shot is not buried under one click."""
+    y = x/(np.sqrt(np.mean(x**2))+1e-12); return soft_limit(y, crest_db)
+
+def varispeed(x, pos):
+    """Reads x at the (fractional) sample positions pos, band-limited by a 4x oversampled table."""
+    return np.interp(pos*4, np.arange(4*len(x)), signal.resample_poly(x, 4, 1))
+
+def time_squeeze(x, dur):
+    """WSOLA: shortens x to dur seconds; spectrum and pitch glide stay those of the recording."""
+    n = int(0.05*SR); h = n//2; S = int(0.008*SR); w = np.hanning(2*h+1)[:-1]; out = int(dur*SR); k = len(x)/out
+    x = np.pad(x, (S, n+2*S)); y = np.zeros(out+2*n); ws = np.zeros(out+2*n); prev = None
+    for o in range(0, out, h):
+        a = int(o*k) + S
+        if a + S + 2*h > len(x): break
+        if prev is not None:
+            ref = x[prev+h:prev+2*h]; seg = x[a-S:a+S+h]
+            a = a - S + int(np.argmax(signal.correlate(seg, ref, mode='valid', method='fft')))
+        y[o:o+2*h] += x[a:a+2*h]*w; ws[o:o+2*h] += w; prev = a
+    return (y/np.maximum(ws, 0.5))[:out]
+
+def treble_shelf(x, fc, gain_db):
+    lo = lowpass(x, fc, 1); return lo + (x-lo)*10**(gain_db/20)
+
 def prep(spec):
     x = load(spec["src"], spec["t0"], spec["t1"])
     if "mix" in spec:
@@ -278,12 +377,28 @@ def prep(spec):
         y = np.pad(y, (0, len(x)-len(y)), mode='wrap'); y = signal.sosfiltfilt(signal.butter(4, m["hp"], 'hp', fs=SR, output='sos'), y)
         x = x/np.sqrt(np.mean(x**2)) + y/np.sqrt(np.mean(y**2))*10**(m["gain_db"]/20)
     if spec.get("ratio", 1) != 1: x = resample_ratio(x, spec["ratio"])
-    x = hp(x)
+    x = hp(x, spec.get("hp", 35.0))
+    if "splice" in spec:
+        z = hp(load(spec["src"], *spec["splice"]), spec.get("hp", 35.0)); n = int(0.1*SR); S = int(0.1*SR)
+        lag = int(np.argmax(signal.correlate(lowpass(z[:S+n], 700, 2), lowpass(x, 700, 2)[-n:], mode='valid', method='fft')))
+        z = z[lag:]*rms_ratio(x[-4*n:], z[lag:lag+4*n]); a, b = xfade_weights(n, 0.0); x = np.concatenate([x[:-n], x[-n:]*b + z[:n]*a, z[n:]])
+    if "warp" in spec: x, line = hold_pitch(x, *spec["warp"])
+    if "sing" in spec: x = lift_lines(x, line, spec["sing"])
+    if "punch" in spec: x = deepen(x, *spec["punch"])
+    if "shelf" in spec: x = treble_shelf(x, *spec["shelf"])
     if "psola" in spec: x = psola_slow(x, f0_comb(x[:int(2*SR)], 15, 40)[0], spec["psola"])
     if spec.get("flatten"): x = level_flatten(x)
     return x
 
 def build_loop(spec, tgt):
+    if "layers" in spec:  # each layer gets its own seam; the second and later ones are stretched (a few per cent at most) to the first one's length
+        y = None
+        for sub, db in spec["layers"]:
+            z, i = build_loop(sub, -20.0 + db)
+            if y is None: y, info = z, i; continue
+            y = y + varispeed(np.tile(z, 3), len(z) + np.arange(len(y))*len(z)/len(y))
+            info = dict(info, rho=min(info["rho"], i["rho"]), stretch=len(z)/len(y))
+        return to_rms(y - np.mean(y), tgt), info
     x = prep(spec); F = spec.get('fade', 0.15)
     L = spec["L"]; avail = len(x)/SR - F
     if avail < L: L = avail - 0.05
@@ -311,7 +426,7 @@ def oneshot(spec, kind, ref_idle=IDLE_DB):
             pass
     else:
         parts = [p for p in parts]
-    n = int(0.015*SR); y = parts[0]
+    n = int(spec.get("join", 0.015)*SR); y = parts[0]
     for p in parts[1:]:
         a = np.sin(np.linspace(0, np.pi/2, n)); y = np.concatenate([y[:-n], y[-n:]*a[::-1]*1 + p[:n]*a, p[n:]])
     if spec.get("ratio", 1) != 1: y = resample_ratio(y, spec["ratio"])
@@ -319,18 +434,27 @@ def oneshot(spec, kind, ref_idle=IDLE_DB):
 
 def do_pull(t, k, spec):
     y = oneshot(spec, "pull"); y = fade(y, 0.004, 0.06)
+    if "tame" in spec: y = tame(y, spec["tame"])
     if len(y) > 0.9*SR: y = fade(y[:int(0.9*SR)], 0, 0.1)
     y = y*10**((-3-peak_db(y))/20); return soft_limit(y)
 
 def do_start(t, spec):
+    if "pieces" not in spec:  # electric: ends at the level of rev
+        if "spin" in spec: y = time_squeeze(hp(load(*spec["spin"]), spec["hp"]), spec["dur"])
+        else:
+            r, _ = build_loop(LOOPS[t][spec["glide"]], REV_DB); u = (np.arange(int(spec["dur"]*SR))+1)/(spec["dur"]*SR)
+            s = np.minimum(0.12 + 0.88*np.sin(np.pi/2*np.minimum(u/0.85, 1)), 1); y = varispeed(r, np.cumsum(s))*s**1.2
+        y = fade(y, 0.004, 0.02); return soft_limit(y*10**((REV_DB + TRIM_DB[t] - 1 - rms_db(y[-int(.12*SR):-int(.02*SR)]))/20))
     y = oneshot(spec, "start"); y = fade(y, 0.004, 0.02)
     p = peak_db(y)
     if p > 3: y = y*10**((3-p)/20)
     return soft_limit(y)
 
 def do_stop(t, spec):
-    y = oneshot(spec, "stop"); y = fade(y, 0.004, 0.12)
-    y = y*10**((-16 - rms_db(y[:int(.25*SR)]))/20); p = peak_db(y)
+    y = time_squeeze(resample_ratio(hp(load(*spec["spin"]), spec["hp"]), spec.get("ratio", 1)), spec["dur"]) if "spin" in spec else hp(oneshot(spec, "stop"), spec["hp"]) if "hp" in spec else oneshot(spec, "stop")
+    if "tame" in spec: y = tame(y, spec["tame"])
+    y = fade(y, 0.004, 0.12)
+    y = y*10**((-16 + TRIM_DB.get(t, 0) - rms_db(y[:int(.25*SR)]))/20); p = peak_db(y)
     if p > -1: y = y*10**((-1.5-p)/20)
     return y
 
@@ -363,27 +487,29 @@ def common():
 
 def build_tool(tool):
     rep = {}; out = OUT/tool
-    lo_hi = {"idle": (30, 120), "rev": (80, 320), "cut": (60, 320)} if tool != "mower" else {k: (8, 60) for k in ("idle", "rev", "cut")}
+    lo_hi = {"idle": (30, 120), "rev": (80, 320), "cut": (60, 320)} if tool not in ("mower", "jackhammer") else {k: (8, 60) for k in ("idle", "rev", "cut")}
     for kind, tgt in (("idle", IDLE_DB), ("rev", REV_DB), ("cut", CUT_DB)):
-        spec = LOOPS[tool][kind]; loop, info = build_loop(spec, tgt)
+        if kind not in LOOPS[tool]: continue  # the electric tools do not idle
+        spec = LOOPS[tool][kind]; loop, info = build_loop(spec, tgt + (TRIM_DB.get(tool, 0) if kind != "idle" else 0))
         p = out/f"{kind}.ogg"; encode_ogg(loop, p); s = stats(loop, *lo_hi[kind]); s.update(info); s["ver"] = verify(p, loop)
-        s["src"] = f"{spec['src']} {spec['t0']}-{spec['t1']} x{spec.get('ratio',1)}"; rep[f"{tool}/{kind}"] = s
-    for k, spec in enumerate(PULLS[tool], 1):
+        s["src"] = " + ".join(f"{q['src']} {q['t0']}-{q['t1']} x{q.get('ratio',1)} {db:+.0f}dB" for q, db in spec.get("layers", [(spec, 0)])); rep[f"{tool}/{kind}"] = s
+    for k, spec in enumerate(PULLS.get(tool, []), 1):
         y = do_pull(tool, k, spec); p = out/f"pull{k}.ogg"; encode_ogg(y, p)
         rep[f"{tool}/pull{k}"] = dict(dur=len(y)/SR, rms=float(rms_db(y)), peak=float(peak_db(y)), src=str(spec["pieces"]))
     y = do_start(tool, STARTS[tool]); encode_ogg(y, out/"start.ogg")
-    rep[f"{tool}/start"] = dict(dur=len(y)/SR, rms=float(rms_db(y)), peak=float(peak_db(y)), tail_rms=float(rms_db(y[-int(.3*SR):])), src=str(STARTS[tool]["pieces"]))
+    rep[f"{tool}/start"] = dict(dur=len(y)/SR, rms=float(rms_db(y)), peak=float(peak_db(y)), tail_rms=float(rms_db(y[-int(.3*SR):])), src=str(STARTS[tool]))
     y = do_stop(tool, STOPS[tool]); encode_ogg(y, out/"stop.ogg")
-    rep[f"{tool}/stop"] = dict(dur=len(y)/SR, rms=float(rms_db(y)), peak=float(peak_db(y)), src=str(STOPS[tool]["pieces"]))
+    rep[f"{tool}/stop"] = dict(dur=len(y)/SR, rms=float(rms_db(y)), peak=float(peak_db(y)), src=str(STOPS[tool]))
     return rep
 
 if __name__ == "__main__":
     download_sources()
-    tools = sys.argv[1:] or list(LOOPS)
-    with cf.ProcessPoolExecutor(6) as ex:
-        fut = ex.submit(common); res = list(ex.map(build_tool, tools)) + [fut.result()]
+    tools = sys.argv[1:] or [*LOOPS, "common"]
+    with cf.ProcessPoolExecutor(4) as ex:
+        fut = [ex.submit(common) if t == "common" else ex.submit(build_tool, t) for t in tools]; res = [f.result() for f in fut]
     rep = {}; [rep.update(r) for r in res]
-    (HERE/"src"/"report.json").write_text(json.dumps(rep, indent=1, default=float))
+    rp = HERE/"src"/"report.json"; old = json.loads(rp.read_text()) if rp.exists() else {}
+    rp.write_text(json.dumps({**old, **rep}, indent=1, default=float))
     for k, v in rep.items():
         s = f"{k:20s} dur={v['dur']:.2f} rms={v['rms']:.1f} pk={v['peak']:.1f}"
         if "f0" in v:

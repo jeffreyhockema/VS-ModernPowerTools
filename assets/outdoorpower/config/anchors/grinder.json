@@ -1,0 +1,44 @@
+{
+ "variants": {
+  "Spin": [
+   "SpinIdle",
+   "Spin0",
+   "Spin1",
+   "Spin2",
+   "Spin3"
+  ]
+ },
+ "anchors": {
+  "gripR": [
+   8.8,
+   3.35,
+   8.0
+  ],
+  "gripRdir": [
+   -1,
+   0,
+   0
+  ],
+  "gripL": [
+   1.0,
+   3.8,
+   12.6
+  ],
+  "gripLdir": [
+   0,
+   0,
+   -1
+  ],
+  "cut": [
+   -2.75,
+   1.0,
+   8.0
+  ],
+  "cutRadius": 2.75,
+  "cutNormal": [
+   0,
+   1,
+   0
+  ]
+ }
+}

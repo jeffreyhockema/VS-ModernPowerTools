@@ -13,7 +13,7 @@ namespace OutdoorPower
 
         static ItemSlot Find(ItemSlot[] slots, bool tool)
         {
-            foreach (ItemSlot s in slots) if (s.Itemstack is { } stack && (stack.Collectible is ItemPowerTool or ItemLawnMower) == tool) return s;
+            foreach (ItemSlot s in slots) if (s.Itemstack is { } stack && (stack.Collectible is IPowerTool or ItemLawnMower) == tool) return s;
             return null;
         }
 

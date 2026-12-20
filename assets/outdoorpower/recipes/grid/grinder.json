@@ -1,0 +1,75 @@
+[
+	{
+		"ingredientPattern": "DPL,_GR",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*",
+				"name": "color",
+				"allowedVariants": [
+					"red",
+					"blue",
+					"green",
+					"orange",
+					"yellow",
+					"black"
+				]
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-iron"
+			},
+			"D": {
+				"type": "item",
+				"code": "game:crushed-quartz",
+				"quantity": 2
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:grinder-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "DPL,_GR",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-plain"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-iron"
+			},
+			"D": {
+				"type": "item",
+				"code": "game:crushed-quartz",
+				"quantity": 2
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:grinder-red"
+		}
+	}
+]

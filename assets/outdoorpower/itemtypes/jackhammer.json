@@ -1,0 +1,190 @@
+{
+	"code": "jackhammer",
+	"class": "OpePowerTool",
+	"variantgroups": [
+		{
+			"code": "color",
+			"states": [
+				"red",
+				"blue",
+				"green",
+				"orange",
+				"yellow",
+				"black"
+			]
+		}
+	],
+	"shape": {
+		"base": "outdoorpower:item/jackhammer",
+		"ignoreElements": [
+			"Chain1*",
+			"Chain2*",
+			"Chain3*",
+			"CordA*",
+			"CordB*",
+			"CordOut*"
+		]
+	},
+	"textures": {
+		"base": {
+			"base": "outdoorpower:item/jackhammer-base"
+		},
+		"paint": {
+			"base": "outdoorpower:item/jackhammer-paint-{color}"
+		}
+	},
+	"tool": "Pickaxe",
+	"tooltier": 5,
+	"durability": 5000,
+	"maxstacksize": 1,
+	"materialDensity": 2400,
+	"attributes": {
+		"ope": {
+			"Kind": "Jackhammer",
+			"Model": "jackhammer",
+			"Reach": 4.5,
+			"CutSeconds": 0.4,
+			"RepairShare": 0.34,
+			"Shake": 1.6
+		},
+		"heldItemPitchFollow": 0.75,
+		"rotateWhenFalling": false,
+		"handbook": {
+			"groupBy": [
+				"jackhammer-*"
+			]
+		},
+		"groundStorageTransform": {
+			"translation": {
+				"x": 0.202,
+				"y": 0.054,
+				"z": 0.006
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 11.542
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.6
+		},
+		"toolrackTransform": {
+			"translation": {
+				"x": -0.388,
+				"y": 0.159,
+				"z": -0.264
+			},
+			"rotation": {
+				"x": -90,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 1.222,
+				"y": 0.286,
+				"z": 0.764
+			},
+			"scale": 0.55
+		}
+	},
+	"behaviors": [
+		{
+			"name": "GroundStorable",
+			"properties": {
+				"layout": "SingleCenter",
+				"selectionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0.2,
+					"x2": 1,
+					"y2": 0.3,
+					"z2": 0.8
+				},
+				"collisionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0,
+					"x2": 0,
+					"y2": 0,
+					"z2": 0
+				}
+			}
+		}
+	],
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		],
+		"outdoorpower": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 3.067,
+			"y": -1.823,
+			"z": 0
+		},
+		"rotation": {
+			"x": 14,
+			"y": 152,
+			"z": -40
+		},
+		"origin": {
+			"x": 0.214,
+			"y": 0.286,
+			"z": 0.491
+		},
+		"scaleXyz": {
+			"x": 1.17,
+			"y": -1.17,
+			"z": 1.17
+		}
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -1.948,
+			"y": -0.5,
+			"z": -0.833
+		},
+		"rotation": {
+			"x": -4.26,
+			"y": -176.32,
+			"z": 62.05
+		},
+		"origin": {
+			"x": 1.169,
+			"y": 0.3,
+			"z": 0.5
+		},
+		"scale": 0.6
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.214,
+			"y": 0,
+			"z": 0.491
+		},
+		"scale": 2.4
+	}
+}

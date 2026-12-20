@@ -2,7 +2,7 @@ using Vintagestory.API.Common;
 
 namespace OutdoorPower
 {
-    public enum ToolKind { Chainsaw, PoleSaw, Trimmer, BrushCutter, Mower }
+    public enum ToolKind { Chainsaw, PoleSaw, Trimmer, BrushCutter, Mower, Jackhammer, CutOffSaw, Grinder, CircularSaw, RecipSaw }
 
     /// <summary>What an engine is doing; synced to every client (see <see cref="EngineSync"/>).</summary>
     public enum EngineState { Off = 0, PullFail = 1, PullCatch = 2, Idle = 3, Rev = 4, Cut = 5 }
@@ -17,15 +17,24 @@ namespace OutdoorPower
         public float RepairShare = 0.25f;
         /// <summary>How far the tool reaches from the eyes, blocks.</summary>
         public float Reach = 4.5f;
-        /// <summary>Saws: seconds for a single log. Trimmers: seconds per plant.</summary>
+        /// <summary>Seconds for a single log (wood), a block of rock (rock tools) or a plant (trimmers).</summary>
         public float CutSeconds = 0.5f;
         /// <summary>Trimmers and mower: radius of the cut, blocks.</summary>
         public float CutRadius = 1.3f;
         /// <summary>Share of a plant's normal drops that survives.</summary>
         public float DropShare = 1f;
 
+        /// <summary>Runs on its battery: no cord, no idling, no smoke.</summary>
+        public bool Electric = false;
+        /// <summary>How hard it shakes, 1 = a chainsaw.</summary>
+        public float Shake = 1f;
+
         public ToolKind ToolKind { get; private set; }
         public bool IsSaw => ToolKind == ToolKind.Chainsaw || ToolKind == ToolKind.PoleSaw;
+
+        public bool CutsPlants => ToolKind is ToolKind.Trimmer or ToolKind.BrushCutter;
+        /// <summary>A chain, blade or chisel that runs along the tool (the model's Chain groups) instead of a disc that turns (Spin).</summary>
+        public bool Reciprocates => IsSaw || ToolKind is ToolKind.Jackhammer or ToolKind.RecipSaw;
 
         public static ToolSpec Of(CollectibleObject obj)
         {

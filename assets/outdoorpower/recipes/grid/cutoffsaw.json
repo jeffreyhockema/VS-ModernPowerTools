@@ -1,0 +1,67 @@
+[
+	{
+		"ingredientPattern": "DLS,DGS,_SS",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*",
+				"name": "color",
+				"allowedVariants": [
+					"red",
+					"blue",
+					"green",
+					"orange",
+					"yellow",
+					"black"
+				]
+			},
+			"S": {
+				"type": "item",
+				"code": "game:metalplate-steel"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"D": {
+				"type": "item",
+				"code": "game:crushed-quartz",
+				"quantity": 4
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:cutoffsaw-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "DLS,DGS,_SS",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-plain"
+			},
+			"S": {
+				"type": "item",
+				"code": "game:metalplate-steel"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"D": {
+				"type": "item",
+				"code": "game:crushed-quartz",
+				"quantity": 4
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:cutoffsaw-red"
+		}
+	}
+]

@@ -1,0 +1,70 @@
+{
+ "variants": {
+  "Spin": [
+   "SpinIdle",
+   "Spin0",
+   "Spin1",
+   "Spin2",
+   "Spin3"
+  ],
+  "Cord": [
+   "CordIn",
+   "CordA",
+   "CordB",
+   "CordOut"
+  ]
+ },
+ "anchors": {
+  "gripR": [
+   15.7,
+   5.85,
+   8.0
+  ],
+  "gripRdir": [
+   -1,
+   0.07,
+   0
+  ],
+  "gripL": [
+   5.25,
+   10.2,
+   8.6
+  ],
+  "gripLdir": [
+   0,
+   0,
+   -1
+  ],
+  "cut": [
+   -10.1,
+   5.9,
+   5.1
+  ],
+  "cutRadius": 5.7,
+  "cutNormal": [
+   0,
+   0,
+   1
+  ],
+  "exhaust": [
+   1.5,
+   5.1,
+   7.5
+  ],
+  "exhaustDir": [
+   -0.94,
+   -0.28,
+   0.19
+  ],
+  "cord": [
+   9.6,
+   7.15,
+   11.1
+  ],
+  "cordEnd": [
+   14.1854,
+   15.288,
+   12.6966
+  ]
+ }
+}

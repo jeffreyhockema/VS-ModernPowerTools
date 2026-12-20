@@ -192,9 +192,9 @@ def rear(g):
     g.beam(W(13.05, 5.95, 1.45), W(13.75, 6.35, 1.55), .24, .34, tr, name="choke", ext=.08)
 
 
-def cord(v):
+def cord(v, seat=(9.5, 6.7, 11.05)):
     """Starter handle at the top rear of the starter cover: seated / pulled."""
-    seat = W(9.5, 6.7, 3.05)
+    seat = v3(seat)
     d = v3((.22, 1, .12))
     d /= np.linalg.norm(d)
     body = v.find("Body")

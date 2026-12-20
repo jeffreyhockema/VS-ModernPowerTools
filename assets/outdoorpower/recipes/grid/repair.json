@@ -123,5 +123,130 @@
 			"type": "item",
 			"code": "outdoorpower:lawnmower-{color}"
 		}
+	},
+	{
+		"ingredientPattern": "TP",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:jackhammer-*",
+				"name": "color"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-steel"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "jackhammer repair",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:jackhammer-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TP",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:cutoffsaw-*",
+				"name": "color"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-steel"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "cutoffsaw repair",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:cutoffsaw-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TP",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:grinder-*",
+				"name": "color"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "grinder repair",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:grinder-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TP",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:circularsaw-*",
+				"name": "color"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "circularsaw repair",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:circularsaw-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TP",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:recipsaw-*",
+				"name": "color"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "recipsaw repair",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:recipsaw-{color}"
+		}
 	}
 ]

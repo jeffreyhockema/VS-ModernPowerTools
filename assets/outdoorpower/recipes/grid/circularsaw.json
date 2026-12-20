@@ -1,0 +1,65 @@
+[
+	{
+		"ingredientPattern": "LPR,PG_",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*",
+				"name": "color",
+				"allowedVariants": [
+					"red",
+					"blue",
+					"green",
+					"orange",
+					"yellow",
+					"black"
+				]
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-iron"
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:circularsaw-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "LPR,PG_",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-plain"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-iron"
+			}
+		},
+		"width": 3,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:circularsaw-red"
+		}
+	}
+]

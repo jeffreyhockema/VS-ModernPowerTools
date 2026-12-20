@@ -22,7 +22,7 @@ function toolRot(P) { return M.RY(SV.gunWorldRot(P), Math.PI); }   // the tools'
 
 function model(id) {
   const j = JSON.parse(fs.readFileSync(path.join(A, 'config/anchors', id + '.json'), 'utf8'));
-  const a = j.anchors, g = { id, s: POSES[id].scale, gripR: tf16(a.gripR), gripL: tf16(a.gripL), cord: tf16(a.cord), cordEnd: tf16(a.cordEnd), variants: j.variants, anchors: a };
+  const a = j.anchors, g = { id, s: POSES[id].scale, gripR: tf16(a.gripR), gripL: tf16(a.gripL), cord: a.cord && tf16(a.cord), cordEnd: a.cordEnd && tf16(a.cordEnd), variants: j.variants, anchors: a };
   if (POSES[id].gripLOffset) g.gripL = g.gripL.map((v, i) => v + POSES[id].gripLOffset[i] / 16);
   return g;
 }

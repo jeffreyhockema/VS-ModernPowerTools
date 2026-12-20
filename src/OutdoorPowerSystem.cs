@@ -37,6 +37,7 @@ namespace OutdoorPower
         {
             this.api = api;
             api.RegisterItemClass("OpePowerTool", typeof(ItemPowerTool));
+            api.RegisterItemClass("OpeAngleGrinder", typeof(ItemAngleGrinder));
             api.RegisterItemClass("OpeLawnMower", typeof(ItemLawnMower));
             api.RegisterEntity("OpeLawnMower", typeof(EntityLawnMower));
             api.Network.RegisterChannel(ModId)

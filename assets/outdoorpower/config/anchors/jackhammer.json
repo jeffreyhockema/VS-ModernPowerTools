@@ -1,0 +1,63 @@
+{
+ "variants": {
+  "Chain": [
+   "Chain0",
+   "Chain1",
+   "Chain2",
+   "Chain3"
+  ],
+  "Cord": [
+   "CordIn",
+   "CordA",
+   "CordB",
+   "CordOut"
+  ]
+ },
+ "anchors": {
+  "gripR": [
+   18.7,
+   4.8,
+   8.0
+  ],
+  "gripRdir": [
+   0,
+   1,
+   0
+  ],
+  "gripL": [
+   4.1,
+   8.1,
+   8.5
+  ],
+  "gripLdir": [
+   0,
+   0,
+   -1
+  ],
+  "cut": [
+   -12.6,
+   3.1,
+   8.0
+  ],
+  "exhaust": [
+   5.4,
+   7.1,
+   4.2
+  ],
+  "exhaustDir": [
+   -0.9,
+   0.1,
+   -0.42
+  ],
+  "cord": [
+   11.4,
+   8.15,
+   11.05
+  ],
+  "cordEnd": [
+   15.9854,
+   16.288,
+   12.6466
+  ]
+ }
+}

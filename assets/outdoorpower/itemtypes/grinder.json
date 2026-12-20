@@ -1,0 +1,193 @@
+{
+	"code": "grinder",
+	"class": "OpeAngleGrinder",
+	"tags": [
+		"tool",
+		"tool-chisel"
+	],
+	"variantgroups": [
+		{
+			"code": "color",
+			"states": [
+				"red",
+				"blue",
+				"green",
+				"orange",
+				"yellow",
+				"black"
+			]
+		}
+	],
+	"shape": {
+		"base": "outdoorpower:item/grinder",
+		"ignoreElements": [
+			"Spin0*",
+			"Spin1*",
+			"Spin2*",
+			"Spin3*"
+		]
+	},
+	"textures": {
+		"base": {
+			"base": "outdoorpower:item/grinder-base"
+		},
+		"paint": {
+			"base": "outdoorpower:item/grinder-paint-{color}"
+		}
+	},
+	"tool": "Chisel",
+	"tooltier": 5,
+	"durability": 6000,
+	"maxstacksize": 1,
+	"materialDensity": 2400,
+	"attributes": {
+		"ope": {
+			"Kind": "Grinder",
+			"Model": "grinder",
+			"Reach": 4.5,
+			"CutSeconds": 0.8,
+			"RepairShare": 0.5,
+			"Electric": true,
+			"Shake": 0.8
+		},
+		"heldItemPitchFollow": 0.75,
+		"rotateWhenFalling": false,
+		"handbook": {
+			"groupBy": [
+				"grinder-*"
+			]
+		},
+		"groundStorageTransform": {
+			"translation": {
+				"x": 0.039,
+				"y": -0.006,
+				"z": -0.052
+			},
+			"rotation": {
+				"x": 0,
+				"y": 0,
+				"z": 0.982
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.5
+		},
+		"toolrackTransform": {
+			"translation": {
+				"x": -0.189,
+				"y": 0.228,
+				"z": -0.419
+			},
+			"rotation": {
+				"x": -90,
+				"y": 0,
+				"z": 0
+			},
+			"origin": {
+				"x": 1.023,
+				"y": 0.217,
+				"z": 0.919
+			},
+			"scale": 0.567
+		}
+	},
+	"behaviors": [
+		{
+			"name": "GroundStorable",
+			"properties": {
+				"layout": "SingleCenter",
+				"selectionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0.2,
+					"x2": 1,
+					"y2": 0.3,
+					"z2": 0.8
+				},
+				"collisionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0,
+					"x2": 0,
+					"y2": 0,
+					"z2": 0
+				}
+			}
+		}
+	],
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		],
+		"outdoorpower": [
+			"*"
+		]
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 5.138,
+			"y": -0.988,
+			"z": 0
+		},
+		"rotation": {
+			"x": 24,
+			"y": 150,
+			"z": -30
+		},
+		"origin": {
+			"x": 0.425,
+			"y": 0.217,
+			"z": 0.604
+		},
+		"scaleXyz": {
+			"x": 1.584,
+			"y": -1.584,
+			"z": 1.584
+		}
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.982,
+			"y": -0.374,
+			"z": -0.893
+		},
+		"rotation": {
+			"x": -19.64,
+			"y": -177.31,
+			"z": 91.04
+		},
+		"origin": {
+			"x": 0.55,
+			"y": 0.209,
+			"z": 0.5
+		},
+		"scale": 0.56
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.425,
+			"y": 0,
+			"z": 0.604
+		},
+		"scale": 2.4
+	}
+}

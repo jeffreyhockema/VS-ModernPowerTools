@@ -9,7 +9,7 @@ using Vintagestory.GameContent;
 namespace OutdoorPower
 {
     /// <summary>One player with one of the hand-held machines, on the server: engine, throttle, and what the cutter is in.</summary>
-    public class ToolSession
+    public partial class ToolSession
     {
         readonly OutdoorPowerSystem sys;
         readonly ICoreServerAPI sapi;
@@ -24,6 +24,7 @@ namespace OutdoorPower
         BlockPos cutting;
         float progress, needed;
         Stack<BlockPos> tree;
+        IPowerTool tool;
 
         public ToolSession(OutdoorPowerSystem sys, ICoreServerAPI sapi, IServerPlayer player)
         {
@@ -35,12 +36,12 @@ namespace OutdoorPower
         double Now => sapi.World.ElapsedMilliseconds / 1000.0;
         bool Creative => player.WorldData.CurrentGameMode == EnumGameMode.Creative;
 
-        bool Held(out ItemPowerTool tool, out ItemSlot slot)
+        bool Held(out IPowerTool tool, out ItemSlot slot)
         {
             slot = player.InventoryManager?.ActiveHotbarSlot;
-            tool = slot?.Itemstack?.Collectible as ItemPowerTool;
+            tool = IPowerTool.In(slot);
             return tool != null && player.Entity is { Alive: true } e && e.MountedOn == null
-                && player.WorldData.CurrentGameMode is EnumGameMode.Survival or EnumGameMode.Creative && tool != null;
+                && player.WorldData.CurrentGameMode is EnumGameMode.Survival or EnumGameMode.Creative;
         }
 
         void Pull() => Engine.Pull(Now, sys.Config.EasyStart || Creative, sapi.World.Rand);
@@ -51,7 +52,7 @@ namespace OutdoorPower
         {
             EntityPlayer entity = player.Entity;
             if (entity == null) return;
-            if (!Held(out ItemPowerTool tool, out ItemSlot slot))
+            if (!Held(out tool, out ItemSlot slot))
             {
                 if (Engine.State != EngineState.Off) Engine.Stop(Now);
                 slotNumber = -1;
@@ -70,20 +71,27 @@ namespace OutdoorPower
                 Forget();
             }
 
+            bool throttle = Throttle && !(tool.Spec.Electric && entity.IsEyesSubmerged());
+            if (!throttle) shaped = false;
+            Engine.Electric = tool.Spec.Electric;
             if (Engine.Running && entity.IsEyesSubmerged()) Engine.Stop(Now);
-            if (Throttle && Engine.State == EngineState.Off) Pull();
+            if (throttle && !Engine.Electric && Engine.State == EngineState.Off) Pull();
 
             bool worked = false;
             if (Engine.Running)
             {
-                if (Throttle) worked = Cut(dt, tool, slot, entity);
+                if (throttle) worked = Cut(dt, tool, slot, entity);
                 else Forget();
-                idle = Throttle ? 0 : idle + dt;
+                idle = throttle ? 0 : idle + dt;
                 if (sys.Config.IdleShutoffSeconds > 0 && idle > sys.Config.IdleShutoffSeconds) Engine.Stop(Now);
             }
-            else idle = 0;
+            else
+            {
+                idle = 0;
+                Forget();
+            }
 
-            Engine.Tick(dt, Throttle, worked);
+            Engine.Tick(dt, throttle, worked);
             Settle(dt, tool, slot);
             Sync(entity);
         }
@@ -95,19 +103,20 @@ namespace OutdoorPower
         }
 
         /// <summary>Books the wear on the stack, about once a second: every change is sent to the client.</summary>
-        void Settle(float dt, ItemPowerTool tool, ItemSlot slot)
+        void Settle(float dt, IPowerTool tool, ItemSlot slot)
         {
             if (Creative) { wearDue = 0; return; }
             saveIn -= dt;
             int wear = (int)wearDue;
             if (wear < 1) return;
-            if (saveIn > 0 && Engine.Running && tool.GetRemainingDurability(slot.Itemstack) > wear) return;
+            if (saveIn > 0 && Engine.Running && slot.Itemstack.Collectible.GetRemainingDurability(slot.Itemstack) > wear) return;
             saveIn = 1;
             wearDue -= wear;
-            tool.DamageItem(sapi.World, player.Entity, slot, wear);
+            slot.Itemstack.Collectible.DamageItem(sapi.World, player.Entity, slot, wear);
         }
 
-        void Wear(float amount) => wearDue += amount * sys.Config.Wear;
+        /// <summary>The grinder applies the setting itself, as the game wears it too.</summary>
+        void Wear(float amount) => wearDue += amount * (tool is ItemAngleGrinder ? 1 : sys.Config.Wear);
 
         void Forget()
         {
@@ -118,7 +127,7 @@ namespace OutdoorPower
 
         // ---- cutting
 
-        bool Cut(float dt, ItemPowerTool tool, ItemSlot slot, EntityPlayer entity)
+        bool Cut(float dt, IPowerTool tool, ItemSlot slot, EntityPlayer entity)
         {
             ToolSpec spec = tool.Spec;
 
@@ -129,8 +138,13 @@ namespace OutdoorPower
                 (pos, block) => block.Id != 0 && !block.ForFluidsLayer, e => e.EntityId != entity.EntityId && e.IsInteractable && e.Alive);
 
             bool hurt = HurtCreature(dt, esel, entity, spec);
-            if (!spec.IsSaw) return CutPlants(dt, tool, bsel) || hurt;
-            return (bsel != null && esel == null && Saw(dt, tool, bsel)) || hurt;
+            if (spec.CutsPlants) return CutPlants(dt, tool, bsel) || hurt;
+            if (bsel == null || esel != null)
+            {
+                Forget();
+                return hurt;
+            }
+            return (spec.IsSaw ? Saw(dt, tool, bsel) : Work(dt, bsel, slot, entity)) || hurt;
         }
 
         bool HurtCreature(float dt, EntitySelection esel, EntityPlayer entity, ToolSpec spec)
@@ -146,7 +160,7 @@ namespace OutdoorPower
             float share = spec.ToolKind == ToolKind.Trimmer ? 0.2f : 1f;
             victim.ReceiveDamage(new DamageSource
             {
-                Source = isPlayer ? EnumDamageSource.Player : EnumDamageSource.Player, SourceEntity = entity, CauseEntity = entity,
+                Source = EnumDamageSource.Player, SourceEntity = entity, CauseEntity = entity,
                 Type = EnumDamageType.SlashingAttack, DamageTier = 2, KnockbackStrength = 0.3f
             }, sys.Config.CreatureDamage * share);
             Wear(1);
@@ -157,7 +171,7 @@ namespace OutdoorPower
 
         static bool IsHard(Block b) => b.BlockMaterial is EnumBlockMaterial.Stone or EnumBlockMaterial.Ore or EnumBlockMaterial.Metal or EnumBlockMaterial.Brick or EnumBlockMaterial.Ceramic;
 
-        bool Saw(float dt, ItemPowerTool tool, BlockSelection bsel)
+        bool Saw(float dt, IPowerTool tool, BlockSelection bsel)
         {
             IBlockAccessor ba = sapi.World.BlockAccessor;
             BlockPos pos = bsel.Position;
@@ -212,7 +226,7 @@ namespace OutdoorPower
         }
 
         /// <summary>The bar goes through foliage in one sweep.</summary>
-        void SweepLeaves(BlockPos at, ItemPowerTool tool)
+        void SweepLeaves(BlockPos at, IPowerTool tool)
         {
             IBlockAccessor ba = sapi.World.BlockAccessor;
             int r = tool.Spec.ToolKind == ToolKind.PoleSaw ? 1 : 0;
@@ -228,7 +242,7 @@ namespace OutdoorPower
 
         readonly List<(double dist, BlockPos pos)> swath = new();
 
-        bool CutPlants(float dt, ItemPowerTool tool, BlockSelection bsel)
+        bool CutPlants(float dt, IPowerTool tool, BlockSelection bsel)
         {
             if (bsel == null) return false;
             IBlockAccessor ba = sapi.World.BlockAccessor;

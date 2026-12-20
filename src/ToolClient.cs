@@ -41,17 +41,17 @@ namespace OutdoorPower
             this.sys = sys;
             this.capi = capi;
             capi.Event.RegisterRenderer(this, EnumRenderStage.Before, "outdoorpower-tools");
-            capi.Event.RegisterGameTickListener(_ => Input(), 20);
+            capi.Event.RegisterGameTickListener(Input, 20);
             capi.Input.InWorldAction += OnInWorldAction;
         }
 
         EntityPlayer Me => capi.World.Player?.Entity;
-        static ItemPowerTool HeldBy(EntityPlayer e) => e?.RightHandItemSlot?.Itemstack?.Collectible as ItemPowerTool;
+        static IPowerTool HeldBy(EntityPlayer e) => IPowerTool.In(e?.RightHandItemSlot);
 
         /// <summary>The mower this client's player is pushing.</summary>
         EntityLawnMower MyMower => Me == null ? null : EntityLawnMower.PushedBy(Me);
 
-        void Input()
+        void Input(float dt)
         {
             bool down = capi.Input.InWorldMouseButton.Left && !capi.IsGamePaused && (HeldBy(Me) != null || MyMower != null);
             if (down != throttle)
@@ -59,6 +59,7 @@ namespace OutdoorPower
                 throttle = down;
                 sys.Send(new ThrottleMsg { On = down });
             }
+            if (HeldBy(Me) is ItemAngleGrinder grinder) grinder.Grind(capi.World.Player, down && MyMower == null, dt);
             PushPose();
             Obstacles();
             Highlight();
@@ -108,7 +109,7 @@ namespace OutdoorPower
         /// <summary>The pole saw reaches past the normal picking range: outline what it would cut.</summary>
         void Highlight()
         {
-            ItemPowerTool tool = HeldBy(Me);
+            IPowerTool tool = HeldBy(Me);
             BlockPos at = null;
             if (tool != null && tool.Spec.ToolKind == ToolKind.PoleSaw && Aim(Me, tool.Spec.Reach) is { } sel && capi.World.Player.CurrentBlockSelection?.Position.Equals(sel.Position) != true)
             {
@@ -142,7 +143,7 @@ namespace OutdoorPower
             foreach (IPlayer p in capi.World.AllOnlinePlayers)
             {
                 EntityPlayer e = p.Entity;
-                ItemPowerTool tool = HeldBy(e);
+                IPowerTool tool = HeldBy(e);
                 if (tool == null) continue;
                 int sync = e.WatchedAttributes.GetInt(EngineSync.Key);
                 long id = e.EntityId;
@@ -156,7 +157,7 @@ namespace OutdoorPower
                 f.Shake *= sys.ClientConfig.Vibration;
                 f.Kick *= sys.ClientConfig.Vibration;
                 ToolFrame.Store(stack, f);
-                if (e == Me) Shake(dt, v.View);
+                if (e == Me) Shake(dt, v.View, tool.Spec.Shake);
                 if (debris && v.View.Running) Show(e, tool, v.View, look);
             }
             if (views.Count == seen.Count) return;
@@ -166,9 +167,9 @@ namespace OutdoorPower
         }
 
         /// <summary>A trace of the engine in the operator's own view: hardly there at full speed, felt when it bites.</summary>
-        void Shake(float dt, EngineView view)
+        void Shake(float dt, EngineView view, float strength)
         {
-            float a = view.State switch { EngineState.Rev => 0.012f, EngineState.Cut => 0.04f, _ => 0 } * GameMath.Clamp(sys.ClientConfig.Vibration, 0, 2);
+            float a = view.State switch { EngineState.Rev => 0.012f, EngineState.Cut => 0.04f, _ => 0 } * strength * GameMath.Clamp(sys.ClientConfig.Vibration, 0, 2);
             // the game lets its shake fade by 1 a second: topped up each time it is gone
             if (a <= 0 || (shakeIn -= dt) > 0) return;
             capi.World.AddCameraShake(a);
@@ -181,13 +182,13 @@ namespace OutdoorPower
         /// Where a point of the held tool's model is in the world, and which way a direction of the model points: what
         /// EntityShapeRenderer.RenderItem does with it, as of the last frame. False: the tool is not drawn.
         /// </summary>
-        bool OnTool(EntityPlayer e, ItemPowerTool tool, Vec3f point, Vec3f dir, out Vec3d at, out Vec3f way)
+        bool OnTool(EntityPlayer e, IPowerTool tool, Vec3f point, Vec3f dir, out Vec3d at, out Vec3f way)
         {
             at = null;
             way = null;
             AttachmentPointAndPose hand = e.AnimManager?.Animator?.GetAttachmentPointPose("RightHand");
             if (hand?.AttachPoint is not { } ap || e.Properties.Client.Renderer is not EntityShapeRenderer r) return false;
-            ModelTransform t = tool.TpHandTransform;
+            ModelTransform t = ((CollectibleObject)tool).TpHandTransform;
             held.Set(r.ModelMat).Mul(hand.AnimModelMatrix).Translate(t.Origin.X, t.Origin.Y, t.Origin.Z).Scale(t.ScaleXYZ.X, t.ScaleXYZ.Y, t.ScaleXYZ.Z)
                 .Translate(ap.PosX / 16 + t.Translation.X, ap.PosY / 16 + t.Translation.Y, ap.PosZ / 16 + t.Translation.Z)
                 .Rotate((float)(ap.RotationX + t.Rotation.X) * GameMath.DEG2RAD, (float)(ap.RotationY + t.Rotation.Y) * GameMath.DEG2RAD, (float)(ap.RotationZ + t.Rotation.Z) * GameMath.DEG2RAD)
@@ -213,10 +214,10 @@ namespace OutdoorPower
 
         static readonly Vec3f chipWay = new(0.95f, -0.3f, 0);
 
-        void Show(EntityPlayer e, ItemPowerTool tool, EngineView view, Vec3f look)
+        void Show(EntityPlayer e, IPowerTool tool, EngineView view, Vec3f look)
         {
             ModelInfo model = tool.Model;
-            if (capi.World.Rand.NextDouble() < 0.2 + 0.2 * view.Rpm + view.Puff && OnTool(e, tool, model.Point("exhaust"), model.Point("exhaustDir"), out Vec3d muffler, out Vec3f blow))
+            if (!tool.Spec.Electric && capi.World.Rand.NextDouble() < 0.2 + 0.2 * view.Rpm + view.Puff && OnTool(e, tool, model.Point("exhaust"), model.Point("exhaustDir"), out Vec3d muffler, out Vec3f blow))
                 Debris.Smoke(capi, muffler, blow, 0.5f + 3 * view.Puff);
             if (view.State < EngineState.Rev) return;
             BlockSelection sel = Aim(e, tool.Spec.Reach);
@@ -224,19 +225,34 @@ namespace OutdoorPower
             Block block = capi.World.BlockAccessor.GetBlock(sel.Position);
             Vec3d hit = sel.Position.ToVec3d().Add(sel.HitPosition);
             var back = new Vec3f(-look.X, 0, -look.Z);
-            switch (block.BlockMaterial)
+            bool cuts = view.State == EngineState.Cut;
+            ToolKind kind = tool.Spec.ToolKind;
+            EnumBlockMaterial of = block.BlockMaterial;
+            if (kind == ToolKind.Grinder && block is BlockChisel && capi.World.BlockAccessor.GetBlockEntity(sel.Position) is BlockEntityChisel { BlockIds.Length: > 0 } shaped)
             {
-                case EnumBlockMaterial.Stone or EnumBlockMaterial.Ore or EnumBlockMaterial.Metal or EnumBlockMaterial.Brick or EnumBlockMaterial.Ceramic:
-                    Debris.Sparks(capi, hit, back);
-                    break;
-                case EnumBlockMaterial.Wood when tool.Spec.IsSaw && view.State == EngineState.Cut:
-                    Debris.Chips(capi, hit, back, 1.8f, 1);
-                    // the chain carries most of them along and throws them out under the engine
-                    if (OnTool(e, tool, model.Point("cut"), chipWay, out Vec3d port, out Vec3f thrown)) Debris.Chips(capi, port, thrown, 2.4f, 0.6f);
-                    break;
-                case EnumBlockMaterial.Plant or EnumBlockMaterial.Leaves when view.State == EngineState.Cut:
-                    Debris.Clippings(capi, block, sel.Position, hit, new Vec3f(look.Z * 1.5f, 1.2f, -look.X * 1.5f), 2);
-                    break;
+                block = capi.World.GetBlock(shaped.BlockIds[0]);
+                of = block.BlockMaterial;
+            }
+            bool stone = of is EnumBlockMaterial.Stone or EnumBlockMaterial.Ore or EnumBlockMaterial.Brick or EnumBlockMaterial.Ceramic;
+            if (cuts && kind == ToolKind.Jackhammer) Debris.Rubble(capi, block, sel.Position, hit, back, 1.6f, 1.5f);
+            else if (cuts && stone && kind is ToolKind.CutOffSaw or ToolKind.Grinder)
+            {
+                // a plume of dust out of the cut, and a few glowing grains
+                Debris.Rubble(capi, block, sel.Position, hit, back, 0.8f, kind == ToolKind.CutOffSaw ? 2.5f : 1f);
+                if (capi.World.Rand.NextDouble() < 0.3) Debris.Sparks(capi, hit, back);
+            }
+            else if (stone || of == EnumBlockMaterial.Metal)
+            {
+                Debris.Sparks(capi, hit, back);
+                if (cuts && kind is ToolKind.Grinder or ToolKind.CutOffSaw) Debris.Sparks(capi, hit, new Vec3f(look.Z * 1.2f, 0, -look.X * 1.2f));   // the disc throws them to one side
+            }
+            else if (cuts && of is EnumBlockMaterial.Plant or EnumBlockMaterial.Leaves) Debris.Clippings(capi, block, sel.Position, hit, new Vec3f(look.Z * 1.5f, 1.2f, -look.X * 1.5f), 2);
+            else if (cuts && !tool.Spec.CutsPlants)
+            {
+                float size = kind is ToolKind.Chainsaw or ToolKind.PoleSaw ? 1 : 0.6f;
+                Debris.Chips(capi, hit, back, 1.8f, size);
+                // the chain carries most of them along and throws them out under the engine
+                if (kind is ToolKind.Chainsaw or ToolKind.PoleSaw or ToolKind.CircularSaw && OnTool(e, tool, model.Point("cut"), chipWay, out Vec3d port, out Vec3f thrown)) Debris.Chips(capi, port, thrown, 2.4f, 0.6f * size);
             }
         }
 

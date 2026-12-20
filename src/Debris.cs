@@ -38,6 +38,18 @@ namespace OutdoorPower
             capi.World.SpawnParticles(p);
         }
 
+        /// <summary>Chips of the block itself and a cloud of its dust.</summary>
+        public static void Rubble(ICoreClientAPI capi, Block block, BlockPos pos, Vec3d at, Vec3f back, float speed, float dust)
+        {
+            int color = block.GetRandomColor(capi, pos, BlockFacing.UP) | unchecked((int)0xff000000);
+            capi.World.SpawnParticles(Make(at, new Vec3f(back.X * speed, 0.5f, back.Z * speed), 0.9f * speed, speed, 2 * speed, color, 1.1f, 1f, 0.12f, 0.4f, EnumParticleModel.Cube));
+            SimpleParticleProperties cloud = Make(at, new Vec3f(back.X * 0.6f, 0.15f, back.Z * 0.6f), 0.35f, dust, dust, color & 0xffffff | 80 << 24, 1.6f, 0.01f, 0.2f, 0.5f, EnumParticleModel.Quad);
+            cloud.OpacityEvolve = new EvolvingNatFloat(EnumTransformFunction.LINEAR, -60);
+            cloud.SizeEvolve = new EvolvingNatFloat(EnumTransformFunction.LINEAR, 0.7f);
+            cloud.SelfPropelled = true;
+            capi.World.SpawnParticles(cloud);
+        }
+
         public static void Sparks(ICoreClientAPI capi, Vec3d at, Vec3f back)
         {
             SimpleParticleProperties p = Make(at, new Vec3f(back.X * 3, 1.5f, back.Z * 3), 2f, 2, 5, ColorUtil.ToRgba(255, 255, 190, 90), 0.35f, 1f, 0.05f, 0.1f, EnumParticleModel.Cube);
