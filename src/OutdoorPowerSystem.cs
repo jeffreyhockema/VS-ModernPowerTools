@@ -24,6 +24,7 @@ namespace OutdoorPower
         public OpeConfig Config { get; private set; } = new();
         public OpeClientConfig ClientConfig { get; private set; } = new();
         public Felling Felling { get; private set; }
+        public Rubble Rubble { get; private set; }
 
         ICoreAPI api;
         ICoreServerAPI sapi;
@@ -69,6 +70,7 @@ namespace OutdoorPower
             Config = LoadConfig<OpeConfig>(ServerFile);
             Config.Sanitize();
             Felling = new Felling(api);
+            Rubble = new Rubble(api);
             IServerNetworkChannel channel = api.Network.GetChannel(ModId);
             channel.SetMessageHandler<ThrottleMsg>((player, msg) =>
             {

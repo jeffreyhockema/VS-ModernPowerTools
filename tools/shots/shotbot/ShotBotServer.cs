@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -27,11 +28,13 @@ namespace ShotBot;
 ///   /shot rack dx dy dz code ...                  a tool rack with these on it, seen looking north
 ///   /shot cfg name value                         changes one of the mod's settings until the server stops
 ///   /shot caveins                                 switches cave-ins on until the server stops
+///   /shot bench [dx dy dz code ...]               times the running tool on these, one after the other; then: results
 ///   /shot clear radius                            removes mowers and dropped items
 /// </summary>
 public class ShotBotServerSystem : ModSystem
 {
     ICoreServerAPI sapi;
+    readonly List<string> bench = new();
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
@@ -241,6 +244,32 @@ public class ShotBotServerSystem : ModSystem
                 var field = cfg.GetType().GetField(w[1]);
                 field.SetValue(cfg, Convert.ChangeType(D(w[2]), field.FieldType));
                 return w[1] + " = " + field.GetValue(cfg);
+            }
+            case "bench":
+            {
+                // /shot bench dx dy dz code ...: puts these up one after the other for a tool that keeps running (attack), and times it;
+                // without arguments: seconds and drops so far
+                if (w.Length < 5) return bench.Count == 0 ? "no bench" : string.Join(" | ", bench);
+                BlockPos p = at.AddCopy((int)D(w[1]), (int)D(w[2]), (int)D(w[3]));
+                var codes = new Queue<string>(w.Skip(4));
+                bench.Clear();
+                string now = null; long since = 0, gone = 0, id = 0;
+                id = sapi.Event.RegisterGameTickListener(_ =>
+                {
+                    long ms = sapi.World.ElapsedMilliseconds;
+                    if (now != null && ba.GetBlock(p).Id != 0) return;
+                    if (now != null && gone == 0) { gone = ms; return; }
+                    if (now != null && ms - gone < 150) return;
+                    var items = sapi.World.GetEntitiesAround(p.ToVec3d().Add(0.5, 0.5, 0.5), 5, 5, e => e is EntityItem).Cast<EntityItem>().ToList();
+                    if (now != null) bench.Add($"{now} {(gone - since) / 1000.0:0.00}s {string.Join("+", items.Select(e => e.Itemstack?.StackSize + "x" + e.Itemstack?.Collectible.Code.Path))}");
+                    foreach (EntityItem e in items) e.Die(EnumDespawnReason.Removed);
+                    if (!codes.TryDequeue(out now)) { bench.Add("END"); sapi.Event.UnregisterGameTickListener(id); return; }
+                    Block b = sapi.World.GetBlock(new AssetLocation(now));
+                    if (b == null) { bench.Add("no " + now); now = null; return; }
+                    ba.SetBlock(b.Id, p);
+                    since = ms; gone = 0;
+                }, 20);
+                return "bench";
             }
             case "caveins":
             {

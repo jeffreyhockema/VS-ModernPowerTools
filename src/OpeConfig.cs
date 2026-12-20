@@ -8,7 +8,7 @@ namespace OutdoorPower
     {
         /// <summary>Multiplies how fast the tools wear. 0 = they last forever.</summary>
         public float Wear = 1f;
-        /// <summary>Multiplies how fast the saws, the jackhammer and the grinder work.</summary>
+        /// <summary>Multiplies how fast the saws and the jackhammer work.</summary>
         public float SawSpeed = 1f;
         /// <summary>true: an engine always starts on the first pull.</summary>
         public bool EasyStart = false;

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
+using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Server;
 using Vintagestory.GameContent;
@@ -171,6 +172,10 @@ namespace OutdoorPower
 
         static bool IsHard(Block b) => b.BlockMaterial is EnumBlockMaterial.Stone or EnumBlockMaterial.Ore or EnumBlockMaterial.Metal or EnumBlockMaterial.Brick or EnumBlockMaterial.Ceramic;
 
+        /// <summary>How much faster than usual the cutting goes: our setting, the world's tool speed and the miner's talent, as for the game's tools.</summary>
+        float Pace(Block block) => sys.Config.SawSpeed * GlobalConstants.ToolMiningSpeedModifier
+            * (block.BlockMaterial is EnumBlockMaterial.Stone or EnumBlockMaterial.Ore ? player.Entity.Stats.GetBlended("miningSpeedMul") : 1);
+
         bool Saw(float dt, IPowerTool tool, BlockSelection bsel)
         {
             IBlockAccessor ba = sapi.World.BlockAccessor;
@@ -200,7 +205,7 @@ namespace OutdoorPower
                     needed = GameMath.Min(tool.Spec.CutSeconds * (1.2f + 0.35f * resistance), tool.Spec.CutSeconds * 9);
             }
 
-            progress += dt * sys.Config.SawSpeed * (Creative ? 4 : 1);
+            progress += dt * Pace(block);
             if (progress < needed)
             {
                 // the cracks in the block; held short of the end, the block itself breaks here on the server
@@ -268,7 +273,7 @@ namespace OutdoorPower
             if (swath.Count == 0) { plantDue = 0; return false; }
             swath.Sort((a, b) => a.dist.CompareTo(b.dist));
 
-            plantDue += dt / Math.Max(0.01f, spec.CutSeconds) * (Creative ? 3 : 1);
+            plantDue += dt / Math.Max(0.01f, spec.CutSeconds);
             foreach ((double _, BlockPos pos) in swath)
             {
                 if (plantDue < 1) break;

@@ -18,16 +18,8 @@ namespace OutdoorPower
 
         static bool IsClutter(Block b) => b is BlockClutter;
 
-        /// <summary>What the tool goes through; everything else it only runs against.</summary>
-        static bool Takes(ToolKind kind, Block b) => kind switch
-        {
-            ToolKind.Jackhammer => IsHard(b) || b.BlockMaterial is EnumBlockMaterial.Ice or EnumBlockMaterial.Soil or EnumBlockMaterial.Gravel or EnumBlockMaterial.Sand,
-            ToolKind.CutOffSaw => IsHard(b) || b.BlockMaterial == EnumBlockMaterial.Ice,
-            ToolKind.Grinder => b.BlockMaterial == EnumBlockMaterial.Metal,
-            ToolKind.CircularSaw => b.BlockMaterial == EnumBlockMaterial.Wood,
-            ToolKind.RecipSaw => IsClutter(b) || b.BlockMaterial is EnumBlockMaterial.Wood or EnumBlockMaterial.Leaves or EnumBlockMaterial.Plant or EnumBlockMaterial.Cloth or EnumBlockMaterial.Metal,
-            _ => false
-        };
+        /// <summary>The least and the most seconds a block takes.</summary>
+        const float Quickest = 0.25f, Slowest = 12f;
 
         bool Work(float dt, BlockSelection bsel, ItemSlot slot, EntityPlayer entity)
         {
@@ -43,7 +35,8 @@ namespace OutdoorPower
                 // one block for each press, so that a sweep along a wall does not turn all of it into chiselled blocks
                 shape = (!shaped || cutting != null && cutting.Equals(pos)) && ItemAngleGrinder.CanShape(sapi, pos, block, player);
             }
-            if (!shape && !Takes(kind, block) || block.RequiredMiningTier > slot.Itemstack.Collectible.ToolTier)
+            float speed = tool.Spec.SpeedIn(block);
+            if (!shape && speed <= 0 || block.RequiredMiningTier > slot.Itemstack.Collectible.ToolTier)
             {
                 if (IsHard(block) && kind is ToolKind.CircularSaw or ToolKind.RecipSaw) Wear(dt * 2);
                 Forget();
@@ -61,11 +54,11 @@ namespace OutdoorPower
                 Forget();
                 cutting = pos.Copy();
                 shaped |= shape;
-                needed = shape ? 0.25f : tool.Spec.CutSeconds * GameMath.Clamp(resistance / (kind is ToolKind.Jackhammer or ToolKind.CutOffSaw || IsHard(block) ? 8f : 2.5f), 0.15f, 6f);
+                needed = shape ? 0.25f : GameMath.Clamp(resistance / speed, Quickest, Slowest);
             }
 
             if (kind == ToolKind.Jackhammer && block.BlockMaterial is EnumBlockMaterial.Stone or EnumBlockMaterial.Ore) ShakeRoof(dt, entity);
-            progress += dt * sys.Config.SawSpeed * (Creative ? 3 : 1);
+            progress += dt * Pace(block);
             if (progress < needed)
             {
                 if (!shape) ba.DamageBlock(pos, bsel.Face, dt / needed * resistance * 0.95f);
@@ -96,14 +89,15 @@ namespace OutdoorPower
                     ToolKind.CircularSaw => Sawn(block),
                     _ => null
                 };
-                if (whole != null)
+                ItemStack[] pieces = whole != null ? new[] { whole } : kind == ToolKind.Jackhammer ? sys.Rubble.Of(block, pos, player) : null;
+                if (pieces != null)
                 {
                     ba.BreakBlock(pos, player, 0);
-                    sapi.World.SpawnItemEntity(whole, pos.ToVec3d().Add(0.5, 0.5, 0.5));
+                    foreach (ItemStack piece in pieces) sapi.World.SpawnItemEntity(piece, pos.ToVec3d().Add(0.5, 0.5, 0.5));
                     return;
                 }
-                if (kind == ToolKind.RecipSaw && IsClutter(block) && block.GetBEBehavior<BEBehaviorShapeFromAttributes>(pos) is { } piece && piece.reparability >= 0
-                    && sapi.World.Config.GetString("clutterObtainable", "ifrepaired") != "no" && sapi.World.Rand.NextDouble() < sys.Config.SalvageChance) piece.Collected = true;
+                if (kind == ToolKind.RecipSaw && IsClutter(block) && block.GetBEBehavior<BEBehaviorShapeFromAttributes>(pos) is { } clutter && clutter.reparability >= 0
+                    && sapi.World.Config.GetString("clutterObtainable", "ifrepaired") != "no" && sapi.World.Rand.NextDouble() < sys.Config.SalvageChance) clutter.Collected = true;
             }
             ba.BreakBlock(pos, player);
         }

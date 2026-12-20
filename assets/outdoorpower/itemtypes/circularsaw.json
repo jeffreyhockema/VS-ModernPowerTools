@@ -45,10 +45,12 @@
 			"Kind": "CircularSaw",
 			"Model": "circularsaw",
 			"Reach": 4.3,
-			"CutSeconds": 0.55,
 			"RepairShare": 0.5,
 			"Electric": true,
-			"Shake": 0.7
+			"Shake": 0.7,
+			"Speeds": {
+				"Wood": 3
+			}
 		},
 		"heldItemPitchFollow": 0.75,
 		"rotateWhenFalling": false,

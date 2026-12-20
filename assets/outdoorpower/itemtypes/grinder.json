@@ -45,10 +45,12 @@
 			"Kind": "Grinder",
 			"Model": "grinder",
 			"Reach": 4.5,
-			"CutSeconds": 0.8,
 			"RepairShare": 0.5,
 			"Electric": true,
-			"Shake": 0.8
+			"Shake": 0.8,
+			"Speeds": {
+				"Metal": 1.6
+			}
 		},
 		"heldItemPitchFollow": 0.75,
 		"rotateWhenFalling": false,

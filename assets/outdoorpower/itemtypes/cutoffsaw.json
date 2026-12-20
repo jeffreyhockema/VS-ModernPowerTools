@@ -44,8 +44,15 @@
 			"Kind": "CutOffSaw",
 			"Model": "cutoffsaw",
 			"Reach": 4.3,
-			"CutSeconds": 1.4,
-			"RepairShare": 0.34
+			"RepairShare": 0.34,
+			"Speeds": {
+				"Stone": 1.6,
+				"Ore": 1.6,
+				"Ceramic": 1.6,
+				"Brick": 1.6,
+				"Metal": 1.6,
+				"Ice": 2.5
+			}
 		},
 		"heldItemPitchFollow": 0.75,
 		"rotateWhenFalling": false,

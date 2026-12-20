@@ -40,9 +40,16 @@
 			"Kind": "RecipSaw",
 			"Model": "recipsaw",
 			"Reach": 4.5,
-			"CutSeconds": 0.35,
 			"RepairShare": 0.5,
-			"Electric": true
+			"Electric": true,
+			"Speeds": {
+				"Wood": 3.5,
+				"Leaves": 4,
+				"Plant": 4,
+				"Cloth": 3,
+				"Metal": 1.5,
+				"Clutter": 3
+			}
 		},
 		"heldItemPitchFollow": 0.75,
 		"rotateWhenFalling": false,

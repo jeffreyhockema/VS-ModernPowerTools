@@ -43,9 +43,19 @@
 			"Kind": "Jackhammer",
 			"Model": "jackhammer",
 			"Reach": 4.5,
-			"CutSeconds": 0.4,
 			"RepairShare": 0.34,
-			"Shake": 1.6
+			"Shake": 1.6,
+			"Speeds": {
+				"Stone": 11.25,
+				"Ore": 11.25,
+				"Ceramic": 4,
+				"Brick": 4,
+				"Metal": 5,
+				"Ice": 5.5,
+				"Soil": 4,
+				"Gravel": 4,
+				"Sand": 4
+			}
 		},
 		"heldItemPitchFollow": 0.75,
 		"rotateWhenFalling": false,

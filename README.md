@@ -11,8 +11,8 @@ each. No fuel or charging needed.
 | **Pole saw** | Reaches 7.5 blocks: branches and leaves without a ladder. What it would cut is outlined |
 | **String trimmer** | Trims grass and soft plants around the spot you point at, down to a stubble that grows back |
 | **Brush cutter** | Wider sweep, down to the ground; also takes reeds, bushes, saplings, vines and leaves, and harvests ripe crops (unripe ones are spared) |
-| **Jackhammer** | Breaks rock, ore, masonry and soil, twice as fast as a steel pickaxe. Where cave-ins are on, the pounding can bring an unsupported roof down |
-| **Cut-off saw** | Cuts rock out in whole blocks, without freeing all six sides first. Ore drops as usual |
+| **Jackhammer** | Breaks rock, ore and soil, a quarter faster than a steel pickaxe, and masonry into loose bricks and stones. Where cave-ins are on, the pounding can bring an unsupported roof down |
+| **Cut-off saw** | Cuts rock out in whole blocks, without freeing all six sides first, in about five seconds each. Ore drops as usual |
 | **Angle grinder** | A chisel without a hammer: hold the button and the disc takes voxel after voxel. Cuts metal blocks, and in the crafting grid turns metal items into bits |
 | **Circular saw** | On a block in the world: log → 12 boards, debarked log → 3 support beams, planks → 2 slabs. Any saw recipe in the grid |
 | **Reciprocating saw** | Takes apart wood, furniture, metal fittings and ruins. Half of the ruin clutter comes down in one piece |
@@ -66,6 +66,8 @@ C = steel chain, T = 4 flax twine
 
 `ModConfig/outdoorpower.json` on the server: `Wear`, `SawSpeed`, `EasyStart`,
 `IdleShutoffSeconds`, `CreatureDamage`, `MaxTreeBlocks`, `JackhammerCaveIns`, `SalvageChance`, `MowerSlowdown`, `BagCapacity`.
+The world's tool mining speed and a class's mining speed count for the saws and the jackhammer too.
+How fast a tool is in which material: `attributes.ope.Speeds` of its item type. What masonry breaks into: `config/rubble.json`.
 `ModConfig/outdoorpower-client.json` on each client: `EngineVolume`, `Particles`, `Vibration`.
 
 The mod has to be on the server and on every client.

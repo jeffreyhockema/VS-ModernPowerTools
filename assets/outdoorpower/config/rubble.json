@@ -1,0 +1,13 @@
+[
+	{ "blocks": ["cobblestoneslab-*", "stonebrickslab-*", "polishedrockslab-*"], "item": "stone-{rock}", "quantity": 1.25 },
+	{ "blocks": ["cobblestone-*", "cobblestonefan-*", "cobblestonestairs-*", "mossycobblestone*", "lichencobblestone*", "cobbleskull*"], "item": "stone-{rock}", "quantity": 2.5 },
+	{ "blocks": ["stonebricks-*", "stonebrickstairs-*", "agedstonebricks-*", "crackedstonebricks*", "mossystonebricks*", "lichenstonebricks*"], "item": "stone-{rock}", "quantity": 2.5 },
+	{ "blocks": ["rockpolished-*", "polishedrockold-*", "mossyrockpolished*", "lichenrockpolished*"], "item": "stone-{rock}", "quantity": 2.5 },
+	{ "blocks": ["drystone-*", "drystonefence-*"], "item": "stone-{rock}", "quantity": 4 },
+	{ "blocks": ["brickslabs-*"], "item": "burnedbrick-{type}", "quantity": 0.6 },
+	{ "blocks": ["claybricks-good-*", "brickcourse-*", "brickstairs-*", "claybrickchimney-*"], "item": "burnedbrick-{type}", "quantity": 1.25 },
+	{ "blocks": ["claybricks-clinkerrough"], "item": "burnedbrick-clinker", "quantity": 1.25 },
+	{ "blocks": ["claybricks-*", "brickruin-*"], "item": "burnedbrick-{color}", "quantity": 1.25 },
+	{ "blocks": ["refractorybricks-good-*", "refractorybrickgrating-good-tier*"], "item": "refractorybrick-fired-{type}", "quantity": 2.5 },
+	{ "blocks": ["refractorybrickgrating-good-fire"], "item": "burnedbrick-fire", "quantity": 1.25 }
+]

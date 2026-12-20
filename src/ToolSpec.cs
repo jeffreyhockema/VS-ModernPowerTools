@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using Vintagestory.API.Common;
+using Vintagestory.GameContent;
 
 namespace OutdoorPower
 {
@@ -17,8 +19,11 @@ namespace OutdoorPower
         public float RepairShare = 0.25f;
         /// <summary>How far the tool reaches from the eyes, blocks.</summary>
         public float Reach = 4.5f;
-        /// <summary>Seconds for a single log (wood), a block of rock (rock tools) or a plant (trimmers).</summary>
+        /// <summary>Chainsaw and pole saw: seconds for a block of resistance 2.5 (a log has 4.5). Trimmers: seconds for a plant.</summary>
         public float CutSeconds = 0.5f;
+        /// <summary>Rock and workshop tools: what they go through and how fast, in the numbers of the game's own tools (block resistance per
+        /// second, a steel pickaxe does 9 in rock). The names are block materials, and Clutter.</summary>
+        public Dictionary<string, float> Speeds = new(System.StringComparer.OrdinalIgnoreCase);
         /// <summary>Trimmers and mower: radius of the cut, blocks.</summary>
         public float CutRadius = 1.3f;
         /// <summary>Share of a plant's normal drops that survives.</summary>
@@ -35,6 +40,10 @@ namespace OutdoorPower
         public bool CutsPlants => ToolKind is ToolKind.Trimmer or ToolKind.BrushCutter;
         /// <summary>A chain, blade or chisel that runs along the tool (the model's Chain groups) instead of a disc that turns (Spin).</summary>
         public bool Reciprocates => IsSaw || ToolKind is ToolKind.Jackhammer or ToolKind.RecipSaw;
+
+        /// <summary>How fast it goes through the block, 0 = not at all.</summary>
+        public float SpeedIn(Block block) =>
+            block is BlockClutter && Speeds.TryGetValue("Clutter", out float s) || Speeds.TryGetValue(block.BlockMaterial.ToString(), out s) ? s : 0;
 
         public static ToolSpec Of(CollectibleObject obj)
         {

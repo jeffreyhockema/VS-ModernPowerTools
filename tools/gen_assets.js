@@ -11,6 +11,8 @@ const write = (file, o) => { const f = path.join(A, file); fs.mkdirSync(path.dir
 const has = id => fs.existsSync(path.join(A, 'shapes/item', id + '.json'));
 
 // ---------------------------------------------------------------- the machines
+// Speeds: block resistance per second, as in the game's tools. Steel: pickaxe 9 in rock and 3.25 in brick, saw 6, axe 11 in wood.
+// Rock has a resistance of 8, masonry 2 to 4, a log 4.5, planks 3.5, metal blocks 2, clutter 6.
 const TOOLS = {
   chainsaw: {
     tool: 'Axe', durability: 3000, rack: 0.34, gui: { tiltX: 14, tiltY: 152, tiltZ: -30, fill: 0.93 },
@@ -30,24 +32,24 @@ const TOOLS = {
   },
   jackhammer: {
     tool: 'Pickaxe', tier: 5, durability: 5000, rack: 0.33, gui: { tiltX: 14, tiltY: 152, tiltZ: -40, fill: 0.94 },
-    ope: { Kind: 'Jackhammer', Model: 'jackhammer', Reach: 4.5, CutSeconds: 0.4, RepairShare: 0.34, Shake: 1.6 },
+    ope: { Kind: 'Jackhammer', Model: 'jackhammer', Reach: 4.5, RepairShare: 0.34, Shake: 1.6, Speeds: { Stone: 11.25, Ore: 11.25, Ceramic: 4, Brick: 4, Metal: 5, Ice: 5.5, Soil: 4, Gravel: 4, Sand: 4 } },
   },
   cutoffsaw: {
     tool: 'Pickaxe', tier: 5, durability: 2500, rack: 0.33, gui: { tiltX: 12, tiltY: 152, tiltZ: -24, fill: 0.94 },
-    ope: { Kind: 'CutOffSaw', Model: 'cutoffsaw', Reach: 4.3, CutSeconds: 1.4, RepairShare: 0.34 },
+    ope: { Kind: 'CutOffSaw', Model: 'cutoffsaw', Reach: 4.3, RepairShare: 0.34, Speeds: { Stone: 1.6, Ore: 1.6, Ceramic: 1.6, Brick: 1.6, Metal: 1.6, Ice: 2.5 } },
   },
   // tags: what the game's grid recipes know a chisel and a saw by
   grinder: {
     class: 'OpeAngleGrinder', tool: 'Chisel', tags: ['tool', 'tool-chisel'], tier: 5, ground: 0.5, durability: 6000, rack: 0.34, gui: { tiltX: 24, tiltY: 150, tiltZ: -30, fill: 0.92 },
-    ope: { Kind: 'Grinder', Model: 'grinder', Reach: 4.5, CutSeconds: 0.8, RepairShare: 0.5, Electric: true, Shake: 0.8 },
+    ope: { Kind: 'Grinder', Model: 'grinder', Reach: 4.5, RepairShare: 0.5, Electric: true, Shake: 0.8, Speeds: { Metal: 1.6 } },
   },
   circularsaw: {
     tool: 'Saw', tags: ['tool', 'tool-saw'], tier: 5, ground: 0.6, behaviors: [{ name: 'EntityDeconstructTool' }], durability: 3000, rack: 0.4, gui: { tiltX: 18, tiltY: 152, tiltZ: -12, fill: 0.9 },
-    ope: { Kind: 'CircularSaw', Model: 'circularsaw', Reach: 4.3, CutSeconds: 0.55, RepairShare: 0.5, Electric: true, Shake: 0.7 },
+    ope: { Kind: 'CircularSaw', Model: 'circularsaw', Reach: 4.3, RepairShare: 0.5, Electric: true, Shake: 0.7, Speeds: { Wood: 3 } },
   },
   recipsaw: {
     tool: 'Axe', tier: 5, ground: 0.5, behaviors: [{ name: 'EntityDeconstructTool' }], durability: 3000, rack: 0.33, gui: { tiltX: 14, tiltY: 152, tiltZ: -34, fill: 0.93 },
-    ope: { Kind: 'RecipSaw', Model: 'recipsaw', Reach: 4.5, CutSeconds: 0.35, RepairShare: 0.5, Electric: true },
+    ope: { Kind: 'RecipSaw', Model: 'recipsaw', Reach: 4.5, RepairShare: 0.5, Electric: true, Speeds: { Wood: 3.5, Leaves: 4, Plant: 4, Cloth: 3, Metal: 1.5, Clutter: 3 } },
   },
 };
 const MOWER = {
