@@ -1,0 +1,10 @@
+bin/
+obj/
+*.user
+.vs/
+__pycache__/
+*.pyc
+tools/sound/src/
+tools/shots/shotbot/out/
+tools/shots/shotbot/bin/
+tools/shots/shotbot/obj/
