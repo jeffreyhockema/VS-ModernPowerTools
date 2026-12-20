@@ -3,7 +3,7 @@
 	"modid": "outdoorpower",
 	"name": "Modern Power Tools",
 	"authors": ["eXception386"],
-	"version": "0.100.0-pre.5",
+	"version": "0.100.0-pre.6",
 	"description": "Ten power tools for land, rock and wood. Petrol: chainsaw, pole saw, string trimmer, brush cutter, lawn mower, jackhammer and cut-off saw. Battery: angle grinder, circular saw and reciprocating saw. Grid repair, six colours, no fuel needed.",
 	"side": "Universal",
 	"requiredOnClient": true,
