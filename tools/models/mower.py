@@ -10,7 +10,7 @@ from vkit.skin import skin
 XF, XR, RF, RR = 0.9, 16.2, 3.1, 3.7                  # axles and wheel radii (the axle height is the radius)
 DECK_TOP = 7.3
 H0, H1, H2 = (14.6, 6.5), (43.8, 30.1), (46.6, 32.0)  # handle in the side view: deck bracket, bend, grip bar
-FOLD, BAILX, GX = 27.5, 40.6, 25.6                    # x of the fold joint, the bail pivots and the rope guide
+FOLD, BAILX, GX = 27.5, 40.6, 37.5                    # x of the fold joint, the bail pivots and the rope guide
 W0, W1 = 7.0, 7.9                                     # half distance of the handle tubes: up to the fold, at the bend
 GRIP = 4.9                                            # hands, left and right of the centre
 
@@ -400,11 +400,11 @@ def bail(g, on):
 
 
 def cord(g, out):
-    """Starter handle, seated in the guide or pulled out, and the rope."""
+    """Starter handle, seated in the guide or pulled out (0 to 1), and the rope. Returns the grip's middle."""
     d = v3((.86, .50, -.10))
     d /= np.linalg.norm(d)
     k = d if out else HD
-    h = GUIDE + (d * 14.5 if out else HD * .75)
+    h = GUIDE + (d * 8.5 * out if out else HD * .75)
     g.beam(EYE, GUIDE, .24, .24, ROPE, name="rope", ext=.05)
     g.beam(GUIDE, h, .24, .24, ROPE, name="rope2", ext=.05)
     g.tube(h, h + k * .9, .36, BLACK, name="ferrule")
@@ -414,6 +414,7 @@ def cord(g, out):
     for s in (-1, 1):
         g.beam(c + side * s * 1.2, c + side * s * 1.75, .95, 1.0, BLACK, up=k, name="tend")
     g.beam(c - side * .6 + k * .4, c + side * .6 + k * .4, .5, .12, REDP, up=k, name="tbadge")
+    return c
 
 
 # ---------------------------------------------------------------- grass bag
@@ -587,8 +588,8 @@ def build():
     g.cyl(EYE + (-.25, 0, .15), (.75, .15, -.6), .5, .6, SATIN, sides=8, name="ropeeye")
     wheels(v)
     blade(v)
-    cord(v.group("CordIn", GUIDE), False)
-    cord(v.group("CordOut", GUIDE), True)
+    names = ["CordIn", "CordA", "CordB", "CordOut"]
+    ends = [cord(v.group(n, GUIDE), k / 3) for k, n in enumerate(names)]
     piv = (*tube_at(BAILX)[:2], 8)
     bail(v.group("LeverOff", piv), False)
     bail(v.group("LeverOn", piv), True)
@@ -597,9 +598,9 @@ def build():
     anchors = dict(
         gripR=(*H2, 8 - GRIP), gripL=(*H2, 8 + GRIP), gripRdir=(0, 0, 1), gripLdir=(0, 0, -1),
         cut=(8, 2.2, 8), cutRadius=BLADE_R + .5, exhaust=(1.2, 8.75, 13.9), exhaustDir=(-.83, -.15, .53),
-        cord=GUIDE + HD * 2.0, axleFront=(XF, RF, 8), axleRear=(XR, RR, 8), wheelRFront=RF, wheelRRear=RR,
+        cord=ends[0], cordEnd=ends[3], axleFront=(XF, RF, 8), axleRear=(XR, RR, 8), wheelRFront=RF, wheelRRear=RR,
         bag=((BAG[1][0] + BAG[2][0]) / 2, (BAG[1][1] + BAG[2][1]) / 2, 8), discharge=(17.6, 7.5, 8))
     return [(v, dict(
         density=5, dirt=.35, dirt_height=8.0, ground=True, isolate=("WheelsFront", "WheelsRear"), anchors=anchors,
-        variants={"Spin": ["SpinIdle", "Spin0", "Spin1", "Spin2", "Spin3"], "Cord": ["CordIn", "CordOut"], "Lever": ["LeverOff", "LeverOn"],
+        variants={"Spin": ["SpinIdle", "Spin0", "Spin1", "Spin2", "Spin3"], "Cord": names, "Lever": ["LeverOff", "LeverOn"],
                   "Bag": ["BagEmpty", "BagFull"]}))]

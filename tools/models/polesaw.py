@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from models.sawcommon import (AC, BK, BOLT, MAG, P1, P2, PAINT, PAINT2, PLASTIC, SOFT, STEEL, W, Loop, band, cap, chain, decal, etch, guide_bar, hexnut, loft,
+from models.sawcommon import (AC, BK, BOLT, CORD, MAG, P1, P2, PAINT, PAINT2, PLASTIC, SOFT, STEEL, W, Loop, band, cap, chain, decal, etch, guide_bar, hexnut, loft,
                               on_facet, pick, ribs, screw, settle, small, word)
 from vkit import mats as M
 from vkit.shape import Vehicle, v3
@@ -198,14 +198,15 @@ def cord(v):
         g.beam(c + v3((-.8, .12, 0)), c + v3((.8, -.12, 0)), .48, .44, SOFT, up=d, name="cordgrip")
         g.beam(c + d * .2 + v3((-.48, .07, 0)), c + d * .2 + v3((.48, -.07, 0)), .34, .18, PAINT, up=d, name="cordlogo")
         g.cyl(c - d * .28, d, .25, .3, SOFT, sides=8, name="cordneck")
-    handle(v.group("CordIn", seat), seat + d * .42)
-    o = v.group("CordOut", seat)
-    far = seat + v3((3.6, 7.6, 2.6))
-    e = (far - seat) / np.linalg.norm(far - seat)
+    far = v3((3.6, 7.6, 2.6))
+    e = far / np.linalg.norm(far)
     rope = M.WHITE.but(name="rope", color=(206, 200, 184), density=12, pattern=lambda c: np.where(((c.P @ e) * 2.6 + c.st[:, 1] * 3) % 1 < .35, .7, 1.05))
-    o.tube(seat - e * .1, far, .1, rope, sides=4, name="rope")
-    handle(o, far + d * .3)
-    return seat + d * .42
+    for k, name in enumerate(CORD):
+        g, end = v.group(name, seat), seat + far * k / 3
+        if k:
+            g.tube(seat - e * .1, end, .1, rope, sides=4, name="rope")
+        handle(g, end + d * .4)
+    return seat + d * .42, seat + far + d * .4
 
 
 def build():
@@ -216,10 +217,10 @@ def build():
     head(g)
     names = [f"Chain{k}" for k in range(4)]
     p, n = chain(v, names, Loop(NOSE, SPROCKET, SY, 8 + BAR_W, BAR_R + .20), 48, visible=lambda c: c[0] < -60.8, pivot=W(-65, SY, BAR_W))
-    c0 = cord(v)
+    c0, c1 = cord(v)
     settle(v, "triggerguard", "skid", "hook", "lock", "trigger", "muffler")
     print(f"chain: pitch {p:.4f} px, {n} boxes a phase; drawn at a time {sum(len(q.parts) for q in v.groups()) - 3 * n}")
-    opts = dict(density=6, dirt=.15, ground=False, variants={"Chain": names, "Cord": ["CordIn", "CordOut"]},
+    opts = dict(density=6, dirt=.15, ground=False, variants={"Chain": names, "Cord": CORD},
                 anchors=dict(gripR=W(-.6, SY), gripRdir=(-1, 0, 0), gripL=W(-20.8, SY), gripLdir=(-1, 0, 0), cut=W(-65.8, SY - BAR_R - .4, BAR_W),
-                             exhaust=W(6.85, 7.35, -3.7), exhaustDir=(-.75, -.1, -.65), cord=c0, barTip=W(NOSE - BAR_R - .5, SY, BAR_W)))
+                             exhaust=W(6.85, 7.35, -3.7), exhaustDir=(-.75, -.1, -.65), cord=c0, cordEnd=c1, barTip=W(NOSE - BAR_R - .5, SY, BAR_W)))
     return [(v, opts)]

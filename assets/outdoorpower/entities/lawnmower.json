@@ -36,6 +36,8 @@
 				"Spin1*",
 				"Spin2*",
 				"Spin3*",
+				"CordA*",
+				"CordB*",
 				"CordOut*",
 				"LeverOn*",
 				"BagFull*"

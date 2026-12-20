@@ -178,7 +178,7 @@ import re, subprocess, json, urllib.request
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 # (freesound user, sound id): every source is CC0 - the sound page is re-checked on download and anything else is refused.
 SOURCES = [
-    ("fkurz", 169127), ("lonemonk", 185579), ("gthall", 222809), ("ivolipa", 345992), ("ivolipa", 345995), ("BeeProductive", 384925), ("Jedo", 396463), ("straget", 404340), ("straget", 408203), ("forfie", 413550), ("cgoulao", 426416), ("KieranKeegan", 431478), ("Stefan021", 431741), ("caquet", 432222), ("kyles", 453259), ("AugustSandberg", 508846), ("gecop", 522118), ("TheSupremeMuffinPooter", 525268), ("guyburns", 558414), ("Pagey1969", 566048), ("prpl.jlyfsh", 625642), ("prpl.jlyfsh", 625643), ("hardwareshaba", 651715), ("LiezelDippenaar", 707540), ("Groovy_Studio", 717429), ("Mihacappy", 861293)]
+    ("fkurz", 169127), ("lonemonk", 185579), ("gthall", 222809), ("ivolipa", 345992), ("ivolipa", 345995), ("BeeProductive", 384925), ("Jedo", 396463), ("straget", 404340), ("straget", 408203), ("forfie", 413550), ("cgoulao", 426416), ("KieranKeegan", 431478), ("Stefan021", 431741), ("caquet", 432222), ("kyles", 453259), ("AugustSandberg", 508846), ("TheSupremeMuffinPooter", 525268), ("guyburns", 558414), ("Pagey1969", 566048), ("prpl.jlyfsh", 625642), ("prpl.jlyfsh", 625643), ("hardwareshaba", 651715), ("LiezelDippenaar", 707540), ("Groovy_Studio", 717429), ("Mihacappy", 861293)]
 
 def _get(url):  # curl uses the OS certificate store (python's bundled one rejects freesound's chain on some machines)
     return subprocess.run(["curl", "-sSL", "--fail", "-A", UA, url], capture_output=True, check=True, timeout=180).stdout
@@ -350,9 +350,6 @@ def window_pick(x, L, hop=0.25):
 
 def common():
     rep = {}; out = OUT/"common"
-    x = load(522118); t = window_pick(x[int(8*SR):int(165*SR)], 2.0) + 8
-    y = fade(hp(x[int(t*SR):int((t+2.0)*SR)]), 0.12, 0.2); y = to_rms(y, -18); encode_ogg(y, out/"refuel.ogg")
-    rep["common/refuel"] = dict(dur=len(y)/SR, rms=float(rms_db(y)), peak=float(peak_db(y)), src=f"522118 {t:.2f}-{t+2:.2f}")
     # service: a run of ratchet clicks from the densest part of the recording; long silent gaps are shortened
     x = hp(load(717429)); ev = [a for a, b2, m in events(x, thr=14, gap=0.04, minlen=0.01) if a > 23]
     t = max(ev, key=lambda a: sum(1 for e in ev if a <= e < a+2.6)); t = max(0, t-0.03); seg = x[int(t*SR):int((t+2.6)*SR)]

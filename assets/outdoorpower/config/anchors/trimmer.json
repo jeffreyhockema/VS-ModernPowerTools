@@ -5,10 +5,13 @@
    "Spin0",
    "Spin1",
    "Spin2",
-   "Spin3"
+   "Spin3",
+   "SpinWorn"
   ],
   "Cord": [
    "CordIn",
+   "CordA",
+   "CordB",
    "CordOut"
   ]
  },
@@ -58,6 +61,11 @@
    13.1,
    12.15,
    9.6
+  ],
+  "cordEnd": [
+   22.4781,
+   13.8381,
+   10.7254
   ]
  }
 }

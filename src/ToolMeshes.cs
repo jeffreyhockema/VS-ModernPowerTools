@@ -8,30 +8,58 @@ using Vintagestory.API.MathTools;
 
 namespace OutdoorPower
 {
-    /// <summary>Which of the model's variant groups show right now (see tools/vkit/README.md), packed for a stack's temp attributes.</summary>
+    /// <summary>Which of the model's variant groups show right now (see tools/vkit/README.md), and how the engine shakes it; packed for a stack's temp attributes.</summary>
     public struct ToolFrame
     {
         /// <summary>0 = at rest, 1..4 = the blurred frames.</summary>
         public int Spin;
         public int Chain;
-        public bool CordOut, LeverOn, BagFull;
-        /// <summary>How hard the engine shakes the tool, 0 to 1.</summary>
-        public float Shake;
+        /// <summary>How far the starter cord is out, 0..3.</summary>
+        public int Cord;
+        /// <summary>The chain, line or blade is used up.</summary>
+        public bool Worn;
+        public bool LeverOn, BagFull;
 
-        public int Key => Spin | Chain << 3 | (CordOut ? 32 : 0) | (LeverOn ? 64 : 0) | (BagFull ? 128 : 0);
+        /// <summary>The engine's turns so far, how hard it shakes (0 to 1), and the jolt when it fires up or the throttle opens (0 to 1).</summary>
+        public float Phase, Shake, Kick;
 
+        public int Key => Spin | Chain << 3 | Cord << 5 | (LeverOn ? 128 : 0) | (BagFull ? 256 : 0) | (Worn ? 512 : 0);
+        public static ToolFrame FromKey(int key) => new() { Spin = key & 7, Chain = key >> 3 & 3, Cord = key >> 5 & 3, LeverOn = (key & 128) != 0, BagFull = (key & 256) != 0, Worn = (key & 512) != 0 };
+
+        /// <summary>The group of the family that shows, null for none (a saw without its chain).</summary>
         public string Shown(string family, List<string> groups)
         {
-            int i = family switch { "Spin" => Spin, "Chain" => Chain, "Cord" => CordOut ? 1 : 0, "Lever" => LeverOn ? 1 : 0, "Bag" => BagFull ? 1 : 0, _ => 0 };
+            if (Worn && family == "Chain") return null;
+            int i = family switch { "Spin" => Worn ? 5 : Spin, "Chain" => Chain, "Cord" => Cord, "Lever" => LeverOn ? 1 : 0, "Bag" => BagFull ? 1 : 0, _ => 0 };
             return groups[Math.Min(i, groups.Count - 1)];
         }
 
-        public const string KeyAttr = "opeFrame", ShakeAttr = "opeShake";
+        /// <summary>The shaking right now: shift in blocks, turn in degrees.</summary>
+        public void Shiver(out Vec3f move, out Vec3f turn)
+        {
+            float a = Phase * GameMath.TWOPI, lump = 1 + 0.45f * MathF.Sin(a * 0.137f), s = Shake * lump;
+            move = new Vec3f(0.0016f * s * MathF.Sin(a * 0.5f + 1.3f), 0.0030f * s * MathF.Sin(a) + 0.010f * Kick, 0.0012f * s * MathF.Sin(a * 1.5f + 0.4f));
+            turn = new Vec3f(0.42f * s * MathF.Sin(a * 0.5f), 0.20f * s * MathF.Sin(a * 0.73f + 2), 0.30f * s * MathF.Sin(a + 0.9f) - 2.6f * Kick);
+        }
+
+        const string KeyAttr = "opeFrame", PhaseAttr = "opePhase", ShakeAttr = "opeShake", KickAttr = "opeKick";
 
         public static void Store(ItemStack stack, in ToolFrame f)
         {
             stack.TempAttributes.SetInt(KeyAttr, f.Key);
+            stack.TempAttributes.SetFloat(PhaseAttr, f.Phase);
             stack.TempAttributes.SetFloat(ShakeAttr, f.Shake);
+            stack.TempAttributes.SetFloat(KickAttr, f.Kick);
+        }
+
+        public static ToolFrame Load(ItemStack stack)
+        {
+            ITreeAttribute t = stack.TempAttributes;
+            ToolFrame f = FromKey(t.GetInt(KeyAttr));
+            f.Phase = t.GetFloat(PhaseAttr);
+            f.Shake = t.GetFloat(ShakeAttr);
+            f.Kick = t.GetFloat(KickAttr);
+            return f;
         }
     }
 
@@ -68,7 +96,6 @@ namespace OutdoorPower
         readonly Dictionary<string, MultiTextureMeshRef> meshes = new();
         Shape shape;
         bool failed;
-        readonly Random rand = new();
         ModelTransform shaken;
 
         public ToolMeshes(ICoreClientAPI capi, Item item, string model)
@@ -115,28 +142,25 @@ namespace OutdoorPower
         /// <summary>Puts the current state of a held tool on screen.</summary>
         public void Apply(ItemStack stack, ref ItemRenderInfo info)
         {
-            ITreeAttribute t = stack.TempAttributes;
-            int key = t.GetInt(ToolFrame.KeyAttr);
-            if (key != 0)
-            {
-                var frame = new ToolFrame { Spin = key & 7, Chain = key >> 3 & 3, CordOut = (key & 32) != 0, LeverOn = (key & 64) != 0, BagFull = (key & 128) != 0 };
-                MultiTextureMeshRef mesh = Get(frame);
-                if (mesh != null) info.ModelRef = mesh;
-            }
-            float shake = t.GetFloat(ToolFrame.ShakeAttr);
-            if (shake <= 0 || info.Transform == null || capi.IsGamePaused) return;
+            ToolFrame f = ToolFrame.Load(stack);
+            Swap(f, ref info);
+            if (f.Shake <= 0 && f.Kick <= 0 || info.Transform == null) return;
             ModelTransform b = info.Transform;
             shaken ??= b.Clone();
-            float j = 0.0022f * shake;
+            f.Shiver(out Vec3f move, out Vec3f turn);
             shaken.Origin = b.Origin;
             shaken.ScaleXYZ = b.ScaleXYZ;
             shaken.Rotate = b.Rotate;
-            shaken.Translation = new FastVec3f(b.Translation.X + Jit(j), b.Translation.Y + Jit(j), b.Translation.Z + Jit(j));
-            shaken.Rotation = new FastVec3f(b.Rotation.X + Jit(j * 60), b.Rotation.Y + Jit(j * 60), b.Rotation.Z + Jit(j * 60));
+            shaken.Translation = new FastVec3f(b.Translation.X + move.X, b.Translation.Y + move.Y, b.Translation.Z + move.Z);
+            shaken.Rotation = new FastVec3f(b.Rotation.X + turn.X, b.Rotation.Y + turn.Y, b.Rotation.Z + turn.Z);
             info.Transform = shaken;
         }
 
-        float Jit(float a) => (float)(rand.NextDouble() * 2 - 1) * a;
+        /// <summary>A tool that nobody holds: only whether it is worn out shows.</summary>
+        public void Swap(in ToolFrame frame, ref ItemRenderInfo info)
+        {
+            if (frame.Key != 0 && Get(frame) is { } mesh) info.ModelRef = mesh;
+        }
 
         public void Dispose()
         {

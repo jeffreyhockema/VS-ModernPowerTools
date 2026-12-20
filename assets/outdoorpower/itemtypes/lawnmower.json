@@ -21,6 +21,8 @@
 			"Spin1*",
 			"Spin2*",
 			"Spin3*",
+			"CordA*",
+			"CordB*",
 			"CordOut*",
 			"LeverOn*",
 			"BagFull*"
@@ -41,24 +43,14 @@
 		"ope": {
 			"Kind": "Mower",
 			"Model": "mower",
-			"TankLitres": 1,
-			"BurnIdle": 0.03,
-			"BurnFull": 0.1,
 			"Part": "outdoorpower:mowerblade",
 			"CutRadius": 0.95,
-			"DropShare": 1,
-			"FourStroke": true
+			"DropShare": 1
 		},
 		"rotateWhenFalling": false,
 		"handbook": {
 			"groupBy": [
 				"lawnmower-*"
-			],
-			"extraSections": [
-				{
-					"title": "outdoorpower:handbook-fuel-title",
-					"text": "outdoorpower:handbook-fuel-text"
-				}
 			]
 		}
 	},

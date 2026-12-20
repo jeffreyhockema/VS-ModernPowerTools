@@ -15,28 +15,28 @@ const PART = p => 'outdoorpower:' + p;
 const TOOLS = {
   chainsaw: {
     tool: 'Axe', durability: 900, rack: 0.34, gui: { tiltX: 14, tiltY: 152, tiltZ: -30, fill: 0.93 },
-    ope: { Kind: 'Chainsaw', Model: 'chainsaw', TankLitres: 0.5, BurnIdle: 0.02, BurnFull: 0.1, Part: PART('sawchain'), Reach: 4.3, CutSeconds: 0.45 },
+    ope: { Kind: 'Chainsaw', Model: 'chainsaw', Part: PART('sawchain'), Reach: 4.3, CutSeconds: 0.45 },
     modes: ['fell', 'log', 'firewood'], weight: 1200,
   },
   polesaw: {
     tool: 'Axe', durability: 600, rack: 0.25, gui: { tiltX: 8, tiltY: 180, tiltZ: -45, fill: 0.94 },
-    ope: { Kind: 'PoleSaw', Model: 'polesaw', TankLitres: 0.4, BurnIdle: 0.02, BurnFull: 0.09, Part: PART('sawchain'), Reach: 7.5, CutSeconds: 0.7 },
+    ope: { Kind: 'PoleSaw', Model: 'polesaw', Part: PART('sawchain'), Reach: 7.5, CutSeconds: 0.7 },
     modes: ['prune', 'fell'], weight: 1300,
   },
   trimmer: {
     tool: 'Scythe', durability: 500, rack: 0.27, gui: { tiltX: 10, tiltY: 168, tiltZ: 42, fill: 0.94 },
-    ope: { Kind: 'Trimmer', Model: 'trimmer', TankLitres: 0.4, BurnIdle: 0.02, BurnFull: 0.08, Part: PART('trimmerline'), Reach: 3.6, CutSeconds: 0.09, CutRadius: 1.35, DropShare: 0.6 },
+    ope: { Kind: 'Trimmer', Model: 'trimmer', Part: PART('trimmerline'), Reach: 3.6, CutSeconds: 0.09, CutRadius: 1.35, DropShare: 0.6 },
     modes: ['trim', 'clear'], weight: 900,
   },
   brushcutter: {
     tool: 'Scythe', durability: 1200, rack: 0.27, gui: { tiltX: 12, tiltY: 160, tiltZ: 42, fill: 0.92 },
-    ope: { Kind: 'BrushCutter', Model: 'brushcutter', TankLitres: 0.6, BurnIdle: 0.025, BurnFull: 0.11, Part: PART('cutterblade'), Reach: 4, CutSeconds: 0.07, CutRadius: 1.75, DropShare: 1 },
+    ope: { Kind: 'BrushCutter', Model: 'brushcutter', Part: PART('cutterblade'), Reach: 4, CutSeconds: 0.07, CutRadius: 1.75, DropShare: 1 },
     modes: ['trim', 'clear'], weight: 1500,
   },
 };
 const MOWER = {
   durability: 900, gui: { tiltX: 22, tiltY: 40, tiltZ: 0, fill: 0.95 },
-  ope: { Kind: 'Mower', Model: 'mower', TankLitres: 1, BurnIdle: 0.03, BurnFull: 0.1, Part: PART('mowerblade'), CutRadius: 0.95, DropShare: 1, FourStroke: true },
+  ope: { Kind: 'Mower', Model: 'mower', Part: PART('mowerblade'), CutRadius: 0.95, DropShare: 1 },
 };
 const PARTS = {
   sawchain: { gui: { tiltX: 62, tiltY: 0, tiltZ: 0, fill: 0.92 }, stack: 8 },
@@ -122,7 +122,7 @@ for (const [id, t] of Object.entries(TOOLS)) {
     tool: t.tool, durability: t.durability, maxstacksize: 1, materialDensity: 2400,
     attributes: {
       ope: t.ope, modes: t.modes, heldItemPitchFollow: 0.75, rotateWhenFalling: false,
-      handbook: { groupBy: [id + '-*'], extraSections: [{ title: 'outdoorpower:handbook-fuel-title', text: 'outdoorpower:handbook-fuel-text' }] },
+      handbook: { groupBy: [id + '-*'] },
       groundStorageTransform: onGround(id, 0.6),
       toolrackTransform: racked(id, t.rack),
     },
@@ -151,7 +151,7 @@ if (has('mower')) {
     code: 'lawnmower', class: 'OpeLawnMower', variantgroups: colorGroup,
     shape: { base: 'outdoorpower:item/mower', ignoreElements: ignore('mower') }, textures: paintTex('mower'),
     durability: MOWER.durability, maxstacksize: 1, materialDensity: 1200,
-    attributes: { ope: MOWER.ope, rotateWhenFalling: false, handbook: { groupBy: ['lawnmower-*'], extraSections: [{ title: 'outdoorpower:handbook-fuel-title', text: 'outdoorpower:handbook-fuel-text' }] } },
+    attributes: { ope: MOWER.ope, rotateWhenFalling: false, handbook: { groupBy: ['lawnmower-*'] } },
     heldTpIdleAnimation: 'holdbothhandslarge', creativeinventory: creative,
     guiTransform: gui('mower', MOWER.gui),
     // the deck across both forearms, handle out to the left
@@ -180,51 +180,6 @@ for (const [id, p] of Object.entries(PARTS)) {
   });
 }
 
-// ---------------------------------------------------------------- fuel
-write('itemtypes/fuelmixportion.json', {
-  code: 'fuelmixportion', class: 'ItemLiquidPortion', matterState: 'liquid',
-  attributes: {
-    opeFuel: true, handbook: { ignoreCreativeInvStacks: true },
-    waterTightContainerProps: {
-      containable: true, itemsPerLitre: 100, allowSpill: true, isOpaque: false,
-      texture: { base: 'game:block/liquid/dye/yellow', alpha: 130 },
-      whenSpilled: { action: 'DropContents', stack: { type: 'item', code: 'fuelmixportion' } },
-    },
-  },
-  shape: { base: 'game:item/liquid' }, textures: { all: { base: 'game:block/liquid/dye/yellow', alpha: 130 } }, texture: { base: 'game:block/liquid/dye/yellow', alpha: 130 },
-  combustibleProps: { burnTemperature: 900, burnDuration: 1 },
-  creativeinventoryStacks: [{ tabs: ['general', 'liquids', 'outdoorpower'], stacks: [{ type: 'block', code: 'jerrycan', attributes: { ucontents: [{ type: 'item', code: 'outdoorpower:fuelmixportion', makefull: true }] } }] }],
-  maxstacksize: 5000, materialDensity: 800,
-  guiTransform: { translation: { x: 0, y: 1, z: 0 }, rotation: { x: 123, y: -33, z: -13 }, origin: { x: 0.5, y: 0, z: 0.5 }, scale: 1.4 },
-  tpHandTransform: { translation: { x: -1.5, y: -1, z: -1.4 } },
-});
-
-if (fs.existsSync(path.join(A, 'shapes/block/jerrycan.json'))) {
-  const b = E.bounds(mesh('jerrycan', 'block')), box = { x1: r3(b.lo[0]), y1: 0, z1: r3(b.lo[2]), x2: r3(b.hi[0]), y2: r3(b.hi[1]), z2: r3(b.hi[2]) };
-  write('blocktypes/jerrycan.json', {
-    code: 'jerrycan', class: 'OpeJerrycan', entityClass: 'Bucket',
-    behaviors: [{ name: 'Lockable' }, { name: 'UnstableFalling' }, { name: 'RightClickPickup' }],
-    attributes: {
-      reinforcable: true, handbook: { extraSections: [{ title: 'outdoorpower:handbook-fuel-title', text: 'outdoorpower:handbook-fuel-text' }] },
-      liquidContainerProps: {
-        capacityLitres: 10, transferSizeLitres: 1, liquidMaxYTranslate: 0,
-        emptyShapeLoc: 'outdoorpower:shapes/block/jerrycan', opaqueContentShapeLoc: 'outdoorpower:shapes/block/jerrycan-contents', liquidContentShapeLoc: 'outdoorpower:shapes/block/jerrycan-contents',
-      },
-    },
-    shape: { base: 'outdoorpower:block/jerrycan' }, textures: { base: { base: 'outdoorpower:block/jerrycan-base' } },
-    creativeinventory: { general: ['*'], decorative: ['*'], outdoorpower: ['*'] },
-    sidesolid: { all: false }, sideopaque: { all: false }, blockmaterial: 'Metal', replaceable: 500, resistance: 1.5, maxStackSize: 1, liquidSelectable: 1, lightAbsorption: 0,
-    sounds: { place: 'game:block/plate', hit: 'game:block/plate', break: 'game:block/plate', walk: 'game:walk/stone' },
-    collisionbox: box, selectionbox: box, materialDensity: 1200,
-    heldRightReadyAnimation: 'helditemreadybucket',
-    guiTransform: gui('jerrycan', { tiltX: 20, tiltY: 32, tiltZ: 0, fill: 0.92 }, 'block'),
-    tpHandTransform: { translation: { x: -0.95, y: -1.05, z: -0.8 }, rotation: { x: 0, y: 0, z: 0 }, scale: 0.5 },
-    groundTransform: { origin: { x: 0.5, y: 0, z: 0.5 }, scale: 2 },
-  });
-  // what is in the can never shows: a speck inside it
-  write('shapes/block/jerrycan-contents.json', { textureWidth: 16, textureHeight: 16, textures: {}, elements: [{ name: 'speck', from: [7.9, 4, 7.9], to: [8.1, 4.2, 8.1], faces: { up: { texture: '#content', uv: [0, 0, 1, 1] } } }] });
-}
-
 // ---------------------------------------------------------------- recipes
 const G = (code, quantity) => Object.assign({ type: 'item', code: 'game:' + code }, quantity ? { quantity } : {});
 const O = (code) => ({ type: 'item', code: 'outdoorpower:' + code });
@@ -250,30 +205,15 @@ write('recipes/grid/parts.json', [
   { ingredientPattern: 'PCH', ingredients: { P: G('metalplate-steel'), C: tool('chisel', 12), H: tool('hammer', 12) }, width: 3, height: 1, output: Object.assign(O('cutterblade'), { quantity: 2 }) },
   { ingredientPattern: 'PCH', ingredients: { P: G('metalplate-iron'), C: tool('chisel', 12), H: tool('hammer', 12) }, width: 3, height: 1, output: Object.assign(O('mowerblade'), { quantity: 2 }) },
 ]);
-write('recipes/grid/jerrycan.json', { ingredientPattern: '_N_,P_P,_P_', ingredients: { P: G('metalplate-iron'), N: G('metalnailsandstrips-iron', 2) }, width: 3, height: 3, output: { type: 'block', code: 'outdoorpower:jerrycan' } });
-
-// fuel: four parts spirit, one part seed oil, mixed in the can (BlockJerrycan adds it to what the can holds already)
-// (a recipe cannot ask for "any spirit", so there is one per spirit, oil and container)
-const fruit = E.readJsonLoose(path.join(E.VS, 'assets/survival/worldproperties/block/fruit.json')).variants.map(v => v.code).filter(c => !['pinkapple', 'redapple', 'yellowapple', 'olive'].includes(c));
-const spirits = ['alcoholportion', ...['apple', 'mead', 'spelt', 'rice', 'rye', 'amaranth', 'cassava', ...fruit].map(f => 'spiritportion-' + f)];
-const liquid = (container, code, litres) => ({ type: 'block', code: 'game:' + container, recipeAttributes: { requiresContent: { type: 'item', code: 'game:' + code }, requiresLitres: litres } });
-const mixes = [];
-for (const spirit of spirits) for (const oil of ['flax', 'olive']) for (const from of ['woodbucket', 'jug-*-fired']) for (const oilFrom of ['woodbucket', 'jug-*-fired', 'bowl-*-fired'])
-  mixes.push({
-    ingredientPattern: 'SOJ', shapeless: true, width: 3, height: 1, recipeGroup: 1, showInCreatedBy: from === 'woodbucket' && oilFrom === 'bowl-*-fired',
-    ingredients: { S: liquid(from, spirit, 2), O: liquid(oilFrom, 'oilportion-' + oil, 0.5), J: { type: 'block', code: 'outdoorpower:jerrycan' } },
-    output: { type: 'block', code: 'outdoorpower:jerrycan', attributes: { ucontents: [{ type: 'item', code: 'outdoorpower:fuelmixportion', quantity: 250 }] } },
-  });
-write('recipes/grid/fuel.json', mixes);
 
 // ---------------------------------------------------------------- icon sheet
 const si = process.argv.indexOf('--sheet');
 if (si > 0) {
-  const all = [...Object.keys(TOOLS), 'mower', ...Object.keys(PARTS), 'jerrycan'].filter(id => meshes[id]);
+  const all = [...Object.keys(TOOLS), 'mower', ...Object.keys(PARTS)].filter(id => meshes[id]);
   const K = 4, S = 48 * K, cv = new E.Canvas(S * 5 + 10, S * 2 + 10);
   for (let y = 0; y < cv.h; y++) for (let x = 0; x < cv.w; x++) cv.px(x, y, (Math.floor(x / S) + Math.floor(y / S)) & 1 ? [78, 66, 54] : [92, 78, 64]);
   all.forEach((id, i) => {
-    const file = id === 'jerrycan' ? 'blocktypes/jerrycan.json' : `itemtypes/${id === 'mower' ? 'lawnmower' : id}.json`;
+    const file = `itemtypes/${id === 'mower' ? 'lawnmower' : id}.json`;
     E.renderGui(cv, meshes[id], JSON.parse(fs.readFileSync(path.join(A, file), 'utf8')).guiTransform, (i % 5) * S, Math.floor(i / 5) * S, K);
   });
   cv.save(process.argv[si + 1]);

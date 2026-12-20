@@ -6,10 +6,6 @@ namespace OutdoorPower
     [ProtoContract(ImplicitFields = ImplicitFields.AllPublic, SkipConstructor = true)]
     public class OpeConfig
     {
-        /// <summary>false: the tools run without fuel.</summary>
-        public bool UseFuel = true;
-        /// <summary>Multiplies the fuel use of every engine.</summary>
-        public float FuelUse = 1f;
         /// <summary>Multiplies the wear of chains, blades and trimmer line. 0 = they last forever.</summary>
         public float Wear = 1f;
         /// <summary>Multiplies how fast the saws cut.</summary>
@@ -29,7 +25,6 @@ namespace OutdoorPower
 
         public void Sanitize()
         {
-            FuelUse = Clamp(FuelUse, 0, 100);
             Wear = Clamp(Wear, 0, 100);
             SawSpeed = Clamp(SawSpeed, 0.05f, 50);
             IdleShutoffSeconds = Clamp(IdleShutoffSeconds, 0, 3600);
@@ -51,7 +46,5 @@ namespace OutdoorPower
         public bool Particles = true;
         /// <summary>The tool shakes in your hands while the engine runs, 0 to 1.</summary>
         public float Vibration = 1f;
-        /// <summary>Fuel and wear gauges next to the hotbar.</summary>
-        public bool ShowGauges = true;
     }
 }

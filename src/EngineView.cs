@@ -21,13 +21,15 @@ namespace OutdoorPower
         readonly bool[] missing = new bool[3];
         int last = -1;
         double phase, pullAt = -9;
-        float load;
+        float load, kick, spun;
 
         /// <summary>0 at a standstill, 1 at full speed; eased, the cutter runs up and down.</summary>
         public float Rpm { get; private set; }
         public EngineState State { get; private set; }
         public bool Running => State >= EngineState.Idle;
         public ToolFrame Frame;
+        /// <summary>1 when the engine has just caught, then down to 0: the cloud of a cold start.</summary>
+        public float Puff { get; private set; }
 
         public EngineView(ICoreClientAPI capi, ToolSpec spec)
         {
@@ -41,10 +43,12 @@ namespace OutdoorPower
             double now = capi.InWorldEllapsedMilliseconds / 1000.0;
             State = EngineSync.State(sync);
             if (last >= 0 && sync != last) Events(EngineSync.State(last), EngineSync.Pulls(last), EngineSync.Pulls(sync), x, y, z, volume, now);
+            EngineState was = last < 0 ? State : EngineSync.State(last);
             last = sync;
 
             float target = State switch { EngineState.Idle => bladeAtIdle ? 0.8f : 0.12f, EngineState.Rev => 1f, EngineState.Cut => 0.93f, _ => 0f };
             Rpm += (target - Rpm) * (1 - MathF.Exp(-dt * (target > Rpm ? 9 : 4)));
+            if (State == EngineState.Rev && was == EngineState.Idle) kick = Math.Max(kick, 0.6f);
             load += ((State == EngineState.Cut ? 1 : 0) - load) * (1 - MathF.Exp(-dt * 10));
 
             bool on = Running;
@@ -57,9 +61,26 @@ namespace OutdoorPower
             phase += dt * (turns ? 26 + 14 * Rpm : 0);
             Frame.Chain = saw && turns ? (int)phase & 3 : 0;
             Frame.Spin = !saw && turns ? 1 + ((int)phase & 3) : 0;
-            double pulled = (now - pullAt) / Engine.PullSeconds;
-            Frame.CordOut = pulled > 0.25 && pulled < 0.7;
-            Frame.Shake = !on ? 0 : 0.35f + 0.5f * Rpm + 0.4f * load;
+            Frame.Cord = (int)MathF.Round(3 * CordAt((float)((now - pullAt) / Engine.PullSeconds)));
+
+            // a single cylinder: slow and lumpy at idle, a fine buzz at full speed, and it works against the wood
+            spun = (spun + dt * (9 + 16 * Rpm)) % 100000;
+            kick *= MathF.Exp(-dt * 7);
+            Puff = Math.Max(0, Puff - dt * 0.7f);
+            Frame.Phase = spun;
+            Frame.Shake = !on ? 0 : 1 - 0.55f * Rpm + 0.5f * load;
+            Frame.Kick = kick < 0.01f ? 0 : kick;
+        }
+
+        /// <summary>How far the cord is out (0 to 1) at that share of a pull; the hand follows the same course (pull in tools/pose/poses.js).</summary>
+        public static float CordAt(float t)
+        {
+            float f = t * 26;   // animation frames
+            if (f <= 4 || f >= 22) return 0;
+            if (f < 7) return 0.45f * (f - 4) / 3;
+            if (f < 10) return 0.45f + 0.55f * (f - 7) / 3;
+            if (f < 13) return 1;
+            return f < 18 ? 1 - 0.55f * (f - 13) / 5 : 0.45f * (22 - f) / 4;
         }
 
         void Events(EngineState was, int pullsBefore, int pulls, double x, double y, double z, float volume, double now)
@@ -70,6 +91,7 @@ namespace OutdoorPower
                 pullAt = now;
                 Once(State == EngineState.PullCatch ? "start" : capi.World.Rand.Next(2) == 0 ? "pull1" : "pull2", x, y, z, volume);
             }
+            if (was == EngineState.PullCatch && State >= EngineState.Idle) { kick = 1; Puff = 1; }
             if (wasOn && State == EngineState.Off) Once("stop", x, y, z, volume);
         }
 

@@ -11,6 +11,8 @@ from vkit import mats as M
 from vkit.shape import Part, frame_along, v3
 from vkit.skin import skin
 
+CORD = ["CordIn", "CordA", "CordB", "CordOut"]        # how far the starter cord is out: 0, 1/3, 2/3, all the way
+
 P1, P2, AC, DK, WH, BK = 1, 2, 3, 4, 5, 6            # palette slots of painted graphics
 S = 10                                               # texels per px on painted plastic
 

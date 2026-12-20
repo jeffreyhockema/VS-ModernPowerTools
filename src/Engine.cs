@@ -1,10 +1,9 @@
 using System;
-using Vintagestory.API.MathTools;
 
 namespace OutdoorPower
 {
     /// <summary>
-    /// A small pull-start engine on the server: cord pulls, the chance to catch, idling, throttle and fuel use. It knows
+    /// A small pull-start engine on the server: cord pulls, the chance to catch, idling and throttle. It knows
     /// nothing about who holds it; <see cref="ToolSession"/> and <see cref="EntityLawnMower"/> feed it every tick.
     /// </summary>
     public class Engine
@@ -24,15 +23,13 @@ namespace OutdoorPower
         float timer;
         int failed;
         double offAt = -1e9;
-        /// <summary>Litres used since the owner last took them off the tank.</summary>
-        public float Burned;
 
         /// <summary>Starts one pull of the cord. False while a pull is under way or the engine runs.</summary>
-        public bool Pull(double now, bool hasFuel, bool easy, Random rand)
+        public bool Pull(double now, bool easy, Random rand)
         {
             if (State != EngineState.Off) return false;
             bool warm = now - offAt < WarmSeconds;
-            bool catches = hasFuel && (easy || warm || failed >= 2 || rand.NextDouble() < 0.35 + 0.3 * failed);
+            bool catches = easy || warm || failed >= 2 || rand.NextDouble() < 0.35 + 0.3 * failed;
             failed = catches ? 0 : failed + 1;
             Pulls++;
             timer = 0;
@@ -47,8 +44,8 @@ namespace OutdoorPower
             State = EngineState.Off;
         }
 
-        /// <summary>Advances the pull or burns fuel. cutting only matters with the throttle open.</summary>
-        public void Tick(float dt, bool throttle, bool cutting, ToolSpec spec)
+        /// <summary>Advances the pull, or follows the throttle. cutting only matters with the throttle open.</summary>
+        public void Tick(float dt, bool throttle, bool cutting)
         {
             if (Pulling)
             {
@@ -59,16 +56,6 @@ namespace OutdoorPower
             }
             if (!Running) return;
             State = !throttle ? EngineState.Idle : cutting ? EngineState.Cut : EngineState.Rev;
-            float burn = State switch { EngineState.Idle => spec.BurnIdle, EngineState.Rev => spec.BurnFull * 0.7f, _ => spec.BurnFull };
-            Burned += burn * dt / 60f;
-        }
-
-        /// <summary>Fuel used since the last call.</summary>
-        public float TakeBurned()
-        {
-            float b = Burned;
-            Burned = 0;
-            return GameMath.Max(0, b);
         }
     }
 }

@@ -112,7 +112,7 @@ function gauss(A, b) {
  * rotation (3x3 in a 4x4, world), pole (preferred elbow direction, world). Returns the pose entries of the arm elements.
  *   bw: blended weight the animation will actually get in game (elementWeight W vs. the idle animation's 1: W/(W+1)).
  */
-function solveArm(side, base, { hand, rot = null, pole, bw = 1, wristWeight = 1, offsets = false, elbowW = 3, x0, mm = MM_TP, only = false } = {}) {
+function solveArm(side, base, { hand, rot = null, pole, bw = 1, wristWeight = 1, offsets = false, elbowW = 3, offW = 1.2, x0, mm = MM_TP, only = false } = {}) {
   const A = ARM[side];
   // desired elbow from the 2-bone construction
   const shoulder = jointPos(chainMats(base, A.up, mm), A.up);
@@ -142,7 +142,7 @@ function solveArm(side, base, { hand, rot = null, pole, bw = 1, wristWeight = 1,
     for (let i = 6; i < 9; i++) r.push(x[i] / 25 * wristWeight);      // wrist (ItemAnchor) rotation: small
     for (let i = 0; i < 6; i++) r.push(x[i] / 600);                   // tiny regularisation
     r.push(x[3] / 60);                                                // forearm rotX (sideways) small
-    if (offsets) for (let i = 9; i < 12; i++) r.push(x[i] / 1.2);      // shoulder offsets in units: ~1 u
+    if (offsets) for (let i = 9; i < 12; i++) r.push(x[i] / offW);   // shoulder offsets in units
     return r;
   };
   let best = null;

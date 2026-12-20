@@ -270,6 +270,10 @@ def spin(v):
     blur(g0)
     for k in range(1, 4):
         H.turned(v.group(f"Spin{k}", H.o), g0.parts, 45 * k, f"s{k}")
+    worn = v.group("SpinWorn", H.o)        # the line is used up: two frayed stubs
+    spool_head(worn)
+    stub = S.bent(worn, [H(2.4), H(2.9, -.1), H(3.2, -.35, .12)], .27, S.LINE, name="line")
+    H.turned(worn, stub, 180, "l")
 
 
 def blur(g):
@@ -288,9 +292,9 @@ def build():
     guard(body)
     spin(v)
     seat = W(13.1, 1.75, 1.6)
-    S.starter_cord(v, seat, (1, .18, .12), 9.0, .85)
+    end = S.starter_cord(v, seat, (1, .18, .12), 9.0, .85)
     body.beam(seat - [1.0, .18, .12], seat + [.12, .02, .015], 1.35, 1.2, BLACK, name="pullseat")
     anchors = dict(gripR=W(-1.8), gripL=gl, gripRdir=(-1, 0, 0), gripLdir=(0, 0, -1), cut=H.o, cutRadius=CUTR, cutNormal=H.U,
-                   exhaust=W(4.6, -.2, -3.9), exhaustDir=v3((-.9, -.3, -.32)) / np.linalg.norm((-.9, -.3, -.32)), cord=seat)
+                   exhaust=W(4.6, -.2, -3.9), exhaustDir=v3((-.9, -.3, -.32)) / np.linalg.norm((-.9, -.3, -.32)), cord=seat, cordEnd=end)
     return [(v, dict(ground=False, dirt=.12, density=4, anchors=anchors,
-                     variants={"Spin": ["SpinIdle", "Spin0", "Spin1", "Spin2", "Spin3"], "Cord": ["CordIn", "CordOut"]}))]
+                     variants={"Spin": ["SpinIdle", "Spin0", "Spin1", "Spin2", "Spin3", "SpinWorn"], "Cord": S.CORD}))]

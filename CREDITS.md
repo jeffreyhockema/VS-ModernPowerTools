@@ -29,7 +29,6 @@ mixed in a few cases) and encoded as mono 44.1 kHz Ogg Vorbis.
 | Metal hit | caquet | https://freesound.org/people/caquet/sounds/432222/ | CC0 1.0 | mower/clang (metal ring) |
 | chainsaw start and idle.flac | kyles | https://freesound.org/people/kyles/sounds/453259/ | CC0 1.0 | chainsaw/start |
 | Chainsaw | AugustSandberg | https://freesound.org/people/AugustSandberg/sounds/508846/ | CC0 1.0 | chainsaw/rev, trimmer/idle, trimmer/start (idle tail) |
-| funnel filling jerry-can | gecop | https://freesound.org/people/gecop/sounds/522118/ | CC0 1.0 | common/refuel |
 | Dry Grass Rustle.wav | TheSupremeMuffinPooter | https://freesound.org/people/TheSupremeMuffinPooter/sounds/525268/ | CC0 1.0 | common/bagempty |
 | Pick axe striking rocks #1.m4a | guyburns | https://freesound.org/people/guyburns/sounds/558414/ | CC0 1.0 | mower/clang (stone crack) |
 | mower with failed start.wav | Pagey1969 | https://freesound.org/people/Pagey1969/sounds/566048/ | CC0 1.0 | mower/idle (grain-respaced), mower/pull1, mower/start (pull) |

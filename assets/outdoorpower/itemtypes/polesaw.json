@@ -20,6 +20,8 @@
 			"Chain1*",
 			"Chain2*",
 			"Chain3*",
+			"CordA*",
+			"CordB*",
 			"CordOut*"
 		]
 	},
@@ -39,9 +41,6 @@
 		"ope": {
 			"Kind": "PoleSaw",
 			"Model": "polesaw",
-			"TankLitres": 0.4,
-			"BurnIdle": 0.02,
-			"BurnFull": 0.09,
 			"Part": "outdoorpower:sawchain",
 			"Reach": 7.5,
 			"CutSeconds": 0.7
@@ -55,12 +54,6 @@
 		"handbook": {
 			"groupBy": [
 				"polesaw-*"
-			],
-			"extraSections": [
-				{
-					"title": "outdoorpower:handbook-fuel-title",
-					"text": "outdoorpower:handbook-fuel-text"
-				}
 			]
 		},
 		"groundStorageTransform": {
@@ -168,9 +161,9 @@
 			"z": -0.833
 		},
 		"rotation": {
-			"x": 25.62,
-			"y": 155.9,
-			"z": 1.69
+			"x": -10.62,
+			"y": -176.12,
+			"z": 26.13
 		},
 		"origin": {
 			"x": -0.037,

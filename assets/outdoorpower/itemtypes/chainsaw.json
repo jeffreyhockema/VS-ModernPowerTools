@@ -20,6 +20,8 @@
 			"Chain1*",
 			"Chain2*",
 			"Chain3*",
+			"CordA*",
+			"CordB*",
 			"CordOut*"
 		]
 	},
@@ -39,9 +41,6 @@
 		"ope": {
 			"Kind": "Chainsaw",
 			"Model": "chainsaw",
-			"TankLitres": 0.5,
-			"BurnIdle": 0.02,
-			"BurnFull": 0.1,
 			"Part": "outdoorpower:sawchain",
 			"Reach": 4.3,
 			"CutSeconds": 0.45
@@ -56,12 +55,6 @@
 		"handbook": {
 			"groupBy": [
 				"chainsaw-*"
-			],
-			"extraSections": [
-				{
-					"title": "outdoorpower:handbook-fuel-title",
-					"text": "outdoorpower:handbook-fuel-text"
-				}
 			]
 		},
 		"groundStorageTransform": {
@@ -169,9 +162,9 @@
 			"z": -0.833
 		},
 		"rotation": {
-			"x": 21.29,
-			"y": 166.31,
-			"z": 69.27
+			"x": -5.99,
+			"y": -177.45,
+			"z": 74.26
 		},
 		"origin": {
 			"x": 0.981,

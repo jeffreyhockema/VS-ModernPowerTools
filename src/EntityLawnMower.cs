@@ -20,12 +20,12 @@ namespace OutdoorPower
         /// <summary>On the operator: id of the mower whose handle they hold.</summary>
         public const string PushingKey = "opeMower";
         const string StatCode = "ope-mower", PusherKey = "opePusher";
-        public const string PushPose = "ope-mower-push";
+        public const string PushPose = "ope-mower-push", PullPose = "ope-mower-pull";
 
         /// <summary>Blocks per model pixel.</summary>
         public const float Scale = 1.1f / 32f;
         /// <summary>From the operator to the middle of the deck.</summary>
-        public const double Ahead = 1.72;
+        public const double Ahead = 1.95;
         /// <summary>How far in front of / behind the middle the axles are.</summary>
         public const double AxleFront = 0.25, AxleRear = 0.28;
 
@@ -34,8 +34,8 @@ namespace OutdoorPower
         readonly Engine engine = new();
         /// <summary>The operator holds the left mouse button: pull the cord.</summary>
         public bool Throttle;
-        float fuelDue, wearDue, saveIn, stoneIn, idleCut;
-        bool warnedFull, warnedEmpty, warnedDull;
+        float wearDue, saveIn, stoneIn, idleCut;
+        bool warnedFull, warnedDull;
 
         public override bool IsInteractable => true;
         public override double SwimmingOffsetY => 0.2;
@@ -59,7 +59,6 @@ namespace OutdoorPower
         /// <summary>The item this mower is picked up as (same code as the entity).</summary>
         public Item ItemType => World.GetItem(Code);
         public int BladeMax => ItemType?.Durability ?? 1;
-        public float FuelLitres { get => WatchedAttributes.GetFloat("opeFuel"); set => WatchedAttributes.SetFloat("opeFuel", GameMath.Clamp(value, 0, Spec.TankLitres)); }
         public int Blade { get => WatchedAttributes.GetInt("opeBlade", BladeMax); set => WatchedAttributes.SetInt("opeBlade", Math.Max(0, value)); }
         public int Bag { get => WatchedAttributes.GetInt("opeBag"); set => WatchedAttributes.SetInt("opeBag", Math.Max(0, value)); }
         /// <summary>Cutting height: false mows down to the stubble, true leaves a short lawn.</summary>
@@ -93,9 +92,9 @@ namespace OutdoorPower
             WatchedAttributes.SetLong(PusherKey, e.EntityId);
             e.WatchedAttributes.SetLong(PushingKey, EntityId);
             e.Stats.Set("walkspeed", StatCode, -sys.Config.MowerSlowdown * 0.4f, false);
-            e.AnimManager.StartAnimation(PushPose);
+            Pose(e, true, false);
             Throttle = false;
-            warnedFull = warnedEmpty = warnedDull = false;
+            warnedFull = warnedDull = false;
             Pos.Motion.Set(0, 0, 0);
         }
 
@@ -116,7 +115,21 @@ namespace OutdoorPower
         {
             e.WatchedAttributes.SetLong(PushingKey, 0);
             e.Stats.Remove("walkspeed", StatCode);
-            e.AnimManager?.StopAnimation(PushPose);
+            Pose(e, false, false);
+        }
+
+        /// <summary>Both hands on the bar, or one at the cord.</summary>
+        public static void Pose(EntityPlayer e, bool pushing, bool pulling)
+        {
+            if (e.AnimManager is not { } anims) return;
+            void Play(string code, bool want)
+            {
+                if (anims.IsAnimationActive(code) == want) return;
+                if (want) anims.StartAnimation(code);
+                else anims.StopAnimation(code);
+            }
+            Play(PullPose, pushing && pulling);
+            Play(PushPose, pushing && !pulling);
         }
 
         public void ToggleEngine()
@@ -126,15 +139,8 @@ namespace OutdoorPower
         }
 
         bool Creative => Pusher?.Player?.WorldData.CurrentGameMode == EnumGameMode.Creative;
-        bool HasFuel => Creative || !sys.Config.UseFuel || FuelLitres - fuelDue > 0.0001f;
 
-        void Pull()
-        {
-            bool fuel = HasFuel;
-            if (!engine.Pull(Now, fuel, sys.Config.EasyStart || Creative, World.Rand)) return;
-            if (!fuel && !warnedEmpty) Tell("error-outoffuel");
-            warnedEmpty = !fuel;
-        }
+        void Pull() => engine.Pull(Now, sys.Config.EasyStart || Creative, World.Rand);
 
         void Tell(string code)
         {
@@ -227,18 +233,12 @@ namespace OutdoorPower
             if (Throttle && engine.State == EngineState.Off) Pull();
             bool cut = engine.Running && Mow(dt, e);
             idleCut = cut ? 0.35f : idleCut - dt;
-            engine.Tick(dt, e.Controls.TriesToMove || idleCut > 0, idleCut > 0, Spec);
+            engine.Tick(dt, e.Controls.TriesToMove || idleCut > 0, idleCut > 0);
             float slow = -sys.Config.MowerSlowdown * (engine.Running ? 1 : 0.4f);
             if (e.Stats["walkspeed"].ValuesByKey.TryGetValue(StatCode, out var stat) && Math.Abs(stat.Value - slow) > 0.001f) e.Stats.Set("walkspeed", StatCode, slow, false);
 
-            float burned = engine.TakeBurned();
-            if (!Creative && sys.Config.UseFuel) fuelDue += burned * sys.Config.FuelUse;
-            if (engine.Running && !HasFuel)
-            {
-                engine.Stop(Now);
-                Tell("error-outoffuel");
-            }
             Sync();
+            Pose(e, true, engine.Pulling);
             saveIn -= dt;
             if (saveIn > 0) return;
             saveIn = 1;
@@ -252,11 +252,6 @@ namespace OutdoorPower
 
         void Settle()
         {
-            if (fuelDue > 0)
-            {
-                FuelLitres -= fuelDue;
-                fuelDue = 0;
-            }
             int wear = (int)wearDue;
             if (wear <= 0) return;
             Blade -= wear;
@@ -349,15 +344,7 @@ namespace OutdoorPower
                 return;
             }
             void Error(string code) => sp.SendIngameError("ope-" + code, Lang.GetL(sp.LanguageCode, "outdoorpower:" + code));
-            if (Fuel.In(held) > 0 && sys.Config.UseFuel)
-            {
-                float room = Spec.TankLitres - FuelLitres;
-                if (room < Spec.TankLitres * 0.03f) { Error("error-tankfull"); return; }
-                if (slot.StackSize != 1) return;
-                FuelLitres += Fuel.Take(slot, room);
-                World.PlaySoundAt(new AssetLocation("outdoorpower", "sounds/common/refuel"), this, null, true, 12);
-            }
-            else if (!string.IsNullOrEmpty(Spec.Part) && held.Collectible.Code.Equals(new AssetLocation(Spec.Part)))
+            if (!string.IsNullOrEmpty(Spec.Part) && held.Collectible.Code.Equals(new AssetLocation(Spec.Part)))
             {
                 if (Blade >= BladeMax) { Error("error-partfresh"); return; }
                 Blade = BladeMax;
@@ -385,17 +372,15 @@ namespace OutdoorPower
         {
             if (World.Claims.TestAccess(player, Pos.AsBlockPos, EnumBlockAccessFlags.BuildOrBreak) != EnumWorldAccessResponse.Granted) return;
             var stack = new ItemStack(ItemType);
-            stack.Attributes.SetFloat("opeFuel", FuelLitres);
             stack.Attributes.SetInt("durability", Blade);
             if (CutsHigh) stack.Attributes.SetBool("opeHigh", true);
             Die(EnumDespawnReason.PickedUp);
             Give(player, stack);
         }
 
-        /// <summary>Takes over fuel, blade and cutting height of the item it was set down from.</summary>
+        /// <summary>Takes over blade and cutting height of the item it was set down from.</summary>
         public void FromStack(ItemStack stack)
         {
-            FuelLitres = stack.Attributes.GetFloat("opeFuel");
             Blade = stack.Attributes.GetInt("durability", BladeMax);
             CutsHigh = stack.Attributes.GetBool("opeHigh");
         }
@@ -421,7 +406,6 @@ namespace OutdoorPower
         public override string GetInfoText()
         {
             var s = new StringBuilder();
-            if (sys?.Config.UseFuel == true) s.AppendLine(Lang.Get("outdoorpower:info-fuel", Math.Round(FuelLitres, 2), Spec.TankLitres));
             s.AppendLine(Lang.Get("outdoorpower:info-blade", (int)Math.Ceiling(100.0 * Blade / Math.Max(1, BladeMax))));
             s.AppendLine(Lang.Get("outdoorpower:info-bag", Bag, sys?.Config.BagCapacity ?? 0));
             s.AppendLine(Lang.Get("outdoorpower:mower-height-" + (CutsHigh ? "high" : "low")));
@@ -447,7 +431,6 @@ namespace OutdoorPower
                 new() { ActionLangCode = d + (Bag > 0 ? "mowerhelp-emptybag" : "mowerhelp-pickup"), HotKeyCode = "shift", MouseButton = EnumMouseButton.Right, RequireFreeHand = true },
             };
             if (part != null && Blade < BladeMax) help.Add(new() { ActionLangCode = d + "mowerhelp-blade", MouseButton = EnumMouseButton.Right, Itemstacks = new[] { new ItemStack(part) } });
-            if (sys.FullCan is { } can && sys.Config.UseFuel && FuelLitres < Spec.TankLitres * 0.97f) help.Add(new() { ActionLangCode = d + "mowerhelp-refuel", MouseButton = EnumMouseButton.Right, Itemstacks = new[] { can } });
             return help.ToArray();
         }
     }

@@ -13,9 +13,6 @@ namespace OutdoorPower
         public string Kind = "Chainsaw";
         /// <summary>Anchor file, sound folder and pose set of the tool.</summary>
         public string Model = "chainsaw";
-        public float TankLitres = 0.5f;
-        /// <summary>Litres per minute at idle / at full throttle.</summary>
-        public float BurnIdle = 0.006f, BurnFull = 0.05f;
         /// <summary>The wear part: item that restores the tool's durability.</summary>
         public string Part = "";
         /// <summary>How far the tool reaches from the eyes, blocks.</summary>
@@ -26,7 +23,6 @@ namespace OutdoorPower
         public float CutRadius = 1.3f;
         /// <summary>Share of a plant's normal drops that survives.</summary>
         public float DropShare = 1f;
-        public bool FourStroke;
 
         public ToolKind ToolKind { get; private set; }
         public bool IsSaw => ToolKind == ToolKind.Chainsaw || ToolKind == ToolKind.PoleSaw;

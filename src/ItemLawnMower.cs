@@ -1,5 +1,4 @@
 using System;
-using System.Text;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
@@ -15,13 +14,11 @@ namespace OutdoorPower
     {
         /// <summary>Shared by all mowers of this colour (client).</summary>
         public ToolMeshes Meshes { get; private set; }
-        ToolSpec spec;
 
         public override void OnLoaded(ICoreAPI api)
         {
             base.OnLoaded(api);
-            spec = ToolSpec.Of(this);
-            if (api is ICoreClientAPI capi) Meshes = new ToolMeshes(capi, this, spec.Model);
+            if (api is ICoreClientAPI capi) Meshes = new ToolMeshes(capi, this, ToolSpec.Of(this).Model);
         }
 
         public override void OnUnloaded(ICoreAPI api)
@@ -66,13 +63,6 @@ namespace OutdoorPower
 
         // only the blade wears, under the parked mower
         public override void DamageItem(IWorldAccessor world, Entity byEntity, ItemSlot itemslot, int amount = 1, bool destroyOnZeroDurability = true) { }
-
-        public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
-        {
-            base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
-            if (OutdoorPowerSystem.Of(api).Config.UseFuel)
-                dsc.AppendLine(Lang.Get("outdoorpower:info-fuel", Math.Round(inSlot.Itemstack.Attributes.GetFloat("opeFuel"), 2), spec.TankLitres));
-        }
 
         public override WorldInteraction[] GetHeldInteractionHelp(ItemSlot inSlot) =>
             new WorldInteraction[] { new() { ActionLangCode = "heldhelp-place", MouseButton = EnumMouseButton.Right } }.Append(base.GetHeldInteractionHelp(inSlot));

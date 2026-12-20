@@ -8,7 +8,7 @@ examples to read), adapted for tools: variant groups, anchors, item output.
 ## Space and units
 Front -X, up +Y, the operator's LEFT is +Z, centre plane z = 8. The operator stands on the +X side and looks towards -X.
 **Tools are modelled at 32 px = 1 m** (drawn at 0.5 to 0.6 in the game), proportions a little chunky (handles, knobs and controls
-10 to 25 % thicker than real, since the player's hands are big blocks). The jerrycan is a block: 16 px = 1 block, inside 0..16.
+10 to 25 % thicker than real, since the player's hands are big blocks).
 Handheld tools: x around 8 for the powerhead, shafts run horizontally along -X (height constant), everything above y = 0.
 Parts are in absolute rest-pose coordinates, whatever group they are in.
 

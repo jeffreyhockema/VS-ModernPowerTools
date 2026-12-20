@@ -11,22 +11,26 @@ using Vintagestory.API.Util;
 namespace OutdoorPower
 {
     /// <summary>
-    /// The hand-held machines: chainsaw, pole saw, string trimmer, brush cutter. The item only holds state (fuel, wear, work
-    /// mode), poses and the refuel / service action. The engine and the cutting run on the server in <see cref="ToolSession"/>.
+    /// The hand-held machines: chainsaw, pole saw, string trimmer, brush cutter. The item only holds state (wear, work mode),
+    /// poses and the fitting of a new chain, line or blade; its durability is that of this part, at 0 the tool stays but cuts no more. The engine and the cutting run on the server in <see cref="ToolSession"/>.
     /// </summary>
     public class ItemPowerTool : Item, IHeldHandAnimOverrider
     {
-        const float RefuelSeconds = 2.4f, ServiceSeconds = 2.8f;
+        public const float ServiceSeconds = 2.8f;
         const string ActionKey = "opeAction";
 
         public ToolSpec Spec { get; private set; }
         ToolMeshes meshes;
+        /// <summary>Anchor points of the model (client).</summary>
+        public ModelInfo Model => meshes.Info;
+        public string ServicePose { get; private set; }
         SkillItem[] modes;
 
         public override void OnLoaded(ICoreAPI api)
         {
             base.OnLoaded(api);
             Spec = ToolSpec.Of(this);
+            ServicePose = "ope-" + Spec.Model + "-service";
             string[] codes = Attributes["modes"].AsArray<string>(Array.Empty<string>());
             modes = Array.ConvertAll(codes, c => new SkillItem { Code = new AssetLocation(Code.Domain, c), Name = Lang.Get(Code.Domain + ":mode-" + c) });
             if (api is ICoreClientAPI capi)
@@ -49,9 +53,7 @@ namespace OutdoorPower
 
         // ---- state in the stack
 
-        public float GetFuel(ItemStack stack) => stack.Attributes.GetFloat("opeFuel");
-        public void SetFuel(ItemStack stack, float litres) => stack.Attributes.SetFloat("opeFuel", GameMath.Clamp(litres, 0, Spec.TankLitres));
-        /// <summary>The chain, line or blade is used up: the tool keeps its place but hardly cuts.</summary>
+        /// <summary>The chain, line or blade is used up.</summary>
         public bool IsDull(ItemStack stack) => GetMaxDurability(stack) > 0 && GetRemainingDurability(stack) <= 0;
         public string Mode(ItemStack stack)
         {
@@ -79,21 +81,21 @@ namespace OutdoorPower
 
         static EngineState StateOf(Entity e) => EngineSync.State(e.WatchedAttributes.GetInt(EngineSync.Key));
 
-        string Pose(Entity e)
+        string Pose(Entity e, ItemSlot slot)
         {
-            switch (StateOf(e))
+            string state = StateOf(e) switch
             {
-                case EngineState.PullFail:
-                case EngineState.PullCatch: return "ope-" + Spec.Model + "-pull";
-                case EngineState.Rev:
-                case EngineState.Cut: return "ope-" + Spec.Model + "-cut";
-                default: return "ope-" + Spec.Model + "-hold";
-            }
+                EngineState.PullFail or EngineState.PullCatch => "pull",
+                EngineState.Rev => "rev",
+                EngineState.Cut => Spec.ToolKind == ToolKind.Chainsaw && slot?.Itemstack is { } stack && Mode(stack) == "fell" && (e as EntityPlayer)?.BlockSelection?.Block?.BlockMaterial == EnumBlockMaterial.Wood ? "fell" : "cut",
+                _ => "hold"
+            };
+            return "ope-" + Spec.Model + "-" + state;
         }
 
-        public override string GetHeldTpIdleAnimation(ItemSlot activeHotbarSlot, Entity forEntity, EnumHand hand) => hand == EnumHand.Right ? Pose(forEntity) : null;
-        public override string GetHeldTpHitAnimation(ItemSlot slot, Entity byEntity) => Pose(byEntity);
-        public override string GetHeldTpUseAnimation(ItemSlot activeHotbarSlot, Entity forEntity) => "ope-" + Spec.Model + "-hold";
+        public override string GetHeldTpIdleAnimation(ItemSlot activeHotbarSlot, Entity forEntity, EnumHand hand) => hand == EnumHand.Right ? Pose(forEntity, activeHotbarSlot) : null;
+        public override string GetHeldTpHitAnimation(ItemSlot slot, Entity byEntity) => Pose(byEntity, slot);
+        public override string GetHeldTpUseAnimation(ItemSlot activeHotbarSlot, Entity forEntity) => ServicePose;
         public override string GetHeldReadyAnimation(ItemSlot activeHotbarSlot, Entity forEntity, EnumHand hand) => null;
 
         /// <summary>The left hand is on the front handle: no torch or lantern pose for it.</summary>
@@ -103,6 +105,7 @@ namespace OutdoorPower
         {
             base.OnBeforeRender(capi, itemstack, target, ref renderinfo);
             if (target == EnumItemRenderTarget.HandTp || target == EnumItemRenderTarget.HandTpOff) meshes?.Apply(itemstack, ref renderinfo);
+            else if (IsDull(itemstack)) meshes?.Swap(new ToolFrame { Worn = true }, ref renderinfo);
         }
 
         // ---- left mouse: the throttle, handled by ToolClient. Here only: no punching, no block breaking.
@@ -113,82 +116,58 @@ namespace OutdoorPower
         public override bool OnHeldAttackCancel(float secondsPassed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSelection, EntitySelection entitySel, EnumItemUseCancelReason cancelReason) => true;
         public override float OnBlockBreaking(IPlayer player, BlockSelection blockSel, ItemSlot itemslot, float remainingResistance, float dt, int counter) => remainingResistance;
 
-        // ---- right mouse: refuel; with sneak: new chain, line or blade
+        // ---- right mouse, held: a new chain, line or blade
 
         public override void OnHeldInteractStart(ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, bool firstEvent, ref EnumHandHandling handling)
         {
-            if (byEntity.Controls.ShiftKey && byEntity.Controls.CtrlKey || (byEntity as EntityPlayer)?.Player is not IPlayer player)
+            bool setDown = byEntity.Controls.ShiftKey && byEntity.Controls.CtrlKey;
+            if (setDown || (byEntity as EntityPlayer)?.Player is not IPlayer player || GetRemainingDurability(slot.Itemstack) >= GetMaxDurability(slot.Itemstack))
             {
-                base.OnHeldInteractStart(slot, byEntity, blockSel, entitySel, firstEvent, ref handling);   // set the tool down
+                base.OnHeldInteractStart(slot, byEntity, blockSel, entitySel, firstEvent, ref handling);
                 return;
             }
             if (!firstEvent) return;
-            int action = byEntity.Controls.ShiftKey ? 2 : 1;
-            string error = action == 2 ? CannotService(slot.Itemstack, player) : CannotRefuel(slot.Itemstack, player);
-            if (error != null)
+            if (WearPart.Find(player, Spec.Part) == null)
             {
-                (api as ICoreClientAPI)?.TriggerIngameError(this, error, Lang.Get(Code.Domain + ":" + error, Lang.Get(PartName())));
+                (api as ICoreClientAPI)?.TriggerIngameError(this, "error-nopart", Lang.Get(Code.Domain + ":error-nopart", Lang.Get(PartName())));
                 handling = EnumHandHandling.Handled;
                 return;
             }
-            byEntity.Attributes.SetInt(ActionKey, action);
+            byEntity.Attributes.SetBool(ActionKey, true);
             OutdoorPowerSystem.Of(api).StopEngine(player);
-            if (api.Side == EnumAppSide.Server)
-                api.World.PlaySoundAt(new AssetLocation(Code.Domain, "sounds/common/" + (action == 2 ? "service" : "refuel")), byEntity, null, true, 12, 0.8f);
+            if (api.Side == EnumAppSide.Server) api.World.PlaySoundAt(new AssetLocation(Code.Domain, "sounds/common/service"), byEntity, null, true, 12, 0.8f);
             handling = EnumHandHandling.PreventDefault;
         }
 
+        /// <summary>Is this player fitting a part right now? Others only show it by their pose.</summary>
+        public bool IsServicing(EntityPlayer e, bool self) =>
+            self ? e.Attributes.GetBool(ActionKey) && e.Controls.HandUse == EnumHandInteract.HeldItemInteract : e.AnimManager?.IsAnimationActive(ServicePose) == true;
+
         string PartName() => string.IsNullOrEmpty(Spec.Part) ? "" : new AssetLocation(Spec.Part) is var p ? p.Domain + ":item-" + p.Path : "";
 
-        string CannotRefuel(ItemStack stack, IPlayer player)
-        {
-            if (!OutdoorPowerSystem.Of(api).Config.UseFuel) return "error-nofuelneeded";
-            if (GetFuel(stack) > Spec.TankLitres * 0.95f) return "error-tankfull";
-            return Fuel.FindCan(player) == null ? "error-nocan" : null;
-        }
-
-        string CannotService(ItemStack stack, IPlayer player)
-        {
-            if (GetRemainingDurability(stack) >= GetMaxDurability(stack)) return "error-partfresh";
-            return Fuel.FindPart(player, Spec.Part) == null ? "error-nopart" : null;
-        }
-
-        public override bool OnHeldInteractStep(float secondsUsed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel)
-        {
-            int action = byEntity.Attributes.GetInt(ActionKey);
-            if (action == 0) return base.OnHeldInteractStep(secondsUsed, slot, byEntity, blockSel, entitySel);
-            return secondsUsed < (action == 2 ? ServiceSeconds : RefuelSeconds);
-        }
+        public override bool OnHeldInteractStep(float secondsUsed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel) =>
+            byEntity.Attributes.GetBool(ActionKey) ? secondsUsed < ServiceSeconds : base.OnHeldInteractStep(secondsUsed, slot, byEntity, blockSel, entitySel);
 
         public override void OnHeldInteractStop(float secondsUsed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel)
         {
-            int action = byEntity.Attributes.GetInt(ActionKey);
-            byEntity.Attributes.SetInt(ActionKey, 0);
-            if (action == 0)
+            if (!byEntity.Attributes.GetBool(ActionKey))
             {
                 base.OnHeldInteractStop(secondsUsed, slot, byEntity, blockSel, entitySel);
                 return;
             }
-            if (api.Side != EnumAppSide.Server || secondsUsed < (action == 2 ? ServiceSeconds : RefuelSeconds) - 0.15f) return;
-            if ((byEntity as EntityPlayer)?.Player is not IPlayer player || slot.Itemstack == null) return;
-            if (action == 1 && CannotRefuel(slot.Itemstack, player) == null)
-            {
-                float room = Spec.TankLitres - GetFuel(slot.Itemstack);
-                SetFuel(slot.Itemstack, GetFuel(slot.Itemstack) + Fuel.Take(Fuel.FindCan(player), room));
-            }
-            else if (action == 2 && CannotService(slot.Itemstack, player) == null)
-            {
-                ItemSlot part = Fuel.FindPart(player, Spec.Part);
-                part.TakeOut(1);
-                part.MarkDirty();
-                SetDurability(slot.Itemstack, GetMaxDurability(slot.Itemstack));
-            }
+            byEntity.Attributes.SetBool(ActionKey, false);
+            if (api.Side != EnumAppSide.Server || secondsUsed < ServiceSeconds - 0.15f || slot.Itemstack == null || (byEntity as EntityPlayer)?.Player is not IPlayer player) return;
+            ItemSlot part = WearPart.Find(player, Spec.Part);
+            if (part == null || GetRemainingDurability(slot.Itemstack) >= GetMaxDurability(slot.Itemstack)) return;
+            if (player.WorldData.CurrentGameMode != EnumGameMode.Creative) part.TakeOut(1);
+            part.MarkDirty();
+            SetDurability(slot.Itemstack, GetMaxDurability(slot.Itemstack));
             slot.MarkDirty();
         }
 
         public override bool OnHeldInteractCancel(float secondsUsed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, EnumItemUseCancelReason cancelReason)
         {
-            byEntity.Attributes.SetInt(ActionKey, 0);
+            byEntity.Attributes.SetBool(ActionKey, false);
             return true;
         }
 
@@ -197,8 +176,6 @@ namespace OutdoorPower
         public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
         {
             base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
-            if (OutdoorPowerSystem.Of(api).Config.UseFuel)
-                dsc.AppendLine(Lang.Get(Code.Domain + ":info-fuel", Math.Round(GetFuel(inSlot.Itemstack), 2), Spec.TankLitres));
             if (IsDull(inSlot.Itemstack)) dsc.AppendLine(Lang.Get(Code.Domain + ":info-dull", Lang.Get(PartName())));
         }
 
@@ -209,9 +186,8 @@ namespace OutdoorPower
             {
                 new() { ActionLangCode = d + "heldhelp-engine", HotKeyCode = OutdoorPowerSystem.EngineHotkey, MouseButton = EnumMouseButton.None },
                 new() { ActionLangCode = d + "heldhelp-" + Spec.Model, MouseButton = EnumMouseButton.Left },
-                new() { ActionLangCode = d + "heldhelp-refuel", MouseButton = EnumMouseButton.Right },
-                new() { ActionLangCode = d + "heldhelp-service", HotKeyCode = "shift", MouseButton = EnumMouseButton.Right },
             };
+            if (inSlot.Itemstack is { } stack && GetRemainingDurability(stack) < GetMaxDurability(stack)) help.Add(new() { ActionLangCode = d + "heldhelp-service", MouseButton = EnumMouseButton.Right });
             if (modes.Length > 1) help.Add(new() { ActionLangCode = "heldhelp-settoolmode", HotKeyCode = "toolmodeselect", MouseButton = EnumMouseButton.None });
             return help.ToArray();
         }

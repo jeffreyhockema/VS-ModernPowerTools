@@ -21,6 +21,9 @@
 			"Spin1*",
 			"Spin2*",
 			"Spin3*",
+			"SpinWorn*",
+			"CordA*",
+			"CordB*",
 			"CordOut*"
 		]
 	},
@@ -40,9 +43,6 @@
 		"ope": {
 			"Kind": "Trimmer",
 			"Model": "trimmer",
-			"TankLitres": 0.4,
-			"BurnIdle": 0.02,
-			"BurnFull": 0.08,
 			"Part": "outdoorpower:trimmerline",
 			"Reach": 3.6,
 			"CutSeconds": 0.09,
@@ -58,12 +58,6 @@
 		"handbook": {
 			"groupBy": [
 				"trimmer-*"
-			],
-			"extraSections": [
-				{
-					"title": "outdoorpower:handbook-fuel-title",
-					"text": "outdoorpower:handbook-fuel-text"
-				}
 			]
 		},
 		"groundStorageTransform": {
@@ -166,14 +160,14 @@
 	},
 	"tpHandTransform": {
 		"translation": {
-			"x": 0.187,
+			"x": 0.188,
 			"y": -1.083,
 			"z": -0.833
 		},
 		"rotation": {
-			"x": 25.86,
-			"y": 160.74,
-			"z": 84.97
+			"x": -9.84,
+			"y": -171.55,
+			"z": 95.73
 		},
 		"origin": {
 			"x": -0.112,

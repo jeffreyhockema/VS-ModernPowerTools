@@ -273,9 +273,10 @@ def guard(g):
 
 
 ARM = [(.9, -2.25), (5.75, -1.15), (6.15, .75), (3.7, 1.65), (.9, 2.25)]        # one wing: (outwards, in turning direction)
+SNAPPED = [(.9, -2.25), (4.5, -1.4), (3.9, .2), (3.05, 1.6), (.9, 2.25)]        # the same, broken off at its hole
 
 
-def blade_parts(H, g, bore=None):
+def blade_parts(H, g, bore=None, arms=(ARM, ARM, ARM)):
     """The three-tooth knife: wings with ground and nicked leading edges, hub disc. bore: radius of the open hole (loose blade)."""
     a, b = np.array(ARM[2]), np.array(ARM[3])
     e = (b - a) / np.linalg.norm(b - a)
@@ -297,19 +298,29 @@ def blade_parts(H, g, bore=None):
         base = np.where(tip[:, None], np.array([[178., 182, 188]]), base)
         return np.where(ground[:, None], edge, base)
     m = M.STEEL.but(name="knife", density=10, pattern=steel, grain=.03, mottle=.03, edge=.1, wear=0, ao=.6, reflect="medium")
-    pts = [H(f, .11, w) for f, w in ARM]
-    ps = skin(g, pts, [tuple(range(5))], m, out=H.U, th=.22, ew=.2, name="wing", along=H.F, flat=False, rimmat=m.but(reflect="strong"))
 
     def cut(old):
         def f_(c):
             f, _, w = H.local(c.P)
             return old(c) & (np.hypot(f - 4.1, w - .05) > .52)
         return f_
-    p = ps[0]
-    p.mat = p.mat.but(alpha=cut(p.mat.alpha))
-    p.face_mats = {"down": p.face_mats["down"].but(alpha=cut(p.face_mats["down"].alpha))}
-    for k in (1, 2):
-        H.turned(g, ps, 120 * k, f"w{k}")
+    done = []
+    for k, arm in enumerate(arms):
+        if arm in done:
+            H.turned(g, first, 120 * k, f"w{k}")
+            continue
+        n = len(g.parts)
+        ps = skin(g, [H(f, .11, w) for f, w in arm], [tuple(range(5))], m, out=H.U, th=.22, ew=.2, name="wing" if not done else f"wing{k}", along=H.F, flat=False, rimmat=m.but(reflect="strong"))
+        p = ps[0]
+        p.mat = p.mat.but(alpha=cut(p.mat.alpha))
+        p.face_mats = {"down": p.face_mats["down"].but(alpha=cut(p.face_mats["down"].alpha))}
+        if done:
+            for q, t in zip(ps, H.turned(g, ps, 120 * k)):
+                q.c, q.R = t.c, t.R
+            del g.parts[n + len(ps):]
+        else:
+            first = ps
+        done.append(arm)
     dk = M.STEEL.but(name="knifehub", density=7, color=(120, 124, 132), reflect="medium", seamless=True)
     if bore:
         ring = dk.but(name="stamped", density=9, color=(92, 96, 104), edge=.06, pattern=lambda c: np.where(np.abs(np.hypot(*H.local(c.P)[::2]) - 2.0) < .07, .6, 1.0))
@@ -346,6 +357,9 @@ def spin(v):
     S.blur_disc(g0, H, .0, CUTR, 3, (206, 211, 218), density=8, r0=2.0, seed=11, fill=.36, solid=ghost, reach=.95)
     for k in range(1, 4):
         H.turned(v.group(f"Spin{k}", H.o), g0.parts, 30 * k, f"s{k}")
+    worn = v.group("SpinWorn", H.o)
+    blade_parts(H, worn, arms=(SNAPPED, ARM, SNAPPED))
+    nuts(H, worn)
 
 
 def build():
@@ -360,11 +374,11 @@ def build():
     spin(v)
     pull = v3((1, .22, .14))
     seat = W(14.7, 2.35, 2.15)
-    S.starter_cord(v, seat, pull, 10.0, 1.0)
+    end = S.starter_cord(v, seat, pull, 10.0, 1.0)
     body.beam(seat - pull * 1.4, seat + pull * .1, 1.6, 1.45, BLACK, name="pullseat")
     gr = GL * [1, 1, -1] + [0, 0, 16]
     ex = v3((-1.6, -.55, -.45))
     anchors = dict(gripR=gr, gripL=GL, gripRdir=GD * [1, 1, -1], gripLdir=GD, cut=H.o, cutRadius=CUTR, cutNormal=H.U,
-                   exhaust=W(2.95, -.77, -5.06), exhaustDir=ex / np.linalg.norm(ex), cord=seat)
+                   exhaust=W(2.95, -.77, -5.06), exhaustDir=ex / np.linalg.norm(ex), cord=seat, cordEnd=end)
     return [(v, dict(ground=False, dirt=.15, density=4, anchors=anchors,
-                     variants={"Spin": ["SpinIdle", "Spin0", "Spin1", "Spin2", "Spin3"], "Cord": ["CordIn", "CordOut"]}))]
+                     variants={"Spin": ["SpinIdle", "Spin0", "Spin1", "Spin2", "Spin3", "SpinWorn"], "Cord": S.CORD}))]

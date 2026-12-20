@@ -20,11 +20,11 @@ namespace OutdoorPower
         public bool Throttle;
 
         int slotNumber = -1, itemId;
-        float idle, wearDue, fuelDue, saveIn, hurtIn, plantDue;
+        float idle, wearDue, saveIn, hurtIn, plantDue;
         BlockPos cutting;
         float progress, needed;
         Stack<BlockPos> tree;
-        bool warnedDull, warnedEmpty;
+        bool warnedDull;
 
         public ToolSession(OutdoorPowerSystem sys, ICoreServerAPI sapi, IServerPlayer player)
         {
@@ -36,13 +36,11 @@ namespace OutdoorPower
         double Now => sapi.World.ElapsedMilliseconds / 1000.0;
         bool Creative => player.WorldData.CurrentGameMode == EnumGameMode.Creative;
 
-        bool HasFuel(ItemPowerTool tool, ItemSlot slot) => Creative || !sys.Config.UseFuel || tool.GetFuel(slot.Itemstack) - fuelDue > 0.0001f;
-
         /// <summary>The engine key: start a stopped engine, stop a running one.</summary>
         public void ToggleEngine()
         {
             if (Engine.Running) Engine.Stop(Now);
-            else if (Held(out ItemPowerTool tool, out ItemSlot slot)) Pull(tool, slot);
+            else if (Held(out _, out _)) Pull();
         }
 
         public void Stop() => Engine.Stop(Now);
@@ -55,13 +53,7 @@ namespace OutdoorPower
                 && player.WorldData.CurrentGameMode is EnumGameMode.Survival or EnumGameMode.Creative && tool != null;
         }
 
-        void Pull(ItemPowerTool tool, ItemSlot slot)
-        {
-            bool fuel = HasFuel(tool, slot);
-            if (!Engine.Pull(Now, fuel, sys.Config.EasyStart || Creative, sapi.World.Rand)) return;
-            if (!fuel && !warnedEmpty) Tell("error-outoffuel");
-            warnedEmpty = !fuel;
-        }
+        void Pull() => Engine.Pull(Now, sys.Config.EasyStart || Creative, sapi.World.Rand);
 
         void Tell(string code) => player.SendIngameError("ope-" + code, Vintagestory.API.Config.Lang.GetL(player.LanguageCode, "outdoorpower:" + code));
 
@@ -84,13 +76,13 @@ namespace OutdoorPower
                 Engine.Stop(Now);
                 slotNumber = number;
                 itemId = slot.Itemstack.Id;
-                fuelDue = wearDue = 0;
-                warnedDull = warnedEmpty = false;
+                wearDue = 0;
+                warnedDull = false;
                 Forget();
             }
 
             if (Engine.Running && entity.IsEyesSubmerged()) Engine.Stop(Now);
-            if (Throttle && Engine.State == EngineState.Off) Pull(tool, slot);
+            if (Throttle && Engine.State == EngineState.Off) Pull();
 
             bool worked = false;
             if (Engine.Running)
@@ -102,7 +94,7 @@ namespace OutdoorPower
             }
             else idle = 0;
 
-            Engine.Tick(dt, Throttle, worked, tool.Spec);
+            Engine.Tick(dt, Throttle, worked);
             Settle(dt, tool, slot);
             Sync(entity);
         }
@@ -113,33 +105,18 @@ namespace OutdoorPower
             if (entity.WatchedAttributes.GetInt(EngineSync.Key) != v) entity.WatchedAttributes.SetInt(EngineSync.Key, v);
         }
 
-        /// <summary>Books fuel and wear. The stack goes to the client about once a second, not every tick.</summary>
+        /// <summary>Books the wear on the stack, about once a second: every change is sent to the client.</summary>
         void Settle(float dt, ItemPowerTool tool, ItemSlot slot)
         {
-            if (Creative) { Engine.TakeBurned(); wearDue = fuelDue = 0; return; }
-            fuelDue += sys.Config.UseFuel ? Engine.TakeBurned() * sys.Config.FuelUse : 0;
-            if (!sys.Config.UseFuel) Engine.TakeBurned();
-            if (Engine.Running && !HasFuel(tool, slot))
-            {
-                Engine.Stop(Now);
-                Tell("error-outoffuel");
-            }
+            if (Creative) { wearDue = 0; return; }
             saveIn -= dt;
-            if (saveIn > 0 && Engine.Running) return;
-            if (fuelDue <= 0 && wearDue < 1) return;
-            saveIn = 1;
-            if (fuelDue > 0)
-            {
-                tool.SetFuel(slot.Itemstack, tool.GetFuel(slot.Itemstack) - fuelDue);
-                fuelDue = 0;
-            }
             int wear = (int)wearDue;
-            if (wear > 0)
-            {
-                wearDue -= wear;
-                tool.DamageItem(sapi.World, player.Entity, slot, wear);
-            }
-            slot.MarkDirty();
+            if (wear < 1) return;
+            // the last bit of a part is booked at once, so that it goes when it goes
+            if (saveIn > 0 && Engine.Running && tool.GetRemainingDurability(slot.Itemstack) > wear) return;
+            saveIn = 1;
+            wearDue -= wear;
+            tool.DamageItem(sapi.World, player.Entity, slot, wear);
         }
 
         void Wear(float amount) => wearDue += amount * sys.Config.Wear;
@@ -159,6 +136,7 @@ namespace OutdoorPower
             bool dull = !Creative && (tool.IsDull(slot.Itemstack) || tool.GetRemainingDurability(slot.Itemstack) <= wearDue);
             if (dull && !warnedDull) { Tell("error-dull-" + spec.Model); warnedDull = true; }
             else if (!dull) warnedDull = false;
+            if (dull) { Forget(); return false; }   // nothing left that could cut
 
             BlockSelection bsel = null;
             EntitySelection esel = null;
@@ -167,8 +145,8 @@ namespace OutdoorPower
                 (pos, block) => block.Id != 0 && !block.ForFluidsLayer, e => e.EntityId != entity.EntityId && e.IsInteractable && e.Alive);
 
             bool hurt = HurtCreature(dt, esel, entity, spec);
-            if (!spec.IsSaw) return CutPlants(dt, tool, slot, entity, eye, bsel, dull) || hurt;
-            return (bsel != null && esel == null && Saw(dt, tool, slot, bsel, dull)) || hurt;
+            if (!spec.IsSaw) return CutPlants(dt, tool, slot, bsel) || hurt;
+            return (bsel != null && esel == null && Saw(dt, tool, slot, bsel)) || hurt;
         }
 
         bool HurtCreature(float dt, EntitySelection esel, EntityPlayer entity, ToolSpec spec)
@@ -195,7 +173,7 @@ namespace OutdoorPower
 
         static bool IsHard(Block b) => b.BlockMaterial is EnumBlockMaterial.Stone or EnumBlockMaterial.Ore or EnumBlockMaterial.Metal or EnumBlockMaterial.Brick or EnumBlockMaterial.Ceramic;
 
-        bool Saw(float dt, ItemPowerTool tool, ItemSlot slot, BlockSelection bsel, bool dull)
+        bool Saw(float dt, ItemPowerTool tool, ItemSlot slot, BlockSelection bsel)
         {
             IBlockAccessor ba = sapi.World.BlockAccessor;
             BlockPos pos = bsel.Position;
@@ -225,7 +203,7 @@ namespace OutdoorPower
                     needed = GameMath.Min(tool.Spec.CutSeconds * (1.2f + 0.35f * resistance), tool.Spec.CutSeconds * 9);
             }
 
-            progress += dt * sys.Config.SawSpeed * (dull ? 0.2f : 1f) * (Creative ? 4 : 1);
+            progress += dt * sys.Config.SawSpeed * (Creative ? 4 : 1);
             if (progress < needed)
             {
                 // the cracks in the block; held short of the end, the block itself breaks here on the server
@@ -267,12 +245,11 @@ namespace OutdoorPower
 
         readonly List<(double dist, BlockPos pos)> swath = new();
 
-        bool CutPlants(float dt, ItemPowerTool tool, ItemSlot slot, EntityPlayer entity, Vec3d eye, BlockSelection bsel, bool dull)
+        bool CutPlants(float dt, ItemPowerTool tool, ItemSlot slot, BlockSelection bsel)
         {
             if (bsel == null) return false;
             IBlockAccessor ba = sapi.World.BlockAccessor;
             if (IsHard(ba.GetBlock(bsel.Position))) Wear(dt * 1.5f);
-            if (dull) return false;
 
             ToolSpec spec = tool.Spec;
             CutClass cls = spec.ToolKind == ToolKind.BrushCutter ? CutClass.Brush : CutClass.Soft;

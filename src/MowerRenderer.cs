@@ -9,6 +9,9 @@ namespace OutdoorPower
     /// <summary>Draws a mower: body, wheels that roll with the ground covered, spinning blade; and its sound and clippings.</summary>
     public class MowerRenderer : EntityRenderer
     {
+        /// <summary>In the operator's own view the bar is that much further ahead, or it would hardly ever be in sight.</summary>
+        const double FpAhead = 0.18;
+
         readonly EntityLawnMower mower;
         readonly OutdoorPowerSystem sys;
         readonly EngineView engine;
@@ -17,7 +20,8 @@ namespace OutdoorPower
         float rF, rR;
 
         readonly Vec3d pos = new(double.NaN, 0, 0), target = new();
-        float yaw, pitch, rollF, rollR, shakeY, debrisIn;
+        float yaw, pitch, rollF, rollR, debrisIn;
+        Vec3f move = new(), turn = new();
         bool inHand;
         double lastX, lastZ;
         readonly float[] model = Mat4f.Create(), wheel = Mat4f.Create(), shadow = Mat4f.Create();
@@ -73,7 +77,9 @@ namespace OutdoorPower
             engine.Update(dt, mower.EngineValue, pos.X, pos.Y + 0.5, pos.Z, sys.ClientConfig.EngineVolume, bladeAtIdle: true);
             engine.Frame.LeverOn = engine.State != EngineState.Off;
             engine.Frame.BagFull = mower.Bag > sys.Config.BagCapacity * 0.35f;
-            shakeY = engine.Frame.Shake * sys.ClientConfig.Vibration * 0.004f * (float)(capi.World.Rand.NextDouble() * 2 - 1);
+            engine.Frame.Shake *= sys.ClientConfig.Vibration;
+            engine.Frame.Kick *= sys.ClientConfig.Vibration;
+            engine.Frame.Shiver(out move, out turn);
             Clippings(dt);
         }
 
@@ -82,6 +88,8 @@ namespace OutdoorPower
             yaw = EntityLawnMower.Follow(yaw, e.Pos.Yaw, dt);
             e.BodyYaw = yaw;   // the operator squares up to the bar instead of only turning the head
             if (!EntityLawnMower.Place(capi.World.BlockAccessor, e.Pos.X, e.Pos.Y, e.Pos.Z, yaw, mower.Pos.Dimension, pos.Y, target, out float p)) return pitch;
+            if (e == capi.World.Player.Entity && capi.World.Player.CameraMode == EnumCameraMode.FirstPerson)
+                target.Add(Math.Sin(yaw) * FpAhead, 0, Math.Cos(yaw) * FpAhead);
             float k = inHand ? 1 : Ease(dt, 10);   // swings into the hands when it is grabbed, then stays there
             pos.X += (target.X - pos.X) * k;
             pos.Z += (target.Z - pos.Z) * k;
@@ -109,7 +117,7 @@ namespace OutdoorPower
             debrisIn -= dt;
             if (debrisIn > 0 || !sys.ClientConfig.Particles || !engine.Running) return;
             debrisIn = 0.06f;
-            if (capi.World.Rand.NextDouble() < 0.3) Debris.Smoke(capi, InWorld(exhaust), Turn(exhaustDir), 0.5f);
+            if (engine.Puff > 0.1f || capi.World.Rand.NextDouble() < 0.3) Debris.Smoke(capi, InWorld(exhaust), Turn(exhaustDir), 0.5f + 2.5f * engine.Puff);
             if (engine.State != EngineState.Cut) return;
             var under = new BlockPos((int)Math.Floor(pos.X), (int)Math.Floor(pos.Y + 0.05), (int)Math.Floor(pos.Z), mower.Pos.Dimension);
             Block grass = capi.World.BlockAccessor.GetBlock(under);
@@ -143,9 +151,10 @@ namespace OutdoorPower
             Vec3d cam = capi.World.Player.Entity.CameraPos;
             float s = EntityLawnMower.Scale * 16;
             Mat4f.Identity(model);
-            Mat4f.Translate(model, model, (float)(pos.X - cam.X), (float)(pos.Y - cam.Y) + shakeY, (float)(pos.Z - cam.Z));
+            Mat4f.Translate(model, model, (float)(pos.X - cam.X), (float)(pos.Y - cam.Y) + move.Y, (float)(pos.Z - cam.Z));
             Mat4f.RotateY(model, model, yaw + GameMath.PIHALF);   // the model's front is -X
-            Mat4f.RotateZ(model, model, -pitch);
+            Mat4f.RotateZ(model, model, -pitch + turn.Z * 0.4f * GameMath.DEG2RAD);
+            Mat4f.RotateX(model, model, turn.X * 0.5f * GameMath.DEG2RAD);
             Mat4f.Scale(model, model, new[] { s, s, s });
             Mat4f.Translate(model, model, -0.5f, 0, -0.5f);
 

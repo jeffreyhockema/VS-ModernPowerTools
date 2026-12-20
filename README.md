@@ -1,7 +1,7 @@
 # Outdoor Power Equipment — a Vintage Story mod (1.22)
 
-A chainsaw, a pole saw, a string trimmer, a brush cutter and a walk-behind lawn mower, each with a starter cord, a fuel
-tank, parts that wear and real engine sounds. Six colours each.
+A chainsaw, a pole saw, a string trimmer, a brush cutter and a walk-behind lawn mower, each with a starter cord, a
+chain, line or blade that wears, and real engine sounds. Six colours each. No fuel needed.
 
 ## In game
 
@@ -19,17 +19,18 @@ tank, parts that wear and real engine sounds. Six colours each.
 |---|---|
 | Start the engine | Hold the left mouse button: pulls the cord until it catches (a cold engine can take three pulls). J starts and stops it too |
 | Full throttle / cut | Hold the left mouse button |
-| Refuel | Hold the right mouse button with a filled jerrycan in your inventory |
-| New chain, line or blade | Sneak + hold the right mouse button with the part in your inventory |
+| New chain, line or blade | Hold the right mouse button with the part in your inventory |
 | Set a tool down | Ctrl + Shift + right-click a block; the hand tools also hang on a tool rack |
-| Set the jerrycan down | Sneak + right-click a block |
 | Mower: set down | Right-click a block with the mower item |
 | Mower: grab the handle, let go | Right-click with an empty hand. Letting go stops the engine |
 | Mower: cutting height / empty the bag / pick up | Empty hand: Ctrl + right-click / Shift + right-click / Shift + right-click once the bag is empty |
-| Mower: refuel, new blade | Right-click it with the jerrycan or the blade |
+| Mower: new blade | Right-click it with the blade |
 
 Keep saws and blades off stone, and the mower off loose stones: it costs a lot of wear. An engine stops when the tool is put
-away, under water, when the tank is empty, and after idling for 45 seconds.
+away, under water, and after idling for 45 seconds.
+
+**Wear.** The durability of a tool is that of its chain, line or blade. At zero it stops cutting (and looks it), but it never
+breaks: fit a new part on the spot and it is as good as new.
 
 **Crafting.** The leather in the recipe (plain leather = red) picks the colour.
 
@@ -48,15 +49,11 @@ C = saw chain, T = trimmer line, B = cutter blade / mower blade
 | Cutter blade | steel plate + chisel + hammer |
 | Mower blade | iron plate + chisel + hammer |
 
-**Fuel.** A jerrycan (3 iron plates, 2 iron nails and strips) holds 10 litres. Put it in the crafting grid with a bucket or jug
-that holds at least 2 litres of any spirit and a container with half a litre of flax or olive oil: 2.5 litres of fuel mix go
-into the can, on top of what is in it.
-
 ## Settings
 
-`ModConfig/outdoorpower.json` on the server: `UseFuel` (false: no fuel needed), `FuelUse`, `Wear`, `SawSpeed`, `EasyStart`,
+`ModConfig/outdoorpower.json` on the server: `Wear`, `SawSpeed`, `EasyStart`,
 `IdleShutoffSeconds`, `CreatureDamage`, `MaxTreeBlocks`, `MowerSlowdown`, `BagCapacity`.
-`ModConfig/outdoorpower-client.json` on each client: `EngineVolume`, `Particles`, `Vibration`, `ShowGauges`.
+`ModConfig/outdoorpower-client.json` on each client: `EngineVolume`, `Particles`, `Vibration`.
 
 The mod has to be on the server and on every client.
 

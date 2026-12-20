@@ -7,7 +7,7 @@ import math
 import numpy as np
 
 from models.sawcommon import *  # noqa: F401,F403
-from models.sawcommon import AC, BK, BOLT, MAG, P1, P2, PAINT, PAINT2, PLASTIC, SOFT, STEEL, WH, W, Loop, art, band, cap, chain, decal, dome, etch, facing, on_facet, guide_bar, hexnut, loft, pick, ribs, screw, settle, small, word
+from models.sawcommon import AC, BK, BOLT, CORD, MAG, P1, P2, PAINT, PAINT2, PLASTIC, SOFT, STEEL, WH, W, Loop, art, band, cap, chain, decal, dome, etch, facing, on_facet, guide_bar, hexnut, loft, pick, ribs, screw, settle, small, word
 from vkit import mats as M
 from vkit.shape import Vehicle, v3
 from vkit.skin import grid, skin
@@ -204,14 +204,15 @@ def cord(v):
         g.beam(c + v3((-.85, .08, 0)), c + v3((.85, -.12, 0)), .5, .44, SOFT, up=d, name="cordgrip")
         g.beam(c + v3((-.5, .24, 0)), c + v3((.5, .10, 0)), .36, .28, M.ACCENT.but(name="cordlogo", density=10, wear=0, paint="primary"), up=d, name="cordgrip")
         g.cyl(c - d * .3, d, .26, .3, SOFT, sides=8, name="cordneck")
-    handle(v.group("CordIn", seat), seat + d * .45)
-    o = v.group("CordOut", seat)
-    far = seat + v3((4.6, 8.2, 1.6))
-    d = (far - seat) / np.linalg.norm(far - seat)
-    rope = M.WHITE.but(name="rope", color=(206, 200, 184), density=12, pattern=lambda c: np.where(((c.P @ d) * 2.6 + c.st[:, 1] * 3) % 1 < .35, .7, 1.05))
-    o.tube(seat - d * .1, far, .1, rope, sides=4, name="rope")
-    handle(o, far + d * .3)
-    return seat + v3((.1, .45, .05))
+    far = v3((4.6, 8.2, 1.6))
+    e = far / np.linalg.norm(far)
+    rope = M.WHITE.but(name="rope", color=(206, 200, 184), density=12, pattern=lambda c: np.where(((c.P @ e) * 2.6 + c.st[:, 1] * 3) % 1 < .35, .7, 1.05))
+    for k, name in enumerate(CORD):
+        g, end = v.group(name, seat), seat + far * k / 3
+        if k:
+            g.tube(seat - e * .1, end, .1, rope, sides=4, name="rope")
+        handle(g, end + d * .4)
+    return seat + v3((.1, .45, .05)), seat + far + d * .4
 
 
 def build():
@@ -228,13 +229,13 @@ def build():
     etch(g, .9, BAR_Y - .28, BAR_Z, th, ".325-72", .07)
     lp = Loop(NOSE, SPROCKET, BAR_Y, BAR_Z, BAR_R + .20)
     p, n = chain(v, [f"Chain{k}" for k in range(4)], lp, 72, visible=lambda c: c[0] < 4.0, pivot=W(0, BAR_Y, -2.75))
-    c0 = cord(v)
+    c0, c1 = cord(v)
     settle(v, "lock", "trigger", "guardarm")
     boxes = sum(len(q.parts) for q in v.groups())
     print(f"chain: pitch {p:.4f} px, {n} boxes a phase; drawn at a time {boxes - 3 * n}")
     opts = dict(density=6, dirt=.15, ground=False,
-                variants={"Chain": [f"Chain{k}" for k in range(4)], "Cord": ["CordIn", "CordOut"]},
+                variants={"Chain": [f"Chain{k}" for k in range(4)], "Cord": CORD},
                 anchors=dict(gripR=W(15.7, 5.85), gripRdir=(-1, .07, 0), gripL=W(5.25, 10.2, .6), gripLdir=(0, 0, -1),
-                             cut=(-2.5, BAR_Y - BAR_R - .4, BAR_Z), exhaust=W(2.1, 4.95, -.2), exhaustDir=(-.96, -.12, -.24), cord=c0,
+                             cut=(-2.5, BAR_Y - BAR_R - .4, BAR_Z), exhaust=W(2.1, 4.95, -.2), exhaustDir=(-.96, -.12, -.24), cord=c0, cordEnd=c1,
                              barTip=(NOSE - BAR_R - .5, BAR_Y, BAR_Z)))
     return [(v, opts)]

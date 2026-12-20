@@ -21,7 +21,6 @@ namespace ShotBot;
 ///   /shot count prefix radius                     counts blocks whose code starts with prefix
 ///   /shot inv prefix                              counts items in the player's inventories
 ///   /shot clear radius                            removes mowers and dropped items
-///   /shot can litres                              gives a jerrycan with that much fuel mix
 /// </summary>
 public class ShotBotServerSystem : ModSystem
 {
@@ -109,39 +108,6 @@ public class ShotBotServerSystem : ModSystem
                 slot.Itemstack = stack; slot.MarkDirty();
                 return "gave " + c.Code;
             }
-            case "can":
-            {
-                // /shot can litres: a jerrycan with that much fuel mix, into the backpack or hotbar
-                var can = (Vintagestory.GameContent.BlockLiquidContainerBase)sapi.World.GetBlock(new AssetLocation("outdoorpower:jerrycan"));
-                var stack = new ItemStack(can);
-                var fuel = new ItemStack(sapi.World.GetItem(new AssetLocation("outdoorpower:fuelmixportion")));
-                can.TryPutLiquid(stack, fuel.Clone().Also(99999), (float)D(w[1]));
-                player.InventoryManager.TryGiveItemstack(stack, true);
-                return "can with " + can.GetCurrentLitres(stack);
-            }
-            case "craft":
-            {
-                // /shot craft have spirit: crafts fuel into a can that holds `have` litres, from a bucket of spirit and a jug of flax oil
-                ItemStack Fill(string block, string liquid, float litres)
-                {
-                    var b = (Vintagestory.GameContent.BlockLiquidContainerBase)sapi.World.GetBlock(new AssetLocation(block));
-                    var st = new ItemStack(b);
-                    if (litres > 0) b.TryPutLiquid(st, new ItemStack(sapi.World.GetItem(new AssetLocation(liquid))).Also(99999), litres);
-                    return st;
-                }
-                var slots = Enumerable.Range(0, 9).Select(_ => (ItemSlot)new DummySlot()).ToArray();
-                slots[0].Itemstack = Fill("game:woodbucket", "game:" + w[2], 5);
-                slots[1].Itemstack = Fill("game:jug-blue-fired", "game:oilportion-flax", 1);
-                slots[2].Itemstack = Fill("outdoorpower:jerrycan", "outdoorpower:fuelmixportion", (float)D(w[1]));
-                var hits = sapi.World.GridRecipes.Where(g => g.Output?.Code?.Path == "jerrycan" && g.Matches(player, sapi.World, slots, 3)).ToList();
-                if (hits.Count == 0) return "no recipe matches";
-                var outSlot = new DummySlot(hits[0].Output.ResolvedItemStack.Clone());
-                outSlot.Itemstack.Collectible.OnCreatedByCrafting(slots, outSlot, hits[0]);
-                float litres = ((Vintagestory.GameContent.BlockLiquidContainerBase)outSlot.Itemstack.Collectible).GetCurrentLitres(outSlot.Itemstack);
-                hits[0].ConsumeInput(player, slots, 3);
-                string Left(ItemSlot sl) => sl.Itemstack == null ? "empty" : sl.Itemstack.Collectible.Code.Path + " " + (sl.Itemstack.Collectible as Vintagestory.GameContent.BlockLiquidContainerBase)?.GetCurrentLitres(sl.Itemstack);
-                return $"{hits.Count} recipe(s), can with {litres} L; left: {string.Join(", ", slots.Take(3).Select(Left))}";
-            }
             case "recipes":
                 return string.Join("; ", sapi.World.GridRecipes.Where(g => g.Output?.Code?.Domain == "outdoorpower").GroupBy(g => g.Output.Code.Path).Select(g => g.Key + " " + g.Count()));
             case "store":
@@ -169,8 +135,8 @@ public class ShotBotServerSystem : ModSystem
                 {
                     var sb = new StringBuilder();
                     foreach (Entity e in sapi.World.GetEntitiesAround(me.Pos.XYZ, 40, 20, e => e.Code.Path.StartsWith("lawnmower")))
-                        sb.Append(string.Format(CultureInfo.InvariantCulture, "{0} at {1:0.00} {2:0.00} {3:0.00} yaw {4:0.00} (me {5:0.00} {6:0.00} {7:0.00}) fuel {8:0.00} blade {9} bag {10} engine {11} pusher {12}; ", e.Code.Path, e.Pos.X, e.Pos.Y, e.Pos.Z, e.Pos.Yaw,
-                            me.Pos.X, me.Pos.Y, me.Pos.Z, e.WatchedAttributes.GetFloat("opeFuel"), e.WatchedAttributes.GetInt("opeBlade"), e.WatchedAttributes.GetInt("opeBag"), e.WatchedAttributes.GetInt("opeEngine") & 7, e.WatchedAttributes.GetLong("opePusher")));
+                        sb.Append(string.Format(CultureInfo.InvariantCulture, "{0} at {1:0.00} {2:0.00} {3:0.00} yaw {4:0.00} (me {5:0.00} {6:0.00} {7:0.00}) blade {8} bag {9} engine {10} pusher {11}; ", e.Code.Path, e.Pos.X, e.Pos.Y, e.Pos.Z, e.Pos.Yaw,
+                            me.Pos.X, me.Pos.Y, me.Pos.Z, e.WatchedAttributes.GetInt("opeBlade"), e.WatchedAttributes.GetInt("opeBag"), e.WatchedAttributes.GetInt("opeEngine") & 7, e.WatchedAttributes.GetLong("opePusher")));
                     return sb.Length == 0 ? "no mower" : sb.ToString();
                 }
                 string color = w.Length > 4 ? w[4] : "red";
@@ -178,7 +144,6 @@ public class ShotBotServerSystem : ModSystem
                 BlockPos g = Ground(at.X + (int)D(w[1]), at.Y - 12, at.Z + (int)D(w[2]));
                 m.Pos.SetPos(g.X + 0.5, g.Y + 1, g.Z + 0.5);
                 m.Pos.Yaw = (float)(D(w[3]) * Math.PI / 180);
-                m.WatchedAttributes.SetFloat("opeFuel", 1);
                 sapi.World.SpawnEntity(m);
                 return "mower at " + g;
             }

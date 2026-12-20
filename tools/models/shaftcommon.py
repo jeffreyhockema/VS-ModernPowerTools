@@ -324,26 +324,31 @@ def recoil(g, W, x0, x1, r, rim, grille, hub, n=12, hubr=.34):
     g.cyl(W(x1 + .2), "x", r * hubr, .5, grille, cap=hub, sides=12, name="starterhub")
 
 
+CORD = ["CordIn", "CordA", "CordB", "CordOut"]        # how far the starter cord is out: 0, 1/3, 2/3, all the way
+
+
 def starter_cord(v, seat, pull, length, scale=1.0):
-    """CordIn / CordOut: the T-handle in its socket, or pulled out along `pull` with the cord behind it. Returns the groups."""
+    """The groups CORD: the T-handle in its socket, then pulled out along `pull` by thirds of length with the cord behind it. Returns where the handle ends up."""
     d = v3(pull) / np.linalg.norm(pull)
     seat = v3(seat)
     side = np.cross(d, (0, 1.0, 0))
     side /= np.linalg.norm(side)
     up = np.cross(side, d)
     rope = M.Mat("rope", (226, 222, 208), grain=.08, edge=.1, density=6, pattern=lambda c: np.where((((c.P - seat) @ d) * 2.6 + c.st[:, 1] * 2) % 1 < .3, .62, 1.06))
-    cin, cout = v.group("CordIn", seat), v.group("CordOut", seat)
-    for g, o in ((cin, 0.0), (cout, length)):
+    for k, name in enumerate(CORD):
+        g, o = v.group(name, seat), length * k / 3
         c = seat + d * o
         s = scale
         g.beam(c - d * .05, c + d * .55 * s, .62 * s, .56 * s, BLACK, up=up, name="pullneck")
         g.beam(c + d * .72 * s - side * 1.15 * s, c + d * .72 * s + side * 1.15 * s, .62 * s, .62 * s, M.RUBBER.but(name="pull", density=7, edge=.2), up=up, name="pull")
         g.beam(c + d * .74 * s - side * 1.28 * s, c + d * .74 * s + side * 1.28 * s, .34 * s, .42 * s, M.RUBBER, up=up, name="pullend")
         g.beam(c + d * .78 * s - side * .5 * s, c + d * .78 * s + side * .5 * s, .60 * s, .48 * s, M.ACCENT.but(density=7, wear=0), up=up, name="pullinlay")
-    n = 3
-    sag = [seat + d * (length * k / n) - np.array([0, 1.0, 0]) * .35 * math.sin(math.pi * k / n) for k in range(n + 1)]
-    bent(cout, sag, .2, rope, name="cord")
-    return cin, cout
+        if not k:
+            continue
+        n = 1 + k // 2
+        sag = [seat + d * (o * i / n) - np.array([0, 1.0, 0]) * .25 * math.sin(math.pi * i / n) for i in range(n + 1)]
+        bent(g, sag, .2, rope, name="cord")
+    return seat + d * (length + .7 * scale)
 
 
 # ------------------------------------------------------------------ shaft and grips

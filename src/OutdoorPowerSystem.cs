@@ -42,7 +42,6 @@ namespace OutdoorPower
             this.api = api;
             api.RegisterItemClass("OpePowerTool", typeof(ItemPowerTool));
             api.RegisterItemClass("OpeLawnMower", typeof(ItemLawnMower));
-            api.RegisterBlockClass("OpeJerrycan", typeof(BlockJerrycan));
             api.RegisterEntity("OpeLawnMower", typeof(EntityLawnMower));
             api.Network.RegisterChannel(ModId)
                 .RegisterMessageType<OpeConfig>()
@@ -115,7 +114,7 @@ namespace OutdoorPower
             return s;
         }
 
-        /// <summary>Refuelling and servicing happen with the engine off.</summary>
+        /// <summary>Servicing happens with the engine off.</summary>
         public void StopEngine(IPlayer player)
         {
             if (sapi != null && sessions.TryGetValue(player.PlayerUID, out ToolSession s)) s.Stop();
@@ -136,23 +135,6 @@ namespace OutdoorPower
         {
             IClientNetworkChannel ch = capi?.Network.GetChannel(ModId);
             if (ch is { Connected: true }) ch.SendPacket(msg);
-        }
-
-        ItemStack fullCan;
-
-        /// <summary>A can of fuel for the interaction help.</summary>
-        public ItemStack FullCan
-        {
-            get
-            {
-                if (fullCan != null) return fullCan;
-                if (api.World.GetBlock(new AssetLocation(ModId, "jerrycan")) is not BlockJerrycan can) return null;
-                Item fuel = api.World.GetItem(new AssetLocation(ModId, "fuelmixportion"));
-                if (fuel == null) return null;
-                fullCan = new ItemStack(can);
-                can.TryPutLiquid(fullCan, new ItemStack(fuel, 100000), can.CapacityLitres);
-                return fullCan;
-            }
         }
 
         public override void Dispose()

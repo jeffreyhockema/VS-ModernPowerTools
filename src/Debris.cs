@@ -14,16 +14,16 @@ namespace OutdoorPower
             return p;
         }
 
-        /// <summary>Wood chips thrown back towards the operator.</summary>
-        public static void Chips(ICoreClientAPI capi, Vec3d at, Vec3f back)
+        /// <summary>Wood chips thrown that way at that speed (blocks a second), size 1 for those that fly past at arm's length.</summary>
+        public static void Chips(ICoreClientAPI capi, Vec3d at, Vec3f way, float speed, float size)
         {
             foreach (int color in new[] { ColorUtil.ToRgba(255, 222, 190, 132), ColorUtil.ToRgba(255, 198, 160, 104) })
             {
-                SimpleParticleProperties p = Make(at, new Vec3f(back.X * 1.8f, 0.5f, back.Z * 1.8f), 0.9f, 1, 2, color, 1.4f, 1f, 0.06f, 0.16f, EnumParticleModel.Cube);
+                SimpleParticleProperties p = Make(at, new Vec3f(way.X * speed, way.Y * speed + 0.4f, way.Z * speed), 0.5f * speed, 1, 2, color, 1.4f, 1f, 0.06f * size, 0.16f * size, EnumParticleModel.Cube);
                 p.ClimateColorMap = null;
                 capi.World.SpawnParticles(p);
             }
-            SimpleParticleProperties dust = Make(at, new Vec3f(back.X * 0.6f, 0.1f, back.Z * 0.6f), 0.4f, 0.4f, 0.6f, ColorUtil.ToRgba(90, 226, 202, 158), 1.1f, 0.05f, 0.25f, 0.5f, EnumParticleModel.Quad);
+            SimpleParticleProperties dust = Make(at, new Vec3f(way.X * speed * 0.3f, 0.1f, way.Z * speed * 0.3f), 0.4f, 0.4f, 0.6f, ColorUtil.ToRgba(90, 226, 202, 158), 1.1f, 0.05f, 0.25f * size, 0.5f * size, EnumParticleModel.Quad);
             dust.OpacityEvolve = new EvolvingNatFloat(EnumTransformFunction.LINEAR, -90);
             dust.SelfPropelled = true;
             capi.World.SpawnParticles(dust);
