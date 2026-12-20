@@ -1,4 +1,4 @@
-"""Builds every sound of the Outdoor Power Equipment mod from real CC0 recordings (see CREDITS-SOUNDS.md).
+"""Builds every sound of the Modern Power Tools mod from real CC0 recordings (see CREDITS-SOUNDS.md).
 
     python tools/sound/build_sounds.py            # download (cached in the git-ignored src/) and build everything
     python tools/sound/build_sounds.py chainsaw   # only some tools (the common sounds are always rebuilt)

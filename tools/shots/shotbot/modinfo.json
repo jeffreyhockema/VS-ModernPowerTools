@@ -1,7 +1,7 @@
 {
   "type": "code",
   "modid": "shotbot",
-  "name": "ShotBot (screenshot driver, Outdoor Power Equipment fork)",
+  "name": "ShotBot (screenshot driver, Modern Power Tools fork)",
   "authors": ["eXception386"],
   "description": "Drives the client from a command file to take screenshots. Client: the command file driver; server: /shot staging commands.",
   "version": "0.1.0",

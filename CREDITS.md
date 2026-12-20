@@ -1,4 +1,4 @@
-# Outdoor Power Equipment: credits and third-party notices
+# Modern Power Tools: credits and third-party notices
 
 By eXception386. The code is licensed under the GNU GPL v3.0 (`LICENSE`), the content under Creative Commons
 Attribution-ShareAlike 4.0 (`LICENSE-CONTENT`). The third-party work below keeps its own licence.

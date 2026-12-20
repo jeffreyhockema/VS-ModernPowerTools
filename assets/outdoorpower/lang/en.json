@@ -1,5 +1,5 @@
 {
-	"tabname-outdoorpower": "Outdoor Power Equipment",
+	"tabname-outdoorpower": "Modern Power Tools",
 	"item-chainsaw-red": "Chainsaw (Red)",
 	"item-chainsaw-blue": "Chainsaw (Blue)",
 	"item-chainsaw-green": "Chainsaw (Green)",
@@ -54,7 +54,7 @@
 	"error-bagfull": "The grass bag is full. Clippings now stay on the lawn.",
 	"error-claimed": "This land is claimed.",
 	"error-nospace": "No room for the mower here.",
-	"craftinginfo-outdoorpower-title": "Outdoor power equipment",
+	"craftinginfo-outdoorpower-title": "Modern Power Tools",
 	"craftinginfo-outdoorpower-text": "Five engine-driven tools make short work of trees, brush and lawns: the <a href=\"handbook://item-outdoorpower:chainsaw-red\">chainsaw</a>, the <a href=\"handbook://item-outdoorpower:polesaw-red\">pole saw</a>, the <a href=\"handbook://item-outdoorpower:trimmer-red\">string trimmer</a>, the <a href=\"handbook://item-outdoorpower:brushcutter-red\">brush cutter</a> and the <a href=\"handbook://item-outdoorpower:lawnmower-red\">lawn mower</a>. The trimmer and the mower are made of iron, the others need steel. The leather in the recipe picks the colour.\n\n<strong>Use</strong>\nHold the left mouse button. The first time that pulls the starter cord (a cold engine can take two pulls), then it is the throttle: point the tool at what should be cut. The engine stops by itself when you pause for a while, put the tool away or dive.\n\n<strong>Repair</strong>\nThe tools wear like any other and break when their durability runs out. Put the damaged tool into the crafting grid together with steel plates (iron plates for the trimmer and the mower) to repair it. A stack of plates is used up only as far as needed. Cutting into stone wears a tool out fast.\n\n<strong>Storage</strong>\nSneak + right click leans a trimmer, brush cutter or pole saw against a wall two blocks high, and lays a chainsaw on the ground. All four hang on a tool rack too.\n\n<strong>The mower</strong>\nRight click it with an empty hand to take the handle, hold the left mouse button to start the engine, and walk. Right click lets go and stops the engine. Sneak + right click empties the bag, or picks the mower up once the bag is empty. Loose stones are bad for it.",
 	"error-hands": "You need an empty hand for that."
 }

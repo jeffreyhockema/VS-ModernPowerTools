@@ -1,4 +1,4 @@
-# Outdoor Power Equipment — a Vintage Story mod (1.22)
+# Modern Power Tools — a Vintage Story mod (1.22)
 
 A chainsaw, a pole saw, a string trimmer, a brush cutter and a walk-behind lawn mower, each with a starter cord and
 real engine sounds. Six colours each. No fuel needed.

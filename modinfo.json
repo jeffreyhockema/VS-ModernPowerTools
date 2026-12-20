@@ -1,9 +1,9 @@
 {
 	"type": "code",
 	"modid": "outdoorpower",
-	"name": "Outdoor Power Equipment",
+	"name": "Modern Power Tools",
 	"authors": ["eXception386"],
-	"version": "0.100.0-pre.3",
+	"version": "0.100.0-pre.4",
 	"description": "Petrol-powered tools for land clearing and yard work: a chainsaw that fells whole trees, a string trimmer, a brush cutter, a pole saw that reaches high branches, and a walk-behind lawn mower with a grass bag. Pull-start engines, grid repair, six colours.",
 	"side": "Universal",
 	"requiredOnClient": true,
