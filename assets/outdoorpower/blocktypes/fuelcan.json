@@ -1,0 +1,179 @@
+{
+	"code": "fuelcan",
+	"class": "OpeFuelCan",
+	"shape": {
+		"base": "outdoorpower:item/fuelcan"
+	},
+	"textures": {
+		"base": {
+			"base": "outdoorpower:item/fuelcan-base"
+		}
+	},
+	"behaviors": [
+		{
+			"name": "GroundStorable",
+			"properties": {
+				"layout": "Quadrants",
+				"collisionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0,
+					"x2": 1,
+					"y2": 0.25,
+					"z2": 1
+				}
+			}
+		},
+		{
+			"name": "Unplaceable"
+		},
+		{
+			"name": "RightClickPickup"
+		}
+	],
+	"attributes": {
+		"liquidContainerProps": {
+			"capacityLitres": 5,
+			"transferSizeLitres": 0.5,
+			"emptyShapeLoc": "outdoorpower:shapes/item/fuelcan",
+			"opaqueContentShapeLoc": "game:shapes/block/basic/nothing",
+			"liquidContentShapeLoc": "game:shapes/block/basic/nothing",
+			"liquidMaxYTranslate": 0
+		},
+		"groundStorageTransform": {
+			"translation": {
+				"x": 0,
+				"y": 0.002,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.6
+		},
+		"handbook": {
+			"groupBy": [
+				"fuelcan"
+			]
+		}
+	},
+	"creativeinventoryStacks": [
+		{
+			"tabs": [
+				"general",
+				"items",
+				"outdoorpower"
+			],
+			"stacks": [
+				{
+					"type": "block",
+					"code": "outdoorpower:fuelcan"
+				},
+				{
+					"type": "block",
+					"code": "outdoorpower:fuelcan",
+					"attributes": {
+						"ucontents": [
+							{
+								"type": "item",
+								"code": "outdoorpower:petrolportion",
+								"makefull": true
+							}
+						]
+					}
+				}
+			]
+		}
+	],
+	"blockmaterial": "Other",
+	"replaceable": 900,
+	"resistance": 1,
+	"lightAbsorption": 0,
+	"maxStackSize": 1,
+	"liquidSelectable": 1,
+	"collisionbox": {
+		"x1": 0.3,
+		"y1": 0,
+		"z1": 0.3,
+		"x2": 0.7,
+		"y2": 0.395,
+		"z2": 0.7
+	},
+	"selectionbox": {
+		"x1": 0.3,
+		"y1": 0,
+		"z1": 0.3,
+		"x2": 0.7,
+		"y2": 0.395,
+		"z2": 0.7
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.859,
+			"y": -0.859,
+			"z": -0.833
+		},
+		"rotation": {
+			"x": -1.218,
+			"y": 178.058,
+			"z": 44.997
+		},
+		"origin": {
+			"x": 0.516,
+			"y": 0.516,
+			"z": 0.5
+		},
+		"scale": 0.6
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 2.25,
+			"y": -1.907,
+			"z": 0
+		},
+		"rotation": {
+			"x": -162,
+			"y": 35,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.485,
+			"y": 0.325,
+			"z": 0.5
+		},
+		"scaleXyz": {
+			"x": 2.378,
+			"y": -2.378,
+			"z": 2.378
+		}
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.485,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.4
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"sideopaque": {
+		"all": false
+	},
+	"emitsideao": {
+		"all": false
+	}
+}

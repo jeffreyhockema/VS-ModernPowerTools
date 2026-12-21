@@ -7,7 +7,7 @@ namespace OutdoorPower
 {
     /// <summary>
     /// The hand-held machines, except for the angle grinder (<see cref="ItemAngleGrinder"/>). The item holds the poses, its picture in the
-    /// hand and the repair. The engine and the cutting run on the server in <see cref="ToolSession"/>.
+    /// hand and the fuel. The engine and the cutting run on the server in <see cref="ToolSession"/>.
     /// </summary>
     public class ItemPowerTool : Item, IPowerTool, IHeldHandAnimOverrider
     {
@@ -28,18 +28,41 @@ namespace OutdoorPower
             base.OnUnloaded(api);
         }
 
-        // ---- repair in the crafting grid
+        // ---- fuel and battery packs in the crafting grid
 
         public override bool MatchesForCrafting(ItemStack inputStack, IRecipeBase recipe, IRecipeIngredient ingredient) =>
-            GridRepair.Wanted(inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
+            Fuel.Wanted(inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
 
         public override void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
         {
-            if (!GridRepair.Apply(allInputSlots, outputSlot, byRecipe, Spec.RepairShare)) base.OnCreatedByCrafting(allInputSlots, outputSlot, byRecipe);
+            if (Fuel.Apply(api, allInputSlots, outputSlot, byRecipe)) return;
+            base.OnCreatedByCrafting(allInputSlots, outputSlot, byRecipe);
+            // a new cordless tool comes without a pack
+            if (Spec.Electric && outputSlot.Itemstack is { } made) made.Attributes.RemoveAttribute(Fuel.PackAttr);
         }
 
         public override bool ConsumeCraftingIngredients(ItemSlot[] slots, ItemSlot outputSlot, IRecipeBase matchingRecipe) =>
-            GridRepair.Consume(slots, matchingRecipe, Spec.RepairShare) || base.ConsumeCraftingIngredients(slots, outputSlot, matchingRecipe);
+            Fuel.Consume(api, slots, matchingRecipe) || base.ConsumeCraftingIngredients(slots, outputSlot, matchingRecipe);
+
+        // ---- fuel or charge in the durability (Fuel.cs): never worn, never broken
+
+        public override int GetMaxDurability(ItemStack itemstack) => Spec.Electric ? Fuel.MaxFor(api, itemstack, base.GetMaxDurability(itemstack)) : base.GetMaxDurability(itemstack);
+
+        public override int GetRemainingDurability(ItemStack itemstack) =>
+            Spec.Electric && Fuel.PackIn(api, itemstack) == null ? 0 : System.Math.Min(base.GetRemainingDurability(itemstack), GetMaxDurability(itemstack));
+
+        public override void DamageItem(IWorldAccessor world, Entity byEntity, ItemSlot itemSlot, int amount = 1, bool destroyOnZeroDurability = true)
+        {
+            if (itemSlot.Itemstack is not { } s) return;
+            SetDurability(s, System.Math.Max(0, GetRemainingDurability(s) - amount));
+            itemSlot.MarkDirty();
+        }
+
+        public override void GetHeldItemInfo(ItemSlot inSlot, System.Text.StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
+        {
+            base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
+            Fuel.Describe(api, inSlot.Itemstack, dsc);
+        }
 
         // ---- poses
 

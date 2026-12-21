@@ -1,0 +1,90 @@
+[
+	{
+		"op": "add",
+		"path": "/selling/list/-",
+		"value": {
+			"code": "outdoorpower:fuelcan",
+			"type": "block",
+			"stacksize": 1,
+			"attributes": {
+				"opeFill": 5
+			},
+			"stock": {
+				"avg": 3,
+				"var": 1
+			},
+			"price": {
+				"avg": 8,
+				"var": 2.0
+			}
+		},
+		"file": "game:config/tradelists/trader-survivalgoods.json",
+		"side": "Server"
+	},
+	{
+		"op": "add",
+		"path": "/selling/list/-",
+		"value": {
+			"code": "outdoorpower:jerrycan",
+			"type": "block",
+			"stacksize": 1,
+			"attributes": {
+				"opeFill": 20
+			},
+			"stock": {
+				"avg": 1,
+				"var": 1
+			},
+			"price": {
+				"avg": 26,
+				"var": 6.5
+			}
+		},
+		"file": "game:config/tradelists/trader-survivalgoods.json",
+		"side": "Server"
+	},
+	{
+		"op": "add",
+		"path": "/selling/list/-",
+		"value": {
+			"code": "outdoorpower:fuelcan",
+			"type": "block",
+			"stacksize": 1,
+			"attributes": {
+				"opeFill": 5
+			},
+			"stock": {
+				"avg": 2,
+				"var": 1
+			},
+			"price": {
+				"avg": 9,
+				"var": 2.25
+			}
+		},
+		"file": "game:config/tradelists/trader-commodities.json",
+		"side": "Server"
+	},
+	{
+		"op": "add",
+		"path": "/selling/list/-",
+		"value": {
+			"code": "outdoorpower:jerrycan",
+			"type": "block",
+			"stacksize": 1,
+			"attributes": {
+				"opeFill": 20
+			},
+			"stock": {
+				"avg": 1,
+				"var": 1
+			},
+			"price": {
+				"avg": 24,
+				"var": 6.0
+			}
+		},
+		"file": "game:config/tradelists/trader-treasurehunter.json",
+		"side": "Server"
+	}
+]

@@ -70,18 +70,35 @@ namespace OutdoorPower
                 repeats = false;
                 return;
             }
-            if ((biteIn -= dt) > 0 || !Bite(player, player.CurrentBlockSelection, true)) return;
+            if ((biteIn -= dt) > 0 || Fuel.Empty(api, player.InventoryManager.ActiveHotbarSlot?.Itemstack, player) || !Bite(player, player.CurrentBlockSelection, true)) return;
             biteIn = repeats ? NextBite : FirstBite;
             repeats = true;
         }
 
-        /// <summary>The game books wear by itself for every third voxel: the server's setting applies to that too.</summary>
+        /// <summary>Charge one voxel (or one use as a chisel in the grid) takes.</summary>
+        const float VoxelCharge = 0.5f;
+
+        /// <summary>The game books a point for voxels and grid work by itself: that is charge here, never wear (Fuel.cs).</summary>
         public override void DamageItem(IWorldAccessor world, Entity byEntity, ItemSlot itemSlot, int amount = 1, bool destroyOnZeroDurability = true)
         {
-            float worn = amount * OutdoorPowerSystem.Of(api).Config.Wear;
-            int whole = (int)worn;
-            if (world.Rand.NextDouble() < worn - whole) whole++;
-            if (whole > 0) base.DamageItem(world, byEntity, itemSlot, whole, destroyOnZeroDurability);
+            if (itemSlot.Itemstack is not { } s || (byEntity as EntityPlayer)?.Player?.WorldData.CurrentGameMode == EnumGameMode.Creative) return;
+            float used = amount * VoxelCharge * OutdoorPowerSystem.Of(api).Config.FuelUse;
+            int whole = (int)used;
+            if (world.Rand.NextDouble() < used - whole) whole++;
+            if (whole <= 0) return;
+            SetDurability(s, System.Math.Max(0, GetRemainingDurability(s) - whole));
+            itemSlot.MarkDirty();
+        }
+
+        public override int GetMaxDurability(ItemStack itemstack) => Fuel.MaxFor(api, itemstack, base.GetMaxDurability(itemstack));
+
+        public override int GetRemainingDurability(ItemStack itemstack) =>
+            Fuel.PackIn(api, itemstack) == null ? 0 : System.Math.Min(base.GetRemainingDurability(itemstack), GetMaxDurability(itemstack));
+
+        public override void GetHeldItemInfo(ItemSlot inSlot, System.Text.StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
+        {
+            base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
+            Fuel.Describe(api, inSlot.Itemstack, dsc);
         }
 
         // ---- mouse
@@ -107,18 +124,20 @@ namespace OutdoorPower
             if (byEntity is EntityPlayer { Player: { } player } && Bite(player, blockSel, false)) handling = EnumHandHandling.PreventDefaultAction;
         }
 
-        // ---- repair in the crafting grid
+        // ---- battery packs in the crafting grid (Fuel.cs)
 
         public override bool MatchesForCrafting(ItemStack inputStack, IRecipeBase recipe, IRecipeIngredient ingredient) =>
-            GridRepair.Wanted(inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
+            Fuel.Wanted(inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
 
         public override void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
         {
-            if (!GridRepair.Apply(allInputSlots, outputSlot, byRecipe, Spec.RepairShare)) base.OnCreatedByCrafting(allInputSlots, outputSlot, byRecipe);
+            if (Fuel.Apply(api, allInputSlots, outputSlot, byRecipe)) return;
+            base.OnCreatedByCrafting(allInputSlots, outputSlot, byRecipe);
+            outputSlot.Itemstack?.Attributes.RemoveAttribute(Fuel.PackAttr);
         }
 
         public override bool ConsumeCraftingIngredients(ItemSlot[] slots, ItemSlot outputSlot, IRecipeBase matchingRecipe) =>
-            GridRepair.Consume(slots, matchingRecipe, Spec.RepairShare) || base.ConsumeCraftingIngredients(slots, outputSlot, matchingRecipe);
+            Fuel.Consume(api, slots, matchingRecipe) || base.ConsumeCraftingIngredients(slots, outputSlot, matchingRecipe);
 
         // ---- poses, picture, text
 

@@ -2,6 +2,8 @@
 
     python tools/sound/build_sounds.py            # download (cached in the git-ignored src/) and build everything
     python tools/sound/build_sounds.py chainsaw   # only some tools ("common": the common sounds and mower/clang)
+    python tools/sound/build_sounds.py generatorsmall generatorlarge power   # the generators; "power": the common
+                                                  # sounds of fuel, chargers and lights (charger-on, click, buzz, pour)
 
 Needs numpy, scipy, soundfile, ffmpeg (libvorbis) and curl. Writes mono 44.1 kHz Ogg Vorbis (q5) to
 assets/outdoorpower/sounds/<tool>/ and sounds/common/, a report to src/report.json, and prints the measurements.
@@ -180,7 +182,10 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 SOURCES = [
     ("fkurz", 169127), ("lonemonk", 185579), ("gthall", 222809), ("ivolipa", 345992), ("ivolipa", 345995), ("BeeProductive", 384925), ("Jedo", 396463), ("straget", 404340), ("straget", 408203), ("forfie", 413550), ("cgoulao", 426416), ("KieranKeegan", 431478), ("Stefan021", 431741), ("caquet", 432222), ("kyles", 453259), ("AugustSandberg", 508846), ("TheSupremeMuffinPooter", 525268), ("guyburns", 558414), ("Pagey1969", 566048), ("prpl.jlyfsh", 625642), ("prpl.jlyfsh", 625643), ("hardwareshaba", 651715), ("LiezelDippenaar", 707540), ("Mihacappy", 861293),
     # jackhammer, cutoffsaw, grinder, circularsaw, recipsaw
-    ("AchimEngels", 168847), ("rodrigocswm", 584862), ("CLaforet", 434660), ("kyles", 637387), ("itinerantmonk108", 696455), ("Stefan021", 431740), ("Mihacappy", 807194), ("domiscz", 461728), ("Beethovenboy", 339147), ("LiezelDippenaar", 707512), ("LiezelDippenaar", 707513), ("Mystikuum", 400869), ("Fwughox_Official", 746813), ("vladik6344", 885533)]
+    ("AchimEngels", 168847), ("rodrigocswm", 584862), ("CLaforet", 434660), ("kyles", 637387), ("itinerantmonk108", 696455), ("Stefan021", 431740), ("Mihacappy", 807194), ("domiscz", 461728), ("Beethovenboy", 339147), ("LiezelDippenaar", 707512), ("LiezelDippenaar", 707513), ("Mystikuum", 400869), ("Fwughox_Official", 746813), ("vladik6344", 885533),
+    # generators; charger, torch, bulb and fuel can
+    ("Skybonator", 709272), ("sketchy.dog", 680117), ("jameswrowles", 516759), ("Yin_Yang_Jake007", 406110),
+    ("raygrote", 189983), ("shaunhillyard", 830459), ("Nox_Sound", 553075), ("gecop", 522118)]
 
 def _get(url):  # curl uses the OS certificate store (python's bundled one rejects freesound's chain on some machines)
     return subprocess.run(["curl", "-sSL", "--fail", "-A", UA, url], capture_output=True, check=True, timeout=180).stdout
@@ -306,6 +311,25 @@ STOPS = {
  "recipsaw":    dict(pieces=[(746813, 102.9, 103.85)], hp=150),
 }
 
+# generators: a run loop with its start and stop, at a level of their own (the inverter is the quiet one)
+#   start: pieces as above; the last one's tail is set to the run level, the others to lead_db (default -20)
+GEN_DB = {"generatorsmall": -21.0, "generatorlarge": -15.0}
+GENERATORS = {
+ # a Honda generator that idles slowly and then speeds up (an inverter's eco throttle): its fast, loaded part
+ "generatorsmall": dict(
+  run=  dict(src=709272, t0=26.0, t1=33.2, ratio=1.0, L=6.0, flatten=True),
+  start=dict(pieces=[(709272, 1.25, 3.30), (709272, 25.6, 26.3)]),
+  # its recording has no shut-down: another petrol generator's, from the same speed (31 firings a second), equalised
+  # to the spectrum of the run (that recording is thin, with little below 300 Hz)
+  stop= dict(pieces=[(680117, 25.85, 27.95)], match=((680117, 5.0, 25.0), (709272, 26.0, 33.2)))),
+ # a small (5 kVA) diesel set under load, run a little faster; for a little alternator whine, the 1.2-1.4 kHz band of
+ # another generator of the same speed laid under it. Starter, catch and run-down are the diesel's own
+ "generatorlarge": dict(
+  run=  dict(src=516759, t0=80.0, t1=86.5, ratio=1.1, L=5.0, mix=dict(src=406110, t0=0.2, t1=6.8, bp=(1180, 1400), gain_db=-14.0)),
+  start=dict(pieces=[(516759, 0.95, 2.30), (516759, 2.30, 4.9)], ratio=1.1, lead_db=-25.0),
+  stop= dict(pieces=[(516759, 172.15, 174.7)], ratio=1.1)),
+}
+
 # ---- Build ----
 
 def psola_slow(x, f_src, f_out):
@@ -367,6 +391,16 @@ def time_squeeze(x, dur):
         y[o:o+2*h] += x[a:a+2*h]*w; ws[o:o+2*h] += w; prev = a
     return (y/np.maximum(ws, 0.5))[:out]
 
+def eq_match(x, own, ref, maxdb=18.0):
+    """Equalises x (cut from the recording piece own = (src, t0, t1)) so that own's long-term spectrum, smoothed to
+    third octaves, takes the shape of ref's; gains within +-maxdb, level left to the caller."""
+    def ltas(p):
+        f, s = signal.welch(hp(load(*p)), SR, nperseg=8192)
+        return f, np.array([s[(f >= c*2**-(1/6)) & (f <= c*2**(1/6))].mean() if c > 0 else s[0] for c in f])
+    f, so = ltas(own); _, sr_ = ltas(ref); g = 10*np.log10(sr_/so)
+    g = np.clip(g - np.median(g[(f > 300) & (f < 3000)]), -maxdb, maxdb)
+    return np.fft.irfft(np.fft.rfft(x)*10**(np.interp(np.fft.rfftfreq(len(x), 1/SR), f, g)/20), len(x))
+
 def treble_shelf(x, fc, gain_db):
     lo = lowpass(x, fc, 1); return lo + (x-lo)*10**(gain_db/20)
 
@@ -374,7 +408,8 @@ def prep(spec):
     x = load(spec["src"], spec["t0"], spec["t1"])
     if "mix" in spec:
         m = spec["mix"]; y = load(m["src"], m["t0"], m["t1"])[:len(x)]
-        y = np.pad(y, (0, len(x)-len(y)), mode='wrap'); y = signal.sosfiltfilt(signal.butter(4, m["hp"], 'hp', fs=SR, output='sos'), y)
+        y = np.pad(y, (0, len(x)-len(y)), mode='wrap')
+        y = bandpass(y, *m["bp"]) if "bp" in m else signal.sosfiltfilt(signal.butter(4, m["hp"], 'hp', fs=SR, output='sos'), y)  # bp = (lo, hi) Hz
         x = x/np.sqrt(np.mean(x**2)) + y/np.sqrt(np.mean(y**2))*10**(m["gain_db"]/20)
     if spec.get("ratio", 1) != 1: x = resample_ratio(x, spec["ratio"])
     x = hp(x, spec.get("hp", 35.0))
@@ -421,7 +456,7 @@ def oneshot(spec, kind, ref_idle=IDLE_DB):
     parts = [hp(load(*p)) for p in spec["pieces"]]
     if kind == "start":
         for k, p in enumerate(parts):
-            parts[k] = p*10**((ref_idle - rms_db(p[-int(.3*SR):]))/20) if k == len(parts)-1 else p*10**((-20 - rms_db(p))/20)
+            parts[k] = p*10**((ref_idle - rms_db(p[-int(.3*SR):]))/20) if k == len(parts)-1 else p*10**((spec.get("lead_db", -20) - rms_db(p))/20)
         if len(parts) == 2 and spec["pieces"][0][0] == spec["pieces"][1][0]:  # same recording: keep a short natural gap
             pass
     else:
@@ -485,6 +520,42 @@ def common():
     rep["mower/clang"] = dict(dur=len(y)/SR, rms=float(rms_db(y)), peak=float(peak_db(y)), src="432222 0-1.7 x0.8 + 558414 0.4-1.2")
     return rep
 
+def power():
+    """The common sounds of fuel, chargers and lights; a group of its own so that common/ above is left as it is."""
+    rep = {}; out = OUT/"common"
+    # charger-on: a button click and the piezo chirp that answers it (a window air conditioner's)
+    y = fade(hp(load(189983, 0.0, 0.42), 150), 0.003, 0.06); y = y*10**((-9-peak_db(y))/20); encode_ogg(y, out/"charger-on.ogg")
+    rep["common/charger-on"] = dict(dur=len(y)/SR, rms=float(rms_db(y)), peak=float(peak_db(y)), src="189983 0-0.42")
+    # click: a torch's tail switch, pressed and let go
+    y = fade(hp(load(830459, 0.0, 0.26), 120), 0.002, 0.04); y = y*10**((-6-peak_db(y))/20); encode_ogg(y, out/"click.ogg")
+    rep["common/click"] = dict(dur=len(y)/SR, rms=float(rms_db(y)), peak=float(peak_db(y)), src="830459 0-0.26")
+    # buzz: the mains hum of a bulb (100 Hz and its harmonics), looped and kept very quiet
+    spec = dict(src=553075, t0=2.0, t1=6.0, ratio=1.0, L=2.0, hp=60); loop, info = build_loop(spec, -32.0)
+    encode_ogg(loop, out/"buzz.ogg"); s = stats(loop, 40, 220); s.update(info); s["ver"] = verify(out/"buzz.ogg", loop); s["src"] = "553075 2.0-6.0"
+    rep["common/buzz"] = s
+    # pour: fuel running through a funnel into a can, from the steadiest stretch of the recording
+    x = load(522118); t = window_pick(x[int(8*SR):int(165*SR)], 1.5) + 8
+    y = fade(hp(x[int(t*SR):int((t+1.5)*SR)], 60), 0.08, 0.3); y = to_rms(y, -20); encode_ogg(y, out/"pour.ogg")
+    rep["common/pour"] = dict(dur=len(y)/SR, rms=float(rms_db(y)), peak=float(peak_db(y)), src=f"522118 {t:.2f}-{t+1.5:.2f}")
+    return rep
+
+def build_generator(gen):
+    rep = {}; out = OUT/gen; g = GENERATORS[gen]; tgt = GEN_DB[gen]
+    loop, info = build_loop(g["run"], tgt); p = out/"run.ogg"; encode_ogg(loop, p)
+    s = stats(loop, 15, 60); s.update(info); s["ver"] = verify(p, loop); q = g["run"]
+    s["src"] = f"{q['src']} {q['t0']}-{q['t1']} x{q.get('ratio', 1)}" + (f" + {q['mix']['src']} bp{q['mix'].get('bp', q['mix'].get('hp'))} {q['mix']['gain_db']:+.0f}dB" if "mix" in q else "")
+    rep[f"{gen}/run"] = s
+    y = oneshot(g["start"], "start", ref_idle=tgt); y = fade(y, 0.004, 0.02); y = soft_limit(y*min(1, 10**((-1.5-peak_db(y))/20)))
+    encode_ogg(y, out/"start.ogg")
+    rep[f"{gen}/start"] = dict(dur=len(y)/SR, rms=float(rms_db(y)), peak=float(peak_db(y)), tail_rms=float(rms_db(y[-int(.3*SR):])), src=str(g["start"]))
+    y = oneshot(g["stop"], "stop")
+    if "match" in g["stop"]: y = eq_match(y, *g["stop"]["match"])
+    y = fade(y, 0.004, 0.5); y = y*10**((tgt - rms_db(y[:int(.25*SR)]))/20); pk = peak_db(y)
+    if pk > -1: y = y*10**((-1.5-pk)/20)
+    encode_ogg(y, out/"stop.ogg")
+    rep[f"{gen}/stop"] = dict(dur=len(y)/SR, rms=float(rms_db(y)), peak=float(peak_db(y)), src=str(g["stop"]))
+    return rep
+
 def build_tool(tool):
     rep = {}; out = OUT/tool
     lo_hi = {"idle": (30, 120), "rev": (80, 320), "cut": (60, 320)} if tool not in ("mower", "jackhammer") else {k: (8, 60) for k in ("idle", "rev", "cut")}
@@ -504,9 +575,10 @@ def build_tool(tool):
 
 if __name__ == "__main__":
     download_sources()
-    tools = sys.argv[1:] or [*LOOPS, "common"]
+    tools = sys.argv[1:] or [*LOOPS, *GENERATORS, "common", "power"]
     with cf.ProcessPoolExecutor(4) as ex:
-        fut = [ex.submit(common) if t == "common" else ex.submit(build_tool, t) for t in tools]; res = [f.result() for f in fut]
+        fut = [ex.submit(common) if t == "common" else ex.submit(power) if t == "power" else ex.submit(build_generator, t) if t in GENERATORS
+               else ex.submit(build_tool, t) for t in tools]; res = [f.result() for f in fut]
     rep = {}; [rep.update(r) for r in res]
     rp = HERE/"src"/"report.json"; old = json.loads(rp.read_text()) if rp.exists() else {}
     rp.write_text(json.dumps({**old, **rep}, indent=1, default=float))

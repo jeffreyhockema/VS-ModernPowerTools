@@ -1,0 +1,31 @@
+{
+ "variants": {
+  "Pack": [
+   "PackNone",
+   "PackSmall",
+   "PackLarge"
+  ],
+  "Status": [
+   "StatusOff",
+   "StatusCharging",
+   "StatusFull"
+  ]
+ },
+ "anchors": {
+  "pack": [
+   8.575,
+   1.725,
+   8.0
+  ],
+  "lights": [
+   6.575,
+   1.415,
+   7.6
+  ],
+  "cord": [
+   11.774999999999999,
+   0.15,
+   10.3
+  ]
+ }
+}

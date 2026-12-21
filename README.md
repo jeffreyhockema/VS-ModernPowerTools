@@ -1,7 +1,7 @@
 # Modern Power Tools — a Vintage Story mod (1.22)
 
 Ten power tools for land, rock and wood: petrol ones with a starter cord, and battery ones that are always ready. Six colours
-each. No fuel or charging needed.
+each. The tools run on petrol or battery packs; generators charge the packs and power bulbs and work lights.
 
 ## In game
 
@@ -34,16 +34,23 @@ each. No fuel or charging needed.
 
 A petrol engine stops by itself after idling for 12 seconds, under water, and when the tool is put away.
 
-**Wear and repair.** The tools wear like any other, and break when their durability runs out. Stone costs a saw or blade a lot of
-wear, loose stones do the same to the mower. To repair a tool put it into the crafting grid together with plates; a stack of them is
-used up only as far as needed.
+**Fuel and batteries.** The tools never wear out: their bar is the fuel in the tank or the charge of the pack. An empty tool stays
+whole but will not run. In creative mode, and with `FuelUse` at 0, no fuel is used.
 
-| | Repaired with | One plate restores |
-|---|---|---|
-| Chainsaw, jackhammer, cut-off saw | steel plate | 34% |
-| Pole saw, brush cutter | steel plate | 50% |
-| Trimmer, angle grinder, circular saw, reciprocating saw | iron plate | 50% |
-| Lawn mower | iron plate | 34% |
+| | How |
+|---|---|
+| Fill a petrol tool | Tool + fuel can (5 L) or jerrycan (20 L) in the crafting grid. The can gives only what the tank takes |
+| Fill a can | Right-click a barrel or bucket of petrol or Aqua Vitae with it (Aqua Vitae goes 60% as far). Petrol from Vintage Engineering, Petroleum Age, Hex's Mechworks and Tillerworks counts too. Traders sell full cans |
+| Change a cordless tool's or the flashlight's pack | Tool + pack in the crafting grid: the new pack goes in, the old one comes back out with its charge |
+| Generator | Right-click with a can to pour fuel in, with an empty hand to start or stop it. It burns more under load, keeps running while its area is loaded, and powers everything within 50 blocks |
+| Charger | Right-click with a pack to put it on, with an empty hand to take it off. Charges while a generator in reach runs |
+| Work light | Right-click with a pack to put it in, with an empty hand to switch it; sneak + right-click takes the pack out. Runs on a generator in reach, else on its pack |
+| Bulb on a cord | Hangs under any block; lights while a generator in reach runs |
+| Flashlight | Right-click to switch it |
+
+One tank or large pack lasts about: chainsaw or pole saw 500 logs, trimmer or brush cutter 1500 plants, mower 3000 grass,
+jackhammer 1500 rock, cut-off saw 120 blocks, circular or reciprocating saw 300 blocks, angle grinder 2000 voxels, flashlight 20
+game hours. A small pack holds 40% of a large one. The small generator runs about 4 game days on its 3.6 L at full load, much longer lightly loaded.
 
 **Crafting.** The leather in the recipe (plain leather = red) picks the colour.
 
@@ -62,9 +69,19 @@ R  S  .       .  S  S
 ```
 C = steel chain, T = 4 flax twine
 
+```
+Fuel can   Jerrycan   Pack 2 Ah   Pack 5 Ah   Flashlight   Small gen.   Large gen.   Charger   Work light   Bulb (2)
+R          P  R       C  L  S     C  L  S     Q  L         P  L  P      S  L  S      C P C     Q  C  Q      Q
+P          P  P                   C  L  S     P  C         P  G  P      S  G  S                .  R  .      C
+                                                           .  C  .      C  R  C                R  .  R      T
+```
+R = 2 resin (fuel can), iron rod (jerrycan, large generator, work light); P = iron plate; C = copper plate; L = lead plate
+(packs) or leather; S = 2 sulfur powder (packs) or steel plate; Q = clear quartz; T = flax twine
+
 ## Settings
 
-`ModConfig/outdoorpower.json` on the server: `Wear`, `SawSpeed`, `EasyStart`,
+`ModConfig/outdoorpower.json` on the server: `FuelUse` (1 = as above, 2 = twice as thirsty, 0 = no fuel), `MotorFuels`
+(liquids that run the engines, and how far a litre goes against petrol), `PowerRadius` (50), `SawSpeed`, `EasyStart`,
 `IdleShutoffSeconds`, `CreatureDamage`, `MaxTreeBlocks`, `JackhammerCaveIns`, `SalvageChance`, `MowerSlowdown`, `BagCapacity`.
 The world's tool mining speed and a class's mining speed count for the saws and the jackhammer too.
 How fast a tool is in which material: `attributes.ope.Speeds` of its item type. What masonry breaks into: `config/rubble.json`.

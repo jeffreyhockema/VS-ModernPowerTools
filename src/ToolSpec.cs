@@ -15,8 +15,10 @@ namespace OutdoorPower
         public string Kind = "Chainsaw";
         /// <summary>Anchor file, sound folder and pose set of the tool.</summary>
         public string Model = "chainsaw";
-        /// <summary>Share of its durability the tool gets back for one lot of material in the crafting grid.</summary>
-        public float RepairShare = 0.25f;
+        /// <summary>Petrol tools: litres the tank holds; its durability is that much fuel.</summary>
+        public float TankLitres = 1f;
+        /// <summary>Fuel or charge (durability points) one unit of work takes: a log, a rock, a plant.</summary>
+        public float FuelPerWork = 1f;
         /// <summary>How far the tool reaches from the eyes, blocks.</summary>
         public float Reach = 4.5f;
         /// <summary>Chainsaw and pole saw: seconds for a block of resistance 2.5 (a log has 4.5). Trimmers: seconds for a plant.</summary>

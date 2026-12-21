@@ -1,0 +1,33 @@
+{
+ "variants": {
+  "Charge": [
+   "Charge0",
+   "Charge1",
+   "Charge2",
+   "Charge3",
+   "Charge4"
+  ]
+ },
+ "anchors": {
+  "base": [
+   8.0,
+   -0.06,
+   8.0
+  ],
+  "gripR": [
+   8.0,
+   1.125,
+   8.0
+  ],
+  "gripRdir": [
+   -1,
+   0,
+   0
+  ],
+  "top": [
+   8.0,
+   2.5,
+   8.0
+  ]
+ }
+}

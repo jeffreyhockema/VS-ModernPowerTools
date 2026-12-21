@@ -1,0 +1,65 @@
+[
+	{
+		"ingredientPattern": "PLP,PGP,_C_",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*",
+				"name": "color",
+				"allowedVariants": [
+					"red",
+					"blue",
+					"green",
+					"orange",
+					"yellow",
+					"black"
+				]
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:metalplate-copper"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "outdoorpower:generatorsmall-{color}-north"
+		}
+	},
+	{
+		"ingredientPattern": "PLP,PGP,_C_",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-plain"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:metalplate-copper"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "outdoorpower:generatorsmall-red-north"
+		}
+	}
+]

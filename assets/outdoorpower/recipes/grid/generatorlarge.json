@@ -1,0 +1,73 @@
+[
+	{
+		"ingredientPattern": "SLS,SGS,CRC",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*",
+				"name": "color",
+				"allowedVariants": [
+					"red",
+					"blue",
+					"green",
+					"orange",
+					"yellow",
+					"black"
+				]
+			},
+			"S": {
+				"type": "item",
+				"code": "game:metalplate-steel"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:metalplate-copper"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-iron"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "outdoorpower:generatorlarge-{color}-north"
+		}
+	},
+	{
+		"ingredientPattern": "SLS,SGS,CRC",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-plain"
+			},
+			"S": {
+				"type": "item",
+				"code": "game:metalplate-steel"
+			},
+			"G": {
+				"type": "item",
+				"code": "game:gear-temporal"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:metalplate-copper"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-iron"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "outdoorpower:generatorlarge-red-north"
+		}
+	}
+]

@@ -1,0 +1,179 @@
+{
+	"code": "jerrycan",
+	"class": "OpeFuelCan",
+	"shape": {
+		"base": "outdoorpower:item/jerrycan"
+	},
+	"textures": {
+		"base": {
+			"base": "outdoorpower:item/jerrycan-base"
+		}
+	},
+	"behaviors": [
+		{
+			"name": "GroundStorable",
+			"properties": {
+				"layout": "Quadrants",
+				"collisionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0,
+					"x2": 1,
+					"y2": 0.25,
+					"z2": 1
+				}
+			}
+		},
+		{
+			"name": "Unplaceable"
+		},
+		{
+			"name": "RightClickPickup"
+		}
+	],
+	"attributes": {
+		"liquidContainerProps": {
+			"capacityLitres": 20,
+			"transferSizeLitres": 2,
+			"emptyShapeLoc": "outdoorpower:shapes/item/jerrycan",
+			"opaqueContentShapeLoc": "game:shapes/block/basic/nothing",
+			"liquidContentShapeLoc": "game:shapes/block/basic/nothing",
+			"liquidMaxYTranslate": 0
+		},
+		"groundStorageTransform": {
+			"translation": {
+				"x": 0,
+				"y": 0.009,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.6
+		},
+		"handbook": {
+			"groupBy": [
+				"jerrycan"
+			]
+		}
+	},
+	"creativeinventoryStacks": [
+		{
+			"tabs": [
+				"general",
+				"items",
+				"outdoorpower"
+			],
+			"stacks": [
+				{
+					"type": "block",
+					"code": "outdoorpower:jerrycan"
+				},
+				{
+					"type": "block",
+					"code": "outdoorpower:jerrycan",
+					"attributes": {
+						"ucontents": [
+							{
+								"type": "item",
+								"code": "outdoorpower:petrolportion",
+								"makefull": true
+							}
+						]
+					}
+				}
+			]
+		}
+	],
+	"blockmaterial": "Metal",
+	"replaceable": 900,
+	"resistance": 1,
+	"lightAbsorption": 0,
+	"maxStackSize": 1,
+	"liquidSelectable": 1,
+	"collisionbox": {
+		"x1": 0.3,
+		"y1": 0,
+		"z1": 0.3,
+		"x2": 0.7,
+		"y2": 0.583,
+		"z2": 0.7
+	},
+	"selectionbox": {
+		"x1": 0.3,
+		"y1": 0,
+		"z1": 0.3,
+		"x2": 0.7,
+		"y2": 0.583,
+		"z2": 0.7
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.927,
+			"y": -1.568,
+			"z": -0.833
+		},
+		"rotation": {
+			"x": 90.724,
+			"y": 135.03,
+			"z": 92.746
+		},
+		"origin": {
+			"x": 0.556,
+			"y": 0.941,
+			"z": 0.5
+		},
+		"scale": 0.6
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 3.638,
+			"y": 0.855,
+			"z": 0
+		},
+		"rotation": {
+			"x": -162,
+			"y": 125,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.473,
+			"y": 0.478,
+			"z": 0.5
+		},
+		"scaleXyz": {
+			"x": 1.567,
+			"y": -1.567,
+			"z": 1.567
+		}
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.473,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.4
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"sideopaque": {
+		"all": false
+	},
+	"emitsideao": {
+		"all": false
+	}
+}

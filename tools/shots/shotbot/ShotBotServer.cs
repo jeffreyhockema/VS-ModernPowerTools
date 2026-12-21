@@ -236,6 +236,70 @@ public class ShotBotServerSystem : ModSystem
                 be.MarkDirty(true);
                 return rack.Code.ToString();
             }
+            case "craftwith":
+            {
+                // /shot craftwith code [{attributes}]: the held stack and one of that (item or block, with these attributes) in the grid;
+                // takes the result into the hand and tells what was offered, what came out and what is left in the grid
+                IInventory grid = player.InventoryManager.GetOwnInventory("craftinggrid");
+                ItemSlot hand = player.InventoryManager.ActiveHotbarSlot;
+                var code = new AssetLocation(w[1]);
+                CollectibleObject c = (CollectibleObject)sapi.World.GetItem(code) ?? sapi.World.GetBlock(code) ?? throw new Exception("no " + w[1]);
+                var other = new ItemStack(c);
+                int j = raw.IndexOf('{');
+                if (j > 0) other.Attributes.MergeTree((ITreeAttribute)JsonObject.FromJson(raw.Substring(j)).ToAttribute());
+                foreach (var kv in other.Attributes.ToList()) if (kv.Value is DoubleAttribute da) other.Attributes.SetFloat(kv.Key, (float)da.value);
+                foreach (var kv in other.Attributes.ToList()) if (kv.Value is LongAttribute la) other.Attributes.SetInt(kv.Key, (int)la.value);
+                grid[0].Itemstack = hand.Itemstack; hand.Itemstack = null; grid[0].MarkDirty();
+                grid[4].Itemstack = other; grid[4].MarkDirty();
+                string shown = grid[9].Empty ? "nothing" : grid[9].Itemstack.Collectible.Code + " " + grid[9].Itemstack.Collectible.GetRemainingDurability(grid[9].Itemstack) + "/" + grid[9].Itemstack.Collectible.GetMaxDurability(grid[9].Itemstack);
+                if (!grid[9].Empty)
+                {
+                    var op = new ItemStackMoveOperation(sapi.World, EnumMouseButton.Left, 0, EnumMergePriority.AutoMerge, 1) { ActingPlayer = player };
+                    grid[9].TryPutInto(hand, ref op);
+                }
+                string Desc(ItemStack s) => s.StackSize + "x " + s.Collectible.Code.Path + " " + s.Collectible.GetRemainingDurability(s) + "/" + s.Collectible.GetMaxDurability(s) + " " + s.Attributes.ToJsonToken();
+                string left = string.Join(" | ", Enumerable.Range(0, 9).Where(i => !grid[i].Empty).Select(i => Desc(grid[i].Itemstack)));
+                string got = hand.Empty ? "nothing" : Desc(hand.Itemstack);
+                if (grid[0].Empty && grid[4].Empty) { } else if (hand.Empty) { hand.Itemstack = grid[0].Itemstack; }
+                for (int i = 0; i < 9; i++) { grid[i].Itemstack = null; grid[i].MarkDirty(); }
+                hand.MarkDirty();
+                return $"offered {shown}; took {got}; left: {left}";
+            }
+            case "place":
+            {
+                // /shot place dx dy dz code: sets that block there (with its block entity)
+                BlockPos p = at.AddCopy((int)D(w[1]), (int)D(w[2]), (int)D(w[3]));
+                Block b = sapi.World.GetBlock(new AssetLocation(w[4])) ?? throw new Exception("no " + w[4]);
+                ba.SetBlock(b.Id, p);
+                return "placed " + b.Code + " at " + p;
+            }
+            case "info":
+            {
+                // /shot info dx dy dz: the block there and what it says about itself
+                BlockPos p = at.AddCopy((int)D(w[1]), (int)D(w[2]), (int)D(w[3]));
+                var sb = new StringBuilder();
+                ba.GetBlockEntity(p)?.GetBlockInfo(player, sb);
+                return ba.GetBlock(p).Code + " | " + sb.ToString().Replace("\n", " / ") + " light " + ba.GetLightLevel(p, EnumLightLevelType.OnlyBlockLight);
+            }
+            case "interact":
+            {
+                // /shot interact dx dy dz: right click on that block with what is in the hand
+                BlockPos p = at.AddCopy((int)D(w[1]), (int)D(w[2]), (int)D(w[3]));
+                var sel = new BlockSelection { Position = p, Face = BlockFacing.UP, HitPosition = new Vec3d(0.5, 0.5, 0.5) };
+                bool r = ba.GetBlock(p).OnBlockInteractStart(sapi.World, player, sel);
+                ItemStack s = player.InventoryManager.ActiveHotbarSlot.Itemstack;
+                return "interact " + r + "; hand " + (s == null ? "empty" : s.Collectible.Code + " " + s.Attributes.ToJsonToken());
+            }
+            case "fillheld":
+            {
+                // /shot fillheld code litres: puts that liquid into the held container
+                ItemSlot hand = player.InventoryManager.ActiveHotbarSlot;
+                var lc = (Vintagestory.GameContent.BlockLiquidContainerBase)hand.Itemstack.Collectible;
+                var liquid = new ItemStack(sapi.World.GetItem(new AssetLocation(w[1])), 100000);
+                int moved = lc.TryPutLiquid(hand.Itemstack, liquid, (float)D(w[2]));
+                hand.MarkDirty();
+                return "moved " + moved + "; contents " + string.Join(",", lc.GetContents(sapi.World, hand.Itemstack).Where(x => x != null).Select(x => x.StackSize + "x" + x.Collectible.Code));
+            }
             case "cfg":
             {
                 // /shot cfg SawSpeed 0.1: a setting of the mod, until the server stops

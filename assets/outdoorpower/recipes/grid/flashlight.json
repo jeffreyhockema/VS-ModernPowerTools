@@ -1,0 +1,65 @@
+[
+	{
+		"ingredientPattern": "QL,PC",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-*",
+				"name": "color",
+				"allowedVariants": [
+					"red",
+					"blue",
+					"green",
+					"orange",
+					"yellow",
+					"black"
+				]
+			},
+			"Q": {
+				"type": "item",
+				"code": "game:clearquartz"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:metalplate-copper"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:flashlight-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "QL,PC",
+		"ingredients": {
+			"L": {
+				"type": "item",
+				"code": "game:leather-normal-plain"
+			},
+			"Q": {
+				"type": "item",
+				"code": "game:clearquartz"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:metalplate-copper"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:flashlight-red"
+		}
+	}
+]

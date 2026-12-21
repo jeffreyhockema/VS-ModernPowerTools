@@ -1,0 +1,263 @@
+{
+	"code": "generatorlarge",
+	"class": "OpeGenerator",
+	"entityClass": "OpeGenerator",
+	"variantgroups": [
+		{
+			"code": "color",
+			"states": [
+				"red",
+				"blue",
+				"green",
+				"orange",
+				"yellow",
+				"black"
+			]
+		},
+		{
+			"code": "side",
+			"loadFromProperties": "abstract/horizontalorientation"
+		}
+	],
+	"behaviors": [
+		{
+			"name": "HorizontalOrientable",
+			"properties": {
+				"dropBlockFace": "north"
+			}
+		}
+	],
+	"shapeByType": {
+		"*-north": {
+			"base": "outdoorpower:block/generatorlarge",
+			"rotateY": 90
+		},
+		"*-east": {
+			"base": "outdoorpower:block/generatorlarge",
+			"rotateY": 0
+		},
+		"*-south": {
+			"base": "outdoorpower:block/generatorlarge",
+			"rotateY": 270
+		},
+		"*-west": {
+			"base": "outdoorpower:block/generatorlarge",
+			"rotateY": 180
+		}
+	},
+	"textures": {
+		"base": {
+			"base": "outdoorpower:block/generatorlarge-base"
+		},
+		"paint": {
+			"base": "outdoorpower:block/generatorlarge-paint-{color}"
+		}
+	},
+	"attributes": {
+		"generatorByType": {
+			"*-north": {
+				"watts": 5500,
+				"tankLitres": 25,
+				"fullLoadLitresPerHour": 2.9,
+				"sounds": "generatorlarge",
+				"exhaust": [
+					0.516,
+					0.272,
+					0.178
+				]
+			},
+			"*-east": {
+				"watts": 5500,
+				"tankLitres": 25,
+				"fullLoadLitresPerHour": 2.9,
+				"sounds": "generatorlarge",
+				"exhaust": [
+					0.823,
+					0.272,
+					0.516
+				]
+			},
+			"*-south": {
+				"watts": 5500,
+				"tankLitres": 25,
+				"fullLoadLitresPerHour": 2.9,
+				"sounds": "generatorlarge",
+				"exhaust": [
+					0.484,
+					0.272,
+					0.823
+				]
+			},
+			"*-west": {
+				"watts": 5500,
+				"tankLitres": 25,
+				"fullLoadLitresPerHour": 2.9,
+				"sounds": "generatorlarge",
+				"exhaust": [
+					0.178,
+					0.272,
+					0.484
+				]
+			}
+		},
+		"handbook": {
+			"groupBy": [
+				"generatorlarge-*"
+			]
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"*-north"
+		],
+		"mechanics": [
+			"*-north"
+		],
+		"outdoorpower": [
+			"*-north"
+		]
+	},
+	"blockmaterial": "Metal",
+	"resistance": 2.5,
+	"lightAbsorption": 0,
+	"maxStackSize": 1,
+	"replaceable": 100,
+	"collisionboxByType": {
+		"*-north": {
+			"x1": 0.124,
+			"y1": 0,
+			"z1": 0.076,
+			"x2": 0.876,
+			"y2": 0.625,
+			"z2": 0.879,
+			"rotateY": 90
+		},
+		"*-east": {
+			"x1": 0.124,
+			"y1": 0,
+			"z1": 0.076,
+			"x2": 0.876,
+			"y2": 0.625,
+			"z2": 0.879,
+			"rotateY": 0
+		},
+		"*-south": {
+			"x1": 0.124,
+			"y1": 0,
+			"z1": 0.076,
+			"x2": 0.876,
+			"y2": 0.625,
+			"z2": 0.879,
+			"rotateY": 270
+		},
+		"*-west": {
+			"x1": 0.124,
+			"y1": 0,
+			"z1": 0.076,
+			"x2": 0.876,
+			"y2": 0.625,
+			"z2": 0.879,
+			"rotateY": 180
+		}
+	},
+	"selectionboxByType": {
+		"*-north": {
+			"x1": 0.124,
+			"y1": 0,
+			"z1": 0.076,
+			"x2": 0.876,
+			"y2": 0.625,
+			"z2": 0.879,
+			"rotateY": 90
+		},
+		"*-east": {
+			"x1": 0.124,
+			"y1": 0,
+			"z1": 0.076,
+			"x2": 0.876,
+			"y2": 0.625,
+			"z2": 0.879,
+			"rotateY": 0
+		},
+		"*-south": {
+			"x1": 0.124,
+			"y1": 0,
+			"z1": 0.076,
+			"x2": 0.876,
+			"y2": 0.625,
+			"z2": 0.879,
+			"rotateY": 270
+		},
+		"*-west": {
+			"x1": 0.124,
+			"y1": 0,
+			"z1": 0.076,
+			"x2": 0.876,
+			"y2": 0.625,
+			"z2": 0.879,
+			"rotateY": 180
+		}
+	},
+	"sounds": {
+		"place": "game:block/anvil",
+		"break": "game:block/anvil",
+		"hit": "game:block/anvil"
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -1.429,
+			"y": -1.768,
+			"z": -1.429
+		},
+		"rotation": {
+			"x": 90.724,
+			"y": 135.03,
+			"z": 92.746
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.619,
+			"z": 0.5
+		},
+		"scale": 0.35
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 1.609,
+			"y": 0.647,
+			"z": 0
+		},
+		"rotation": {
+			"x": -160,
+			"y": 130,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.313,
+			"z": 0.478
+		},
+		"scaleXyz": {
+			"x": 1.809,
+			"y": -1.809,
+			"z": 1.809
+		}
+	},
+	"groundTransform": {
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.2
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"sideopaque": {
+		"all": false
+	},
+	"emitsideao": {
+		"all": false
+	}
+}

@@ -1,0 +1,27 @@
+[
+	{
+		"ingredientPattern": "CLS",
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:metalplate-copper"
+			},
+			"L": {
+				"type": "item",
+				"code": "game:metalplate-lead"
+			},
+			"S": {
+				"type": "item",
+				"code": "game:powder-sulfur",
+				"quantity": 2
+			}
+		},
+		"width": 3,
+		"height": 1,
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:batterysmall",
+			"quantity": 1
+		}
+	}
+]

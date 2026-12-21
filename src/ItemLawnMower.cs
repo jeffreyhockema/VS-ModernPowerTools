@@ -16,6 +16,7 @@ namespace OutdoorPower
         public ToolMeshes Meshes { get; private set; }
 
         ToolSpec spec;
+        public ToolSpec Spec => spec;
 
         public override void OnLoaded(ICoreAPI api)
         {
@@ -65,15 +66,23 @@ namespace OutdoorPower
         }
 
         public override bool MatchesForCrafting(ItemStack inputStack, IRecipeBase recipe, IRecipeIngredient ingredient) =>
-            GridRepair.Wanted(inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
+            Fuel.Wanted(inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
 
         public override void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
         {
-            if (!GridRepair.Apply(allInputSlots, outputSlot, byRecipe, spec.RepairShare)) base.OnCreatedByCrafting(allInputSlots, outputSlot, byRecipe);
+            if (!Fuel.Apply(api, allInputSlots, outputSlot, byRecipe)) base.OnCreatedByCrafting(allInputSlots, outputSlot, byRecipe);
         }
 
         public override bool ConsumeCraftingIngredients(ItemSlot[] slots, ItemSlot outputSlot, IRecipeBase matchingRecipe) =>
-            GridRepair.Consume(slots, matchingRecipe, spec.RepairShare) || base.ConsumeCraftingIngredients(slots, outputSlot, matchingRecipe);
+            Fuel.Consume(api, slots, matchingRecipe) || base.ConsumeCraftingIngredients(slots, outputSlot, matchingRecipe);
+
+        public override void DamageItem(IWorldAccessor world, Entity byEntity, ItemSlot itemSlot, int amount = 1, bool destroyOnZeroDurability = true) { }
+
+        public override void GetHeldItemInfo(ItemSlot inSlot, System.Text.StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
+        {
+            base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
+            Fuel.Describe(api, inSlot.Itemstack, dsc);
+        }
 
         public override WorldInteraction[] GetHeldInteractionHelp(ItemSlot inSlot) =>
             new WorldInteraction[] { new() { ActionLangCode = "heldhelp-place", MouseButton = EnumMouseButton.Right } }.Append(base.GetHeldInteractionHelp(inSlot));

@@ -32,7 +32,7 @@
 	},
 	"tool": "Axe",
 	"tooltier": 5,
-	"durability": 3000,
+	"durability": 1000,
 	"maxstacksize": 1,
 	"materialDensity": 2400,
 	"attributes": {
@@ -40,7 +40,7 @@
 			"Kind": "RecipSaw",
 			"Model": "recipsaw",
 			"Reach": 4.5,
-			"RepairShare": 0.5,
+			"FuelPerWork": 3.33,
 			"Electric": true,
 			"Speeds": {
 				"Wood": 3.5,

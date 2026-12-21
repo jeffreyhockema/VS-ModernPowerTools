@@ -6,8 +6,8 @@ namespace OutdoorPower
     [ProtoContract(ImplicitFields = ImplicitFields.AllPublic, SkipConstructor = true)]
     public class OpeConfig
     {
-        /// <summary>Multiplies how fast the tools wear. 0 = they last forever.</summary>
-        public float Wear = 1f;
+        /// <summary>Multiplies the fuel and battery charge the tools use (they never wear). 0 = no fuel needed at all.</summary>
+        public float FuelUse = 1f;
         /// <summary>Multiplies how fast the saws and the jackhammer work.</summary>
         public float SawSpeed = 1f;
         /// <summary>true: an engine always starts on the first pull.</summary>
@@ -23,24 +23,37 @@ namespace OutdoorPower
         public float JackhammerCaveIns = 1f;
         /// <summary>Chance (0 to 1) that the reciprocating saw takes a piece of ruin clutter down in one piece.</summary>
         public float SalvageChance = 0.5f;
+        /// <summary>Blocks a running generator's power reaches: chargers, bulbs and work lights within this distance are fed.</summary>
+        public float PowerRadius = 50;
         /// <summary>The mower slows its operator down by this share while it is cutting.</summary>
         public float MowerSlowdown = 0.12f;
         /// <summary>Bundles of dry grass the mower's bag holds.</summary>
         public int BagCapacity = 128;
+        /// <summary>Liquids that run the engines, besides our petrol: litres of petrol one litre is worth. The game's Aqua Vitae, and
+        /// other mods' petrol where they are installed (codes of mods that are not there are ignored).</summary>
+        public System.Collections.Generic.Dictionary<string, float> MotorFuels = new()
+        {
+            ["game:alcoholportion"] = 0.6f,
+            ["vinteng:gasolineportion"] = 1f,
+            ["petroleum:gasolineportion"] = 1f,
+            ["hexsmech:gasolineportion"] = 1f,
+            ["tillerworks:fuelportion"] = 0.9f,
+        };
         /// <summary>Which defaults this file was written with.</summary>
         public int Version = 1;
 
         public void Sanitize()
         {
             if (Version < 2 && IdleShutoffSeconds == 45) IdleShutoffSeconds = 12;   // the old default, from when a key stopped the engine
-            Version = 2;
-            Wear = Clamp(Wear, 0, 100);
+            Version = 3;
+            FuelUse = Clamp(FuelUse, 0, 100);
             SawSpeed = Clamp(SawSpeed, 0.05f, 50);
             IdleShutoffSeconds = Clamp(IdleShutoffSeconds, 0, 3600);
             CreatureDamage = Clamp(CreatureDamage, 0, 1000);
             MaxTreeBlocks = System.Math.Clamp(MaxTreeBlocks, 1, 2500);
             JackhammerCaveIns = Clamp(JackhammerCaveIns, 0, 100);
             SalvageChance = Clamp(SalvageChance, 0, 1);
+            PowerRadius = Clamp(PowerRadius, 1, 256);
             MowerSlowdown = Clamp(MowerSlowdown, 0, 0.9f);
             BagCapacity = System.Math.Clamp(BagCapacity, 1, 4096);
         }

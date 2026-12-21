@@ -221,7 +221,11 @@ namespace OutdoorPower
             Pos.Motion.Set(0, 0, 0);
 
             if (engine.Running && World.BlockAccessor.GetBlock(Pos.AsBlockPos, BlockLayersAccess.Fluid).IsLiquid()) engine.Stop(Now);
-            if (Throttle && engine.State == EngineState.Off) Pull();
+            bool empty = Durability <= 0 && Fuel.Used(Api) && !Creative;
+            if (empty && engine.State != EngineState.Off) engine.Stop(Now);
+            if (!Throttle) toldEmpty = false;
+            else if (empty && !toldEmpty) { toldEmpty = true; Tell("error-nofuel"); }
+            if (Throttle && !empty && engine.State == EngineState.Off) Pull();
             bool cut = engine.Running && Mow(dt, e);
             idleCut = cut ? 0.35f : idleCut - dt;
             engine.Tick(dt, e.Controls.TriesToMove || idleCut > 0, idleCut > 0);
@@ -241,23 +245,15 @@ namespace OutdoorPower
             if (EngineValue != engine.Sync) WatchedAttributes.SetInt(EngineSync.Key, engine.Sync);
         }
 
+        bool toldEmpty;
+
+        /// <summary>Takes the fuel used from the tank (the durability); the mower never wears.</summary>
         void Settle()
         {
-            int wear = (int)wearDue;
-            if (wear <= 0) return;
-            wearDue -= wear;
-            Durability -= wear;
-            if (Durability == 0) Break();
-        }
-
-        /// <summary>Worn out, as an axe breaks; what is in the bag is left behind.</summary>
-        void Break()
-        {
-            if (!Alive) return;
-            World.PlaySoundAt(new AssetLocation("sounds/effect/toolbreak"), this, null, true, 24);
-            Item grass = World.GetItem(new AssetLocation("drygrass"));
-            for (int n = Bag; grass != null && n > 0; n -= grass.MaxStackSize) World.SpawnItemEntity(new ItemStack(grass, Math.Min(n, grass.MaxStackSize)), Pos.XYZ.Add(0, 0.5, 0));
-            Die(EnumDespawnReason.Removed);
+            int used = (int)wearDue;
+            if (used <= 0) return;
+            wearDue -= used;
+            Durability -= used;
         }
 
         /// <summary>Cuts what is under the deck. True while there is something to cut.</summary>
@@ -283,7 +279,7 @@ namespace OutdoorPower
                 else if (!Plants.Mow(World, pos, block, "eaten")) continue;
                 cut = true;
                 if (Creative) continue;
-                wearDue += 0.5f * sys.Config.Wear;
+                wearDue += 0.5f * Spec.FuelPerWork * sys.Config.FuelUse;
                 if (!grass || World.Rand.NextDouble() >= Spec.DropShare) continue;
                 if (Bag < sys.Config.BagCapacity) Bag++;
                 else if (!warnedFull)
@@ -307,7 +303,6 @@ namespace OutdoorPower
         {
             if (stoneIn > 0) return;
             stoneIn = 0.7f;
-            if (!Creative) wearDue += 4 * sys.Config.Wear;
             World.PlaySoundAt(new AssetLocation("outdoorpower", "sounds/mower/clang"), this, null, true, 24);
         }
 
@@ -382,7 +377,7 @@ namespace OutdoorPower
         public override string GetInfoText()
         {
             var s = new StringBuilder();
-            s.AppendLine(Lang.Get("Durability: {0} / {1}", Durability, MaxDurability));
+            s.AppendLine(Fuel.Used(Api) ? Lang.Get("outdoorpower:info-fuel", (int)Math.Round(100.0 * Durability / Math.Max(1, MaxDurability)), (Durability / (float)Math.Max(1, MaxDurability) * Spec.TankLitres).ToString("0.00")) : Lang.Get("outdoorpower:info-fueloff"));
             s.AppendLine(Lang.Get("outdoorpower:info-bag", Bag, sys?.Config.BagCapacity ?? 0));
             return s.ToString();
         }

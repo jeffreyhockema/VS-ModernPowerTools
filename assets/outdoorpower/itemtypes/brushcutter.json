@@ -35,7 +35,7 @@
 		}
 	},
 	"tool": "Scythe",
-	"durability": 4000,
+	"durability": 1500,
 	"maxstacksize": 1,
 	"materialDensity": 2400,
 	"attributes": {
@@ -46,7 +46,7 @@
 			"CutSeconds": 0.07,
 			"CutRadius": 1.75,
 			"DropShare": 1,
-			"RepairShare": 0.5
+			"TankLitres": 0.71
 		},
 		"heldItemPitchFollow": 0.75,
 		"rotateWhenFalling": false,

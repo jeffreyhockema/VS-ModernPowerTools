@@ -37,7 +37,7 @@
 	},
 	"tool": "Chisel",
 	"tooltier": 5,
-	"durability": 6000,
+	"durability": 1000,
 	"maxstacksize": 1,
 	"materialDensity": 2400,
 	"attributes": {
@@ -45,7 +45,7 @@
 			"Kind": "Grinder",
 			"Model": "grinder",
 			"Reach": 4.5,
-			"RepairShare": 0.5,
+			"FuelPerWork": 10,
 			"Electric": true,
 			"Shake": 0.8,
 			"Speeds": {

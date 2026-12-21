@@ -1,0 +1,558 @@
+{
+	"code": "charger",
+	"class": "OpeConsumer",
+	"entityClass": "OpeCharger",
+	"variantgroups": [
+		{
+			"code": "pack",
+			"states": [
+				"none",
+				"small",
+				"large"
+			]
+		},
+		{
+			"code": "state",
+			"states": [
+				"off",
+				"charging",
+				"full"
+			]
+		},
+		{
+			"code": "side",
+			"loadFromProperties": "abstract/horizontalorientation"
+		}
+	],
+	"behaviors": [
+		{
+			"name": "HorizontalOrientable",
+			"properties": {
+				"dropBlockFace": "north"
+			}
+		}
+	],
+	"shapeByType": {
+		"*-none-off-north": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 90,
+			"ignoreElements": [
+				"PackSmall*",
+				"PackLarge*",
+				"StatusCharging*",
+				"StatusFull*"
+			]
+		},
+		"*-none-charging-north": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 90,
+			"ignoreElements": [
+				"PackSmall*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusFull*"
+			]
+		},
+		"*-none-full-north": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 90,
+			"ignoreElements": [
+				"PackSmall*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusCharging*"
+			]
+		},
+		"*-small-off-north": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 90,
+			"ignoreElements": [
+				"PackNone*",
+				"PackLarge*",
+				"StatusCharging*",
+				"StatusFull*"
+			]
+		},
+		"*-small-charging-north": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 90,
+			"ignoreElements": [
+				"PackNone*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusFull*"
+			]
+		},
+		"*-small-full-north": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 90,
+			"ignoreElements": [
+				"PackNone*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusCharging*"
+			]
+		},
+		"*-large-off-north": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 90,
+			"ignoreElements": [
+				"PackNone*",
+				"PackSmall*",
+				"StatusCharging*",
+				"StatusFull*"
+			]
+		},
+		"*-large-charging-north": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 90,
+			"ignoreElements": [
+				"PackNone*",
+				"PackSmall*",
+				"StatusOff*",
+				"StatusFull*"
+			]
+		},
+		"*-large-full-north": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 90,
+			"ignoreElements": [
+				"PackNone*",
+				"PackSmall*",
+				"StatusOff*",
+				"StatusCharging*"
+			]
+		},
+		"*-none-off-east": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 0,
+			"ignoreElements": [
+				"PackSmall*",
+				"PackLarge*",
+				"StatusCharging*",
+				"StatusFull*"
+			]
+		},
+		"*-none-charging-east": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 0,
+			"ignoreElements": [
+				"PackSmall*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusFull*"
+			]
+		},
+		"*-none-full-east": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 0,
+			"ignoreElements": [
+				"PackSmall*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusCharging*"
+			]
+		},
+		"*-small-off-east": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 0,
+			"ignoreElements": [
+				"PackNone*",
+				"PackLarge*",
+				"StatusCharging*",
+				"StatusFull*"
+			]
+		},
+		"*-small-charging-east": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 0,
+			"ignoreElements": [
+				"PackNone*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusFull*"
+			]
+		},
+		"*-small-full-east": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 0,
+			"ignoreElements": [
+				"PackNone*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusCharging*"
+			]
+		},
+		"*-large-off-east": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 0,
+			"ignoreElements": [
+				"PackNone*",
+				"PackSmall*",
+				"StatusCharging*",
+				"StatusFull*"
+			]
+		},
+		"*-large-charging-east": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 0,
+			"ignoreElements": [
+				"PackNone*",
+				"PackSmall*",
+				"StatusOff*",
+				"StatusFull*"
+			]
+		},
+		"*-large-full-east": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 0,
+			"ignoreElements": [
+				"PackNone*",
+				"PackSmall*",
+				"StatusOff*",
+				"StatusCharging*"
+			]
+		},
+		"*-none-off-south": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 270,
+			"ignoreElements": [
+				"PackSmall*",
+				"PackLarge*",
+				"StatusCharging*",
+				"StatusFull*"
+			]
+		},
+		"*-none-charging-south": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 270,
+			"ignoreElements": [
+				"PackSmall*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusFull*"
+			]
+		},
+		"*-none-full-south": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 270,
+			"ignoreElements": [
+				"PackSmall*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusCharging*"
+			]
+		},
+		"*-small-off-south": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 270,
+			"ignoreElements": [
+				"PackNone*",
+				"PackLarge*",
+				"StatusCharging*",
+				"StatusFull*"
+			]
+		},
+		"*-small-charging-south": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 270,
+			"ignoreElements": [
+				"PackNone*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusFull*"
+			]
+		},
+		"*-small-full-south": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 270,
+			"ignoreElements": [
+				"PackNone*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusCharging*"
+			]
+		},
+		"*-large-off-south": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 270,
+			"ignoreElements": [
+				"PackNone*",
+				"PackSmall*",
+				"StatusCharging*",
+				"StatusFull*"
+			]
+		},
+		"*-large-charging-south": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 270,
+			"ignoreElements": [
+				"PackNone*",
+				"PackSmall*",
+				"StatusOff*",
+				"StatusFull*"
+			]
+		},
+		"*-large-full-south": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 270,
+			"ignoreElements": [
+				"PackNone*",
+				"PackSmall*",
+				"StatusOff*",
+				"StatusCharging*"
+			]
+		},
+		"*-none-off-west": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 180,
+			"ignoreElements": [
+				"PackSmall*",
+				"PackLarge*",
+				"StatusCharging*",
+				"StatusFull*"
+			]
+		},
+		"*-none-charging-west": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 180,
+			"ignoreElements": [
+				"PackSmall*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusFull*"
+			]
+		},
+		"*-none-full-west": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 180,
+			"ignoreElements": [
+				"PackSmall*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusCharging*"
+			]
+		},
+		"*-small-off-west": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 180,
+			"ignoreElements": [
+				"PackNone*",
+				"PackLarge*",
+				"StatusCharging*",
+				"StatusFull*"
+			]
+		},
+		"*-small-charging-west": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 180,
+			"ignoreElements": [
+				"PackNone*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusFull*"
+			]
+		},
+		"*-small-full-west": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 180,
+			"ignoreElements": [
+				"PackNone*",
+				"PackLarge*",
+				"StatusOff*",
+				"StatusCharging*"
+			]
+		},
+		"*-large-off-west": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 180,
+			"ignoreElements": [
+				"PackNone*",
+				"PackSmall*",
+				"StatusCharging*",
+				"StatusFull*"
+			]
+		},
+		"*-large-charging-west": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 180,
+			"ignoreElements": [
+				"PackNone*",
+				"PackSmall*",
+				"StatusOff*",
+				"StatusFull*"
+			]
+		},
+		"*-large-full-west": {
+			"base": "outdoorpower:block/charger",
+			"rotateY": 180,
+			"ignoreElements": [
+				"PackNone*",
+				"PackSmall*",
+				"StatusOff*",
+				"StatusCharging*"
+			]
+		}
+	},
+	"textures": {
+		"base": {
+			"base": "outdoorpower:block/charger-base"
+		}
+	},
+	"attributes": {
+		"handbook": {
+			"groupBy": [
+				"charger-*"
+			]
+		}
+	},
+	"creativeinventory": {
+		"general": [
+			"charger-none-off-north"
+		],
+		"mechanics": [
+			"charger-none-off-north"
+		],
+		"outdoorpower": [
+			"charger-none-off-north"
+		]
+	},
+	"blockmaterial": "Metal",
+	"resistance": 1,
+	"lightAbsorption": 0,
+	"maxStackSize": 8,
+	"replaceable": 100,
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.833,
+			"y": -0.156,
+			"z": -0.833
+		},
+		"rotation": {
+			"x": 90.724,
+			"y": 135.03,
+			"z": 92.746
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.094,
+			"z": 0.5
+		},
+		"scale": 0.6
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 1.756,
+			"y": -2.019,
+			"z": 0
+		},
+		"rotation": {
+			"x": -155,
+			"y": 130,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.558,
+			"y": 0.041,
+			"z": 0.537
+		},
+		"scaleXyz": {
+			"x": 5.527,
+			"y": -5.527,
+			"z": 5.527
+		}
+	},
+	"groundTransform": {
+		"origin": {
+			"x": 0.5,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.4
+	},
+	"collisionboxByType": {
+		"*-north": {
+			"x1": 0.345,
+			"y1": 0,
+			"z1": 0.391,
+			"x2": 0.772,
+			"y2": 0.22,
+			"z2": 0.684,
+			"rotateY": 90
+		},
+		"*-east": {
+			"x1": 0.345,
+			"y1": 0,
+			"z1": 0.391,
+			"x2": 0.772,
+			"y2": 0.22,
+			"z2": 0.684,
+			"rotateY": 0
+		},
+		"*-south": {
+			"x1": 0.345,
+			"y1": 0,
+			"z1": 0.391,
+			"x2": 0.772,
+			"y2": 0.22,
+			"z2": 0.684,
+			"rotateY": 270
+		},
+		"*-west": {
+			"x1": 0.345,
+			"y1": 0,
+			"z1": 0.391,
+			"x2": 0.772,
+			"y2": 0.22,
+			"z2": 0.684,
+			"rotateY": 180
+		}
+	},
+	"selectionboxByType": {
+		"*-north": {
+			"x1": 0.345,
+			"y1": 0,
+			"z1": 0.391,
+			"x2": 0.772,
+			"y2": 0.22,
+			"z2": 0.684,
+			"rotateY": 90
+		},
+		"*-east": {
+			"x1": 0.345,
+			"y1": 0,
+			"z1": 0.391,
+			"x2": 0.772,
+			"y2": 0.22,
+			"z2": 0.684,
+			"rotateY": 0
+		},
+		"*-south": {
+			"x1": 0.345,
+			"y1": 0,
+			"z1": 0.391,
+			"x2": 0.772,
+			"y2": 0.22,
+			"z2": 0.684,
+			"rotateY": 270
+		},
+		"*-west": {
+			"x1": 0.345,
+			"y1": 0,
+			"z1": 0.391,
+			"x2": 0.772,
+			"y2": 0.22,
+			"z2": 0.684,
+			"rotateY": 180
+		}
+	},
+	"sidesolid": {
+		"all": false
+	},
+	"sideopaque": {
+		"all": false
+	},
+	"emitsideao": {
+		"all": false
+	}
+}

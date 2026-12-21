@@ -1,0 +1,352 @@
+[
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:chainsaw-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:fuelcan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "chainsaw fuelcan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:chainsaw-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:chainsaw-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:jerrycan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "chainsaw jerrycan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:chainsaw-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:polesaw-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:fuelcan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "polesaw fuelcan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:polesaw-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:polesaw-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:jerrycan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "polesaw jerrycan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:polesaw-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:trimmer-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:fuelcan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "trimmer fuelcan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:trimmer-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:trimmer-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:jerrycan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "trimmer jerrycan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:trimmer-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:brushcutter-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:fuelcan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "brushcutter fuelcan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:brushcutter-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:brushcutter-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:jerrycan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "brushcutter jerrycan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:brushcutter-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:lawnmower-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:fuelcan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "lawnmower fuelcan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:lawnmower-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:lawnmower-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:jerrycan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "lawnmower jerrycan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:lawnmower-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:jackhammer-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:fuelcan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "jackhammer fuelcan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:jackhammer-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:jackhammer-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:jerrycan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "jackhammer jerrycan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:jackhammer-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:cutoffsaw-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:fuelcan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "cutoffsaw fuelcan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:cutoffsaw-{color}"
+		}
+	},
+	{
+		"ingredientPattern": "TC",
+		"recipeGroup": 2,
+		"ingredients": {
+			"T": {
+				"type": "item",
+				"code": "outdoorpower:cutoffsaw-*",
+				"name": "color"
+			},
+			"C": {
+				"type": "block",
+				"code": "outdoorpower:jerrycan"
+			}
+		},
+		"width": 2,
+		"height": 1,
+		"shapeless": true,
+		"copyAttributesFrom": "T",
+		"averageDurability": false,
+		"name": "cutoffsaw jerrycan refuel",
+		"output": {
+			"type": "item",
+			"code": "outdoorpower:cutoffsaw-{color}"
+		}
+	}
+]

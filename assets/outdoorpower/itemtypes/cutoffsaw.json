@@ -36,7 +36,7 @@
 	},
 	"tool": "Pickaxe",
 	"tooltier": 5,
-	"durability": 2500,
+	"durability": 120,
 	"maxstacksize": 1,
 	"materialDensity": 2400,
 	"attributes": {
@@ -44,7 +44,7 @@
 			"Kind": "CutOffSaw",
 			"Model": "cutoffsaw",
 			"Reach": 4.3,
-			"RepairShare": 0.34,
+			"TankLitres": 0.71,
 			"Speeds": {
 				"Stone": 1.6,
 				"Ore": 1.6,

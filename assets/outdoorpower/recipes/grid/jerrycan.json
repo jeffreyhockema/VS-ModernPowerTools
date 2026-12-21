@@ -1,0 +1,22 @@
+[
+	{
+		"ingredientPattern": "PR,PP",
+		"ingredients": {
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-iron"
+			}
+		},
+		"width": 2,
+		"height": 2,
+		"output": {
+			"type": "block",
+			"code": "outdoorpower:jerrycan",
+			"quantity": 1
+		}
+	}
+]

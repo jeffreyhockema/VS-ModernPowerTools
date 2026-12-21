@@ -1,0 +1,149 @@
+{
+	"code": "flashlight",
+	"class": "OpeFlashlight",
+	"variantgroups": [
+		{
+			"code": "color",
+			"states": [
+				"red",
+				"blue",
+				"green",
+				"orange",
+				"yellow",
+				"black"
+			]
+		}
+	],
+	"shape": {
+		"base": "outdoorpower:item/flashlight",
+		"ignoreElements": [
+			"LightOn*",
+			"PackLarge*"
+		]
+	},
+	"textures": {
+		"base": {
+			"base": "outdoorpower:item/flashlight-base"
+		},
+		"paint": {
+			"base": "outdoorpower:item/flashlight-paint-{color}"
+		}
+	},
+	"durability": 1000,
+	"maxstacksize": 1,
+	"materialDensity": 1500,
+	"attributes": {
+		"lightHsvOn": [
+			8,
+			1,
+			16
+		],
+		"groundStorageTransform": {
+			"translation": {
+				"x": 0,
+				"y": -0.031,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.6
+		},
+		"handbook": {
+			"groupBy": [
+				"flashlight-*"
+			]
+		}
+	},
+	"behaviors": [
+		{
+			"name": "GroundStorable",
+			"properties": {
+				"layout": "Quadrants",
+				"collisionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0,
+					"x2": 1,
+					"y2": 0.25,
+					"z2": 1
+				}
+			}
+		}
+	],
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		],
+		"outdoorpower": [
+			"*"
+		]
+	},
+	"heldRightTpIdleAnimation": "holdinglanternrighthand",
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.877,
+			"y": -0.625,
+			"z": -0.833
+		},
+		"rotation": {
+			"x": 0.273,
+			"y": -171.708,
+			"z": 84.575
+		},
+		"origin": {
+			"x": 0.526,
+			"y": 0.375,
+			"z": 0.5
+		},
+		"scale": 0.6
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 3.394,
+			"y": 0.232,
+			"z": 0
+		},
+		"rotation": {
+			"x": 10,
+			"y": 60,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.462,
+			"y": 0.386,
+			"z": 0.5
+		},
+		"scaleXyz": {
+			"x": 2.592,
+			"y": -2.592,
+			"z": 2.592
+		}
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.462,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.4
+	}
+}

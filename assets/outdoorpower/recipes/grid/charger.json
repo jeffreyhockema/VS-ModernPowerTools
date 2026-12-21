@@ -1,0 +1,22 @@
+[
+	{
+		"ingredientPattern": "CPC",
+		"ingredients": {
+			"C": {
+				"type": "item",
+				"code": "game:metalplate-copper"
+			},
+			"P": {
+				"type": "item",
+				"code": "game:metalplate-iron"
+			}
+		},
+		"width": 3,
+		"height": 1,
+		"output": {
+			"type": "block",
+			"code": "outdoorpower:charger-none-off-north",
+			"quantity": 1
+		}
+	}
+]

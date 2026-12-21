@@ -36,7 +36,7 @@
 			"base": "outdoorpower:item/mower-paint-{color}"
 		}
 	},
-	"durability": 4000,
+	"durability": 1500,
 	"maxstacksize": 1,
 	"materialDensity": 1200,
 	"attributes": {
@@ -45,7 +45,7 @@
 			"Model": "mower",
 			"CutRadius": 0.95,
 			"DropShare": 1,
-			"RepairShare": 0.34
+			"TankLitres": 1
 		},
 		"rotateWhenFalling": false,
 		"handbook": {

@@ -1,0 +1,26 @@
+[
+	{
+		"ingredientPattern": "QCQ,_R_,R_R",
+		"ingredients": {
+			"Q": {
+				"type": "item",
+				"code": "game:clearquartz"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:metalplate-copper"
+			},
+			"R": {
+				"type": "item",
+				"code": "game:rod-iron"
+			}
+		},
+		"width": 3,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "outdoorpower:worklight-none-off-north",
+			"quantity": 1
+		}
+	}
+]

@@ -1,0 +1,133 @@
+{
+	"code": "batterysmall",
+	"class": "OpeBatteryPack",
+	"tags": [
+		"outdoorpower-battery"
+	],
+	"shape": {
+		"base": "outdoorpower:item/batterysmall",
+		"ignoreElements": [
+			"Charge1*",
+			"Charge2*",
+			"Charge3*",
+			"Charge4*"
+		]
+	},
+	"textures": {
+		"base": {
+			"base": "outdoorpower:item/batterysmall-base"
+		}
+	},
+	"durability": 400,
+	"maxstacksize": 1,
+	"materialDensity": 2000,
+	"attributes": {
+		"chargable": true,
+		"groundStorageTransform": {
+			"translation": {
+				"x": 0,
+				"y": 0.002,
+				"z": 0
+			},
+			"origin": {
+				"x": 0.5,
+				"y": 0,
+				"z": 0.5
+			},
+			"scale": 0.6
+		},
+		"handbook": {
+			"groupBy": [
+				"batterysmall"
+			]
+		}
+	},
+	"behaviors": [
+		{
+			"name": "GroundStorable",
+			"properties": {
+				"layout": "Quadrants",
+				"collisionBox": {
+					"x1": 0,
+					"y1": 0,
+					"z1": 0,
+					"x2": 1,
+					"y2": 0.25,
+					"z2": 1
+				}
+			}
+		}
+	],
+	"creativeinventory": {
+		"general": [
+			"*"
+		],
+		"items": [
+			"*"
+		],
+		"tools": [
+			"*"
+		],
+		"outdoorpower": [
+			"*"
+		]
+	},
+	"tpHandTransform": {
+		"translation": {
+			"x": -0.833,
+			"y": -0.117,
+			"z": -0.833
+		},
+		"rotation": {
+			"x": -1.218,
+			"y": 178.058,
+			"z": 44.997
+		},
+		"origin": {
+			"x": 0.5,
+			"y": 0.07,
+			"z": 0.5
+		},
+		"scale": 0.6
+	},
+	"guiTransform": {
+		"translation": {
+			"x": 3.105,
+			"y": 0.081,
+			"z": 0
+		},
+		"rotation": {
+			"x": 25,
+			"y": 40,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.501,
+			"y": 0.077,
+			"z": 0.5
+		},
+		"scaleXyz": {
+			"x": 4.301,
+			"y": -4.301,
+			"z": 4.301
+		}
+	},
+	"groundTransform": {
+		"translation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"rotation": {
+			"x": 0,
+			"y": 0,
+			"z": 0
+		},
+		"origin": {
+			"x": 0.501,
+			"y": 0,
+			"z": 0.5
+		},
+		"scale": 2.4
+	}
+}

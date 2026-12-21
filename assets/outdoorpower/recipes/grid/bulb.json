@@ -1,0 +1,26 @@
+[
+	{
+		"ingredientPattern": "Q,C,T",
+		"ingredients": {
+			"Q": {
+				"type": "item",
+				"code": "game:clearquartz"
+			},
+			"C": {
+				"type": "item",
+				"code": "game:metalplate-copper"
+			},
+			"T": {
+				"type": "item",
+				"code": "game:flaxtwine"
+			}
+		},
+		"width": 1,
+		"height": 3,
+		"output": {
+			"type": "block",
+			"code": "outdoorpower:bulb-off",
+			"quantity": 2
+		}
+	}
+]

@@ -73,7 +73,14 @@ namespace OutdoorPower
             }
 
             bool throttle = Throttle && !(tool.Spec.Electric && entity.IsEyesSubmerged());
-            if (!throttle) shaped = false;
+            if (!throttle) { shaped = false; toldEmpty = false; }
+            if (Fuel.Empty(sapi, slot.Itemstack, player))
+            {
+                // out of fuel or charge: the engine dies, it will not start, and the tool stays whole
+                if (Engine.State != EngineState.Off) Engine.Stop(Now);
+                if (throttle && !toldEmpty) { toldEmpty = true; Tell(tool.Spec.Electric ? (Fuel.PackIn(sapi, slot.Itemstack) == null ? "error-nopack" : "error-flat") : "error-nofuel"); }
+                throttle = false;
+            }
             Engine.Electric = tool.Spec.Electric;
             if (Engine.Running && entity.IsEyesSubmerged()) Engine.Stop(Now);
             if (throttle && !Engine.Electric && Engine.State == EngineState.Off) Pull();
@@ -103,21 +110,27 @@ namespace OutdoorPower
             if (entity.WatchedAttributes.GetInt(EngineSync.Key) != v) entity.WatchedAttributes.SetInt(EngineSync.Key, v);
         }
 
-        /// <summary>Books the wear on the stack, about once a second: every change is sent to the client.</summary>
+        /// <summary>Takes the fuel used from the tank, about once a second: every change is sent to the client. The tool never wears.</summary>
         void Settle(float dt, IPowerTool tool, ItemSlot slot)
         {
-            if (Creative) { wearDue = 0; return; }
+            if (Creative || !Fuel.Used(sapi)) { wearDue = 0; return; }
             saveIn -= dt;
-            int wear = (int)wearDue;
-            if (wear < 1) return;
-            if (saveIn > 0 && Engine.Running && slot.Itemstack.Collectible.GetRemainingDurability(slot.Itemstack) > wear) return;
+            int used = (int)wearDue;
+            if (used < 1) return;
+            ItemStack s = slot.Itemstack;
+            int left = s.Collectible.GetRemainingDurability(s);
+            if (saveIn > 0 && Engine.Running && left > used) return;
             saveIn = 1;
-            wearDue -= wear;
-            slot.Itemstack.Collectible.DamageItem(sapi.World, player.Entity, slot, wear);
+            wearDue -= used;
+            s.Collectible.SetDurability(s, Math.Max(0, left - used));
+            slot.MarkDirty();
         }
 
-        /// <summary>The grinder applies the setting itself, as the game wears it too.</summary>
-        void Wear(float amount) => wearDue += amount * (tool is ItemAngleGrinder ? 1 : sys.Config.Wear);
+        /// <summary>Fuel or charge for this much work (a log, a rock, a plant).</summary>
+        void Wear(float work) => wearDue += work * tool.Spec.FuelPerWork * sys.Config.FuelUse;
+
+        /// <summary>The press of the button that was already told the tank is empty.</summary>
+        bool toldEmpty;
 
         void Forget()
         {
@@ -185,7 +198,6 @@ namespace OutdoorPower
             bool leaves = block.BlockMaterial is EnumBlockMaterial.Leaves or EnumBlockMaterial.Plant;
             if (!wood && !leaves)
             {
-                if (IsHard(block)) Wear(dt * 4);   // sparks (drawn by the clients) and a chain that suffers
                 Forget();
                 return false;
             }
@@ -251,7 +263,6 @@ namespace OutdoorPower
         {
             if (bsel == null) return false;
             IBlockAccessor ba = sapi.World.BlockAccessor;
-            if (IsHard(ba.GetBlock(bsel.Position))) Wear(dt * 1.5f);
 
             ToolSpec spec = tool.Spec;
             // the line leaves a lawn behind, the blade bare ground

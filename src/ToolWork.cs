@@ -38,7 +38,6 @@ namespace OutdoorPower
             float speed = tool.Spec.SpeedIn(block);
             if (!shape && speed <= 0 || block.RequiredMiningTier > slot.Itemstack.Collectible.ToolTier)
             {
-                if (IsHard(block) && kind is ToolKind.CircularSaw or ToolKind.RecipSaw) Wear(dt * 2);
                 Forget();
                 return false;
             }

@@ -34,7 +34,7 @@
 		}
 	},
 	"tool": "Axe",
-	"durability": 3000,
+	"durability": 500,
 	"maxstacksize": 1,
 	"materialDensity": 2400,
 	"attributes": {
@@ -43,7 +43,7 @@
 			"Model": "chainsaw",
 			"Reach": 4.3,
 			"CutSeconds": 0.45,
-			"RepairShare": 0.34
+			"TankLitres": 0.53
 		},
 		"heldItemPitchFollow": 0.75,
 		"rotateWhenFalling": false,

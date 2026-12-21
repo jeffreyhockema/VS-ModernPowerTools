@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using ProtoBuf;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.Server;
 
 namespace OutdoorPower
@@ -25,6 +26,7 @@ namespace OutdoorPower
         public OpeClientConfig ClientConfig { get; private set; } = new();
         public Felling Felling { get; private set; }
         public Rubble Rubble { get; private set; }
+        public Power Power { get; private set; }
 
         ICoreAPI api;
         ICoreServerAPI sapi;
@@ -40,6 +42,16 @@ namespace OutdoorPower
             api.RegisterItemClass("OpePowerTool", typeof(ItemPowerTool));
             api.RegisterItemClass("OpeAngleGrinder", typeof(ItemAngleGrinder));
             api.RegisterItemClass("OpeLawnMower", typeof(ItemLawnMower));
+            api.RegisterItemClass("OpeBatteryPack", typeof(ItemBatteryPack));
+            api.RegisterBlockClass("OpeFuelCan", typeof(BlockFuelCan));
+            api.RegisterItemClass("OpeFlashlight", typeof(ItemFlashlight));
+            api.RegisterBlockClass("OpeGenerator", typeof(BlockGenerator));
+            api.RegisterBlockEntityClass("OpeGenerator", typeof(BlockEntityGenerator));
+            api.RegisterBlockClass("OpeConsumer", typeof(BlockConsumer));
+            api.RegisterBlockClass("OpeBulb", typeof(BlockBulb));
+            api.RegisterBlockEntityClass("OpeCharger", typeof(BlockEntityCharger));
+            api.RegisterBlockEntityClass("OpeBulb", typeof(BlockEntityBulb));
+            api.RegisterBlockEntityClass("OpeWorkLight", typeof(BlockEntityWorkLight));
             api.RegisterEntity("OpeLawnMower", typeof(EntityLawnMower));
             api.Network.RegisterChannel(ModId)
                 .RegisterMessageType<OpeConfig>()
@@ -64,13 +76,40 @@ namespace OutdoorPower
 
         // ---- server
 
+        /// <summary>Marks the liquids of the setting as engine fuel; the clients get the attribute with the item types.</summary>
+        public override void AssetsFinalize(ICoreAPI api)
+        {
+            if (api.Side != EnumAppSide.Server) return;
+            Config = LoadConfig<OpeConfig>(ServerFile);
+            Config.Sanitize();
+            foreach (var (code, factor) in Config.MotorFuels)
+            {
+                if (api.World.GetItem(new AssetLocation(code)) is not { } item) continue;
+                item.Attributes ??= new JsonObject(new Newtonsoft.Json.Linq.JObject());
+                if (item.Attributes.Token is Newtonsoft.Json.Linq.JObject o) o[Fuel.Attr] = factor;
+            }
+        }
+
         public override void StartServerSide(ICoreServerAPI api)
         {
             sapi = api;
-            Config = LoadConfig<OpeConfig>(ServerFile);
-            Config.Sanitize();
             Felling = new Felling(api);
             Rubble = new Rubble(api);
+            Power = new Power(this);
+            double lastHours = -1;
+            api.Event.RegisterGameTickListener(_ =>
+            {
+                // flashlights drain by game time while they are on, in either hand
+                double now = api.World.Calendar.TotalHours;
+                float hours = lastHours < 0 ? 0 : (float)Math.Clamp(now - lastHours, 0, 24);
+                lastHours = now;
+                foreach (IPlayer p in api.World.AllOnlinePlayers)
+                {
+                    if (p.Entity == null) continue;
+                    ItemFlashlight.Drain(api, p.Entity.RightHandItemSlot, hours, p);
+                    ItemFlashlight.Drain(api, p.Entity.LeftHandItemSlot, hours, p);
+                }
+            }, 1000);
             IServerNetworkChannel channel = api.Network.GetChannel(ModId);
             channel.SetMessageHandler<ThrottleMsg>((player, msg) =>
             {

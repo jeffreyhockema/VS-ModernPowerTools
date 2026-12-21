@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "Light": [
+   "LightOff",
+   "LightOn"
+  ]
+ },
+ "anchors": {
+  "lamp": [
+   8,
+   5.3,
+   8
+  ],
+  "ceiling": [
+   8,
+   16,
+   8
+  ]
+ }
+}

@@ -17,17 +17,25 @@ namespace OutdoorPower
         /// <summary>How far the starter cord is out, 0..3.</summary>
         public int Cord;
         public bool LeverOn, BagFull;
+        /// <summary>Battery packs and the flashlight: lights lit on the pack (0..4), the lamp on, the large pack fitted.</summary>
+        public int Charge;
+        public bool LightOn, PackLarge;
 
         /// <summary>The engine's turns so far, how hard it shakes (0 to 1), and the jolt when it fires up or the throttle opens (0 to 1).</summary>
         public float Phase, Shake, Kick;
 
-        public int Key => Spin | Chain << 3 | Cord << 5 | (LeverOn ? 128 : 0) | (BagFull ? 256 : 0);
-        public static ToolFrame FromKey(int key) => new() { Spin = key & 7, Chain = key >> 3 & 3, Cord = key >> 5 & 3, LeverOn = (key & 128) != 0, BagFull = (key & 256) != 0 };
+        public int Key => Spin | Chain << 3 | Cord << 5 | (LeverOn ? 128 : 0) | (BagFull ? 256 : 0) | Charge << 9 | (LightOn ? 4096 : 0) | (PackLarge ? 8192 : 0);
+        public static ToolFrame FromKey(int key) => new()
+        {
+            Spin = key & 7, Chain = key >> 3 & 3, Cord = key >> 5 & 3, LeverOn = (key & 128) != 0, BagFull = (key & 256) != 0,
+            Charge = key >> 9 & 7, LightOn = (key & 4096) != 0, PackLarge = (key & 8192) != 0,
+        };
 
         /// <summary>The group of the family that shows.</summary>
         public string Shown(string family, List<string> groups)
         {
-            int i = family switch { "Spin" => Spin, "Chain" => Chain, "Cord" => Cord, "Lever" => LeverOn ? 1 : 0, "Bag" => BagFull ? 1 : 0, _ => 0 };
+            int i = family switch { "Spin" => Spin, "Chain" => Chain, "Cord" => Cord, "Lever" => LeverOn ? 1 : 0, "Bag" => BagFull ? 1 : 0,
+                "Charge" => Charge, "Light" => LightOn ? 1 : 0, "Pack" => PackLarge ? 1 : 0, _ => 0 };
             return groups[Math.Min(i, groups.Count - 1)];
         }
 
