@@ -1,9 +1,12 @@
 {
 	"version": 1,
 	"entries": [
+		{ "code": "outdoorpower:jerrycan", "kinds": ["fuel"], "chance": 0.5, "attributes": { "opeFill": { "min": 5, "max": 20 } }, "group": "can", "scaleBy": "outdoorpower:ruinLootMult" },
+		{ "code": "outdoorpower:jerrycan", "kinds": ["carrepair"], "chance": 0.25, "attributes": { "opeFill": { "min": 5, "max": 20 } }, "group": "can", "scaleBy": "outdoorpower:ruinLootMult" },
+		{ "code": "outdoorpower:fuelcan", "kinds": ["hardware"], "chance": 0.1, "attributes": { "opeFill": { "min": 1, "max": 5 } }, "group": "can", "scaleBy": "outdoorpower:ruinLootMult" },
 		{ "code": "outdoorpower:fuelcan", "kinds": ["home"], "chance": 0.006, "attributes": { "opeFill": { "min": 0.5, "max": 3 } }, "group": "can", "scaleBy": "outdoorpower:ruinLootMult" },
 		{ "code": "outdoorpower:fuelcan", "kinds": ["farm", "garage"], "chance": 0.04, "attributes": { "opeFill": { "min": 1, "max": 5 } }, "group": "can", "scaleBy": "outdoorpower:ruinLootMult" },
 		{ "code": "outdoorpower:jerrycan", "kinds": ["farm", "garage", "industrial", "big"], "chance": 0.02, "attributes": { "opeFill": { "min": 3, "max": 15 } }, "group": "can", "scaleBy": "outdoorpower:ruinLootMult" },
-		{ "code": "outdoorpower:jerrycan", "kinds": ["commercial", "fuel"], "chance": 0.03, "attributes": { "opeFill": { "min": 5, "max": 20 } }, "group": "can", "scaleBy": "outdoorpower:ruinLootMult" }
+		{ "code": "outdoorpower:jerrycan", "kinds": ["commercial"], "chance": 0.03, "attributes": { "opeFill": { "min": 5, "max": 20 } }, "group": "can", "scaleBy": "outdoorpower:ruinLootMult" }
 	]
 }
