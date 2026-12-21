@@ -45,7 +45,7 @@ whole but will not run. In creative mode, and with `FuelUse` at 0, no fuel is us
 | Generator | Right-click with a can to pour fuel in, with an empty hand to start or stop it. It burns more under load, keeps running while its area is loaded, and powers everything within 50 blocks |
 | Charger | Right-click with a pack to put it on, with an empty hand to take it off. Charges while a generator in reach runs |
 | Work light | Right-click with a pack to put it in, with an empty hand to switch it; sneak + right-click takes the pack out. Runs on a generator in reach, else on its pack |
-| With Electrical Progressive | Lay its 128 V cable on the floor up to the generator: it feeds the network with what chargers and lights nearby leave over. Its charger fills our packs |
+| With Electrical Progressive | Lay its 128 V cable on the floor up to the generator: it feeds the network with what chargers and lights nearby leave over. Its charger fills our packs; keep it under a roof, that mod burns out unprotected devices in the rain |
 | Bulb on a cord | Hangs under any block; lights while a generator in reach runs |
 | Flashlight | Right-click to switch it |
 

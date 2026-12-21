@@ -40,6 +40,9 @@ ZIP = None
 EXTRA = []
 
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # block info of other mods holds characters the console lacks
+
+
 def prepare_mods(mods, root):
     """Client and server mods: the mod zip and the ShotBot fork (its server half adds the /shot staging commands)."""
     os.makedirs(mods, exist_ok=True)
