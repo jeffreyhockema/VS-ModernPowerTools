@@ -25,6 +25,8 @@ namespace OutdoorPower
         public float SalvageChance = 0.5f;
         /// <summary>Blocks a running generator's power reaches: chargers, bulbs and work lights within this distance are fed.</summary>
         public float PowerRadius = 50;
+        /// <summary>Multiplies how often fuel cans turn up in the ruins of the Real World mod (0 = none). With FuelUse 0 there are none either.</summary>
+        public float RuinFuelLootMult = 1f;
         /// <summary>The mower slows its operator down by this share while it is cutting.</summary>
         public float MowerSlowdown = 0.12f;
         /// <summary>Bundles of dry grass the mower's bag holds.</summary>
@@ -54,6 +56,7 @@ namespace OutdoorPower
             JackhammerCaveIns = Clamp(JackhammerCaveIns, 0, 100);
             SalvageChance = Clamp(SalvageChance, 0, 1);
             PowerRadius = Clamp(PowerRadius, 1, 256);
+            RuinFuelLootMult = Clamp(RuinFuelLootMult, 0, 100);
             MowerSlowdown = Clamp(MowerSlowdown, 0, 0.9f);
             BagCapacity = System.Math.Clamp(BagCapacity, 1, 4096);
         }

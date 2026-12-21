@@ -96,6 +96,8 @@ namespace OutdoorPower
             Felling = new Felling(api);
             Rubble = new Rubble(api);
             Power = new Power(this);
+            // read by the Real World mod for config/realworld-ruinloot.json; no fuel used, no fuel to find
+            api.World.Config.SetFloat("outdoorpower:ruinLootMult", Config.FuelUse > 0 ? Config.RuinFuelLootMult : 0);
             double lastHours = -1;
             api.Event.RegisterGameTickListener(_ =>
             {

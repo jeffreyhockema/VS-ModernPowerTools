@@ -81,7 +81,8 @@ R = 2 resin (fuel can), iron rod (jerrycan, large generator, work light); P = ir
 ## Settings
 
 `ModConfig/outdoorpower.json` on the server: `FuelUse` (1 = as above, 2 = twice as thirsty, 0 = no fuel), `MotorFuels`
-(liquids that run the engines, and how far a litre goes against petrol), `PowerRadius` (50), `SawSpeed`, `EasyStart`,
+(liquids that run the engines, and how far a litre goes against petrol), `PowerRadius` (50), `RuinFuelLootMult`
+(fuel cans in the ruins of the Real World mod, 0 = none), `SawSpeed`, `EasyStart`,
 `IdleShutoffSeconds`, `CreatureDamage`, `MaxTreeBlocks`, `JackhammerCaveIns`, `SalvageChance`, `MowerSlowdown`, `BagCapacity`.
 The world's tool mining speed and a class's mining speed count for the saws and the jackhammer too.
 How fast a tool is in which material: `attributes.ope.Speeds` of its item type. What masonry breaks into: `config/rubble.json`.
