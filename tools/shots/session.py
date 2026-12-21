@@ -37,20 +37,25 @@ import rig  # noqa: E402
 SHOTBOT_OUT = os.path.join(HERE, "shotbot", "out", "Mods", "shotbot")
 VD = 192
 ZIP = None
+EXTRA = []
 
 
 def prepare_mods(mods, root):
     """Client and server mods: the mod zip and the ShotBot fork (its server half adds the /shot staging commands)."""
     os.makedirs(mods, exist_ok=True)
-    for old in glob.glob(os.path.join(mods, "outdoorpower_*.zip")):
+    for old in glob.glob(os.path.join(mods, "*.zip")):
         os.remove(old)
     shutil.copy(ZIP, mods)
+    for z in EXTRA:
+        shutil.copy(z, mods)
     shutil.rmtree(os.path.join(mods, "shotbot"), ignore_errors=True)
     shutil.copytree(SHOTBOT_OUT, os.path.join(mods, "shotbot"))
     smods = os.path.join(root, "servermods")
     shutil.rmtree(smods, ignore_errors=True)
     os.makedirs(smods)
     shutil.copy(ZIP, smods)
+    for z in EXTRA:
+        shutil.copy(z, smods)
     shutil.copytree(SHOTBOT_OUT, os.path.join(smods, "shotbot"))
     return smods
 
@@ -189,9 +194,11 @@ def main():
     ap.add_argument("--port", type=int, default=42991)
     ap.add_argument("--vd", type=int, default=VD)
     ap.add_argument("--zip", default=None)
+    ap.add_argument("--with", dest="extra", nargs="*", default=[], help="zips of other mods to load too (their own rules apply: only for testing)")
     ap.add_argument("--playstyle", default="creativebuilding", help="e.g. surviveandbuild (then /gamemode creative)")
     a = ap.parse_args()
     VD = a.vd
+    EXTRA[:] = [os.path.abspath(z) for z in a.extra]
     ZIP = os.path.abspath(a.zip) if a.zip else sorted(glob.glob(os.path.join(REPO, "bin", "Release", "outdoorpower_*.zip")), key=os.path.getmtime)[-1]
     a.mods = os.path.join(ROOT, "clientmods")
     a.world = {"worldType": "standard", "playStyle": a.playstyle}

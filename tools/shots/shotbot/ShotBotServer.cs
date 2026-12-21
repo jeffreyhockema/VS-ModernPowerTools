@@ -273,6 +273,15 @@ public class ShotBotServerSystem : ModSystem
                 ba.SetBlock(b.Id, p);
                 return "placed " + b.Code + " at " + p;
             }
+            case "placeat":
+            {
+                // /shot placeat dx dy dz code hx hy hz: places that block as a player clicking at that point of the cell would
+                BlockPos p = at.AddCopy((int)D(w[1]), (int)D(w[2]), (int)D(w[3]));
+                Block b = sapi.World.GetBlock(new AssetLocation(w[4])) ?? throw new Exception("no " + w[4]);
+                var sel = new BlockSelection { Position = p, Face = BlockFacing.UP, HitPosition = new Vec3d(D(w[5]), D(w[6]), D(w[7])) };
+                bool ok = b.DoPlaceBlock(sapi.World, player, sel, new ItemStack(b, 8));
+                return "placeat " + ok + ": " + ba.GetBlock(p).Code;
+            }
             case "info":
             {
                 // /shot info dx dy dz: the block there and what it says about itself

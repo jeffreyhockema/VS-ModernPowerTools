@@ -23,6 +23,7 @@
 	"materialDensity": 2000,
 	"attributes": {
 		"chargable": true,
+		"consume": 36,
 		"groundStorageTransform": {
 			"translation": {
 				"x": 0,

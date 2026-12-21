@@ -72,9 +72,16 @@ namespace OutdoorPower
         /// <summary>Litres of petrol (or what other fuel is worth in petrol) in the tank.</summary>
         public float Litres;
         public bool Running { get; private set; }
-        /// <summary>Watts taken this second (server).</summary>
+        /// <summary>Watts taken without wires this second (server).</summary>
         public float Load;
-        float shownLoad;
+        /// <summary>Watts left for the cables of another mod's network: what is in reach without wires comes first.</summary>
+        public float Spare { get; private set; }
+        float shownLoad, cableSum;
+        int cableCount;
+
+        /// <summary>Another mod's network takes this many watts for the moment (several times a second).</summary>
+        public void CableOrder(float watts) { cableSum += Math.Max(0, watts); cableCount++; }
+
         double lastHours = -1;
         ILoadedSound sound;
 
@@ -88,6 +95,7 @@ namespace OutdoorPower
             if (api.Side == EnumAppSide.Server)
             {
                 Sys.Power?.Add(this);
+                Sys.Electric?.Add(this);
                 RegisterGameTickListener(Tick, 1000);
             }
             else
@@ -102,8 +110,9 @@ namespace OutdoorPower
             double now = Api.World.Calendar.TotalHours;
             double hours = lastHours < 0 ? 0 : Math.Clamp(now - lastHours, 0, 24 * 30);
             lastHours = now;
-            shownLoad = Load;
-            Load = 0;
+            shownLoad = Load + (cableCount > 0 ? cableSum / cableCount : 0);
+            Spare = Running ? Math.Max(0, Watts - Load) : 0;
+            Load = cableSum = cableCount = 0;
             if (!Running) return;
             float share = GameMath.Clamp(shownLoad / Math.Max(1, Watts), 0, 1);
             // the real rate per hour of play (a game hour is two real minutes at the default calendar speed)
@@ -117,6 +126,7 @@ namespace OutdoorPower
         {
             if (Running == on) return;
             Running = on;
+            if (!on) Spare = 0;
             Api.World.PlaySoundAt(new AssetLocation("outdoorpower", $"sounds/{Gen.Sounds}/{(on ? "start" : "stop")}"), Pos.X + 0.5, Pos.InternalY + 0.5, Pos.Z + 0.5, null, true, 24);
             MarkDirty(true);
         }
@@ -190,6 +200,7 @@ namespace OutdoorPower
         {
             base.OnBlockRemoved();
             Sys?.Power?.Remove(this);
+            if (Api?.Side == EnumAppSide.Server) Sys?.Electric?.Remove(this);
             sound?.Stop();
             sound?.Dispose();
         }
@@ -198,6 +209,7 @@ namespace OutdoorPower
         {
             base.OnBlockUnloaded();
             Sys?.Power?.Remove(this);
+            if (Api?.Side == EnumAppSide.Server) Sys?.Electric?.Unload(this);
             sound?.Dispose();
         }
 

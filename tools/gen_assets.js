@@ -313,14 +313,15 @@ for (const [id, litres, mat, yaw] of [['fuelcan', 5, 'Other', 90], ['jerrycan', 
   }, solidNot));
 }
 
-// battery packs: their durability is their charge (ItemBatteryPack.cs); "chargable" lets Electrical Progressive's charger fill them
+// battery packs: their durability is their charge (ItemBatteryPack.cs); "chargable" lets Electrical Progressive's charger fill them,
+// "consume" is its joules per point: about as fast as our own charger
 for (const [id, cap] of [['batterysmall', 400], ['batterylarge', 1000]]) {
   if (!has(id)) continue;
   const a = anchors(id);
   write(`itemtypes/${id}.json`, {
     code: id, class: 'OpeBatteryPack', tags: ['outdoorpower-battery'], shape: { base: 'outdoorpower:item/' + id, ignoreElements: ignore(id) },
     textures: { base: { base: `outdoorpower:item/${id}-base` } }, durability: cap, maxstacksize: 1, materialDensity: 2000,
-    attributes: { chargable: true, groundStorageTransform: standing(a.base, 0.6), handbook: { groupBy: [id] } },
+    attributes: { chargable: true, consume: 36, groundStorageTransform: standing(a.base, 0.6), handbook: { groupBy: [id] } },
     behaviors: [quadrants], creativeinventory: creative,
     tpHandTransform: upright(a.gripR, 90, 0.6), guiTransform: gui(id, { tiltX: 25, tiltY: 40, fill: 0.8 }), groundTransform: dropped(id, 2.4),
   });

@@ -34,6 +34,14 @@ namespace OutdoorPower
             int lit = Lights(itemstack);
             if (lit > 0 && meshes?.Get(new ToolFrame { Charge = lit }) is { } m) renderinfo.ModelRef = m;
         }
+
+        /// <summary>A full pack carries no number, which Electrical Progressive's charger would read as empty: write it down.</summary>
+        public override void OnModifiedInInventorySlot(IWorldAccessor world, ItemSlot slot, ItemStack extractedStack = null)
+        {
+            base.OnModifiedInInventorySlot(world, slot, extractedStack);
+            if (world.Side == EnumAppSide.Server && slot.Itemstack is { } s && !s.Attributes.HasAttribute("durability")) SetDurability(s, GetMaxDurability(s));
+        }
+
         public override void DamageItem(IWorldAccessor world, Vintagestory.API.Common.Entities.Entity byEntity, ItemSlot itemSlot, int amount = 1, bool destroyOnZeroDurability = true)
         {
             if (itemSlot.Itemstack == null) return;
