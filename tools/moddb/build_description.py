@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 
 INK, PAPER, LINE, DARK, GOLD, CREAM = "#23251f", "#fbfaf5", "#dcd8c8", "#22261f", "#d9a84a", "#e9e4d2"
-BOX = f"margin: 20px 32px; background: #ffffff; border: 1px solid {LINE}; border-radius: 12px; overflow: hidden;"
+BOX = f"margin: 20px 3%; background: #ffffff; border: 1px solid {LINE}; border-radius: 12px; overflow: hidden;"
 HEAD = (f"padding: 12px 20px; background: {DARK}; color: {GOLD}; font-weight: 800; font-size: 1.05em; "
         f"letter-spacing: 0.02em; border-left: 6px solid {GOLD};")
 GRID = "padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 14px;"
@@ -42,7 +42,7 @@ def build(img_base, links):
 
     def card(f, alt, title, text, cols=3):
         basis = {3: "calc(33.3% - 14px)", 2: "calc(50% - 14px)", 1: "100%"}[cols]
-        mn = {3: 240, 2: 280, 1: 280}[cols]
+        mn = {3: 200, 2: 220, 1: 220}[cols]
         return (f'<div style="flex: 1 1 {basis}; min-width: {mn}px; {CARD}"><img style="{IMG}" src="{img(f)}" alt="{e(alt)}" width="1280" />\n'
                 f'<div style="{CAP}"><strong style="font-size: 1.08em;">{e(title)}</strong><br />{text}</div>\n</div>')
 
@@ -76,15 +76,17 @@ def build(img_base, links):
     out.append(f'<div style="max-width: 1080px; margin: 0 auto; font-family: Inter, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; '
                f'font-size: 16.5px; line-height: 1.65; color: {INK}; background: {PAPER}; border: 1px solid {LINE}; border-radius: 16px; '
                f'overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.07);"><img style="{IMG}" src="{img("hero.jpg")}" alt="Modern Power Tools" width="1280" />')
-    out.append('<div style="padding: 28px 32px 8px;">')
+    out.append('<div style="padding: 28px 3% 8px;">')
     out.append('<p style="margin: 0 0 8px; font-size: 1.65em; font-weight: bold; line-height: 1.2; letter-spacing: -0.01em;">Pull the cord. Fell the tree.</p>')
-    out.append('<p style="margin: 0 0 18px; font-size: 1.1em; color: #4b4e44;">Ten power tools for clearing land, breaking rock and cutting wood. '
-               'Seven run on petrol and start with a pull of the cord; three are cordless and run on battery packs. '
-               'Fuel cans, generators, a charger, bulbs and a work light keep them going.</p>')
+    out.append('<p style="margin: 0 0 10px; font-size: 1.1em; color: #4b4e44;">Drop a whole oak with the chainsaw. Saw logs into boards where they lie, '
+               'mow the lawn, harvest a field and lift stone out of a hillside a block at a time. When the sun goes down, start the generator, '
+               'switch on the workshop lights and put your packs on charge.</p>')
+    out.append('<p style="margin: 0 0 18px; color: #4b4e44;">Seven of the ten tools run on petrol and start with a pull of the cord; three are cordless and run on battery packs. '
+               'Nothing wears out: an empty tool simply waits for fuel or a charged pack. Buy full cans from traders, or distil Aqua Vitae and pour that in.</p>')
     out.append('<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 16px;">')
     out.append(tile("10", "power tools, six colours each"))
+    out.append(tile("0", "wear: nothing breaks"))
     out.append(tile("1", "cut fells a whole tree"))
-    out.append(tile("50", "blocks of reach for a generator"))
     out.append("</div>")
     if links:
         out.append('<div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px;">'
@@ -95,12 +97,11 @@ def build(img_base, links):
                'Install on the server and on every client, with the same version for everyone. No other mods required.</p>')
     out.append("</div>")
 
-    out.append('<div style="margin: 20px 32px; background: #fff1d6; border: 1px solid #e0a93a; border-radius: 12px; overflow: hidden;">\n'
+    out.append('<div style="margin: 20px 3%; background: #fff1d6; border: 1px solid #e0a93a; border-radius: 12px; overflow: hidden;">\n'
                f'<div style="padding: 12px 20px; background: #e7a537; color: {DARK}; font-weight: 800; font-size: 1.05em; letter-spacing: 0.02em;">'
                f'Pre-release {e(ver)}, for testers</div>\n<div style="padding: 14px 20px 6px;">\n'
-               '<p style="margin: 0 0 10px;"><strong>Back up your world</strong> and expect the balance, the fuel use and the sounds to keep changing until 1.0. '
-               'Most wanted feedback: how fast the tools feel next to the game\'s own, how long a tank or a pack lasts in your play, the generators, the sounds, and '
-               'multiplayer. Tell us in the comments.</p>\n</div>\n</div>')
+               '<p style="margin: 0 0 10px;"><strong>Back up your world.</strong> The balance, fuel use and sounds may change before 1.0. '
+               'Tell us in the comments how the speed and running times feel in your play, and how multiplayer goes.</p>\n</div>\n</div>')
 
     out.append(section("Trees and brush", grid([
         card("01-chainsaw.jpg", "The chainsaw biting into an oak trunk", "Chainsaw",
@@ -138,9 +139,8 @@ def build(img_base, links):
     ])))
 
     out.append(section("Fuel and power", intro(
-        "The tools never wear out. Their bar shows the fuel in the tank or the charge in the pack, and an empty tool stays whole but won't run. "
-        "A petrol engine stops by itself after 12 seconds of idling, under water, and when you put the tool away. Fill the 5 L can or the 20 L jerrycan from a barrel or bucket of petrol, or of Aqua Vitae, which goes 60% as far. "
-        "Traders sell full cans.") + grid([
+        "A tool's bar shows the fuel in its tank or the charge in its pack; an empty tool stays whole but won't run. "
+        "A petrol engine stops by itself after 12 seconds of idling, under water, and when you put the tool away. Fill the 5 L can or the 20 L jerrycan from a barrel or bucket of petrol, or of Aqua Vitae, which goes 60% as far.") + grid([
         card("11-workshop.jpg", "A workshop at night: a generator, a jerrycan, a charger with a battery pack, hanging bulbs and power tools on racks", "Power without wires",
              "A running generator powers everything within 50 blocks: bulbs that hang under any block, the charger that fills your packs, and the work light, "
              "which also runs on a pack of its own. The small generator is quiet and runs about four game days on its 3.6 L at full load; "
@@ -176,17 +176,6 @@ def build(img_base, links):
              'The saws and the jackhammer follow the world\'s tool mining speed and your class\'s mining speed.</p>')
     out.append(section("How long they run", '<div style="padding: 16px 20px 10px; overflow-x: auto;">\n' + table + "\n</div>"))
 
-    pre = "margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;"
-
-    def recipes(grids):
-        return ('<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 6px;">'
-                + "".join(f'<div style="flex: 1 1 110px;"><strong>{n}</strong><pre style="{pre}">{g}</pre></div>' for n, g in grids) + "</div>")
-    tools = recipes([("Chainsaw", ". L S\nC G S\n. S S"), ("Pole saw", "C . L\nR R G\n. . S"), ("Trimmer", ". . L\nR R G\nT . P"),
-                     ("Brush cutter", ". R L\nR R G\nS . S"), ("Lawn mower", ". L R\nP G R\nP P P"), ("Jackhammer", "R L S\nS G S\nR S ."),
-                     ("Cut-off saw", "D L S\nD G S\n. S S"), ("Angle grinder", "D P L\n. G R"), ("Circular saw", "L P R\nP G ."), ("Recip. saw", "R P L\n. G P")])
-    power = recipes([("Fuel can", "R\nP"), ("Jerrycan", "P R\nP P"), ("Pack 2 Ah", "C L S"), ("Pack 5 Ah", "C L S\nC L S"), ("Flashlight", "Q L\nP C"),
-                     ("Small gen.", "P L P\nP G P\n. C ."), ("Large gen.", "S L S\nS G S\nC R C"), ("Charger", "C P C"), ("Work light", "Q C Q\n. R .\nR . R"),
-                     ("Bulb (2)", "Q\nC\nT")])
     controls = [
         ("Use a tool", "Hold the left mouse button. A petrol engine pulls its cord until it catches, then the button is the throttle"),
         ("Angle grinder", "One press starts one new block; right-click fills back in; the tool mode key (F) sets the size"),
@@ -202,24 +191,24 @@ def build(img_base, links):
     note = 'style="margin: 0 0 10px; font-size: 0.9em; color: #6b6e62;"'
     out.append(section("Getting started", '<div style="padding: 16px 20px 10px;">\n'
                        '<p style="margin: 0 0 6px;"><strong>Creative:</strong> open the "Modern Power Tools" tab. No fuel is used in creative.</p>\n'
-                       '<p style="margin: 0 0 6px;"><strong>Survival:</strong> craft them in a 3&times;3 grid. The leather\'s colour picks the paint; plain leather gives red.</p>\n'
-                       + tools +
-                       f'\n<p {note}>L leather, G temporal gear, S steel plate, P iron plate, C steel chain, R rod (iron for the trimmer, the mower and the battery tools, steel for the rest), '
-                       'T 4 flax twine, D 4 crushed quartz (2 for the grinder)</p>\n'
-                       + power +
-                       f'\n<p {note}>R 2 resin (fuel can) or iron rod, P iron plate, C copper plate, L lead plate (packs) or leather, S 2 sulfur powder (packs) or steel plate, '
-                       'Q clear quartz, G temporal gear, T flax twine</p>\n' + ctable + "\n</div>"))
+                       '<p style="margin: 0 0 12px;"><strong>Survival:</strong> each tool is made around a temporal gear, with leather and iron or steel parts; '
+                       'the leather\'s colour picks the paint, and plain leather gives red. Battery packs take copper, lead and sulfur. '
+                       'The handbook shows every recipe' + (f', and the <a style="color: #9a6f14; font-weight: 600;" href="{links}#readme" target="_blank" rel="noopener">player guide</a> has them all on one page' if links else '') + '.</p>\n'
+                       + ctable + "\n</div>"))
 
-    out.append(section("Servers and other mods", '<div style="padding: 16px 20px 10px;">\n'
-                       '<p style="margin: 0 0 10px;">Server settings are in <code>ModConfig/outdoorpower.json</code>: <code>FuelUse</code> (0 turns fuel off, 2 doubles it), '
-                       'the generators\' reach, saw speed, idle shut-off, damage to creatures, the largest tree the chainsaw fells, cave-ins and more. '
-                       'Engine volume, particles and screen shake are each player\'s own, in <code>ModConfig/outdoorpower-client.json</code>. '
-                       'Land claims, PvP rules and reinforced blocks are respected.</p>\n'
-                       + ul([
-                           f"<strong>{MV}:</strong> its vehicles run on our petrol and its golf cart on our battery packs.",
-                           f"<strong>{RW}:</strong> fuel cans turn up in its ruins, most of all at petrol stations, car repair shops and hardware stores.",
-                           "<strong>Other mods</strong> that provide fuel or electricity work with it: their petrol fills the cans, and their power networks can take a generator's spare output.",
-                       ]) + "\n</div>"))
+    out.append(section("Multiplayer and settings", '<div style="padding: 16px 20px 10px;">\n' + ul([
+        "Land claims, PvP rules and reinforced blocks are respected.",
+        "Server settings are in <code>ModConfig/outdoorpower.json</code>: fuel use (0 turns it off), saw speed, the largest tree the chainsaw fells, "
+        "how often the jackhammer brings a roof down where cave-ins are on, the generators' reach, damage to creatures, idle shut-off and more.",
+        "Engine volume, particles and screen shake are each player's own, in <code>ModConfig/outdoorpower-client.json</code>.",
+    ]) + "\n</div>"))
+
+    more = (f' The <a style="color: #9a6f14; font-weight: 600;" href="{links}#readme" target="_blank" rel="noopener">player guide</a> lists them.' if links else "")
+    out.append(section("Works with", '<div style="padding: 16px 20px 10px;">\n' + ul([
+        f"<strong>{MV}:</strong> its vehicles run on our petrol and its golf cart on our battery packs.",
+        f"<strong>{RW}:</strong> fuel cans turn up in its ruins, most of all at petrol stations, car repair shops and hardware stores.",
+        "<strong>Other mods:</strong> petrol from several fuel mods fills the cans, and a generator can feed Electrical Progressive's power network." + more,
+    ]) + '\n</div>'))
 
     notes = [
         "The sounds are cut from real recordings of chainsaws, trimmers, mowers, saws and generators, all CC0 from Freesound; every one is credited in <code>CREDITS.md</code> inside the download.",
