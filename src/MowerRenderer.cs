@@ -25,6 +25,7 @@ namespace OutdoorPower
         bool inHand;
         double lastX, lastZ;
         readonly float[] model = Mat4f.Create(), wheel = Mat4f.Create(), shadow = Mat4f.Create();
+        static readonly float[] scale = { EntityLawnMower.Scale * 16, EntityLawnMower.Scale * 16, EntityLawnMower.Scale * 16 };
 
         public MowerRenderer(Entity entity, ICoreClientAPI api) : base(entity, api)
         {
@@ -149,13 +150,12 @@ namespace OutdoorPower
             if (body == null) return;
 
             Vec3d cam = capi.World.Player.Entity.CameraPos;
-            float s = EntityLawnMower.Scale * 16;
             Mat4f.Identity(model);
             Mat4f.Translate(model, model, (float)(pos.X - cam.X), (float)(pos.Y - cam.Y) + move.Y, (float)(pos.Z - cam.Z));
             Mat4f.RotateY(model, model, yaw + GameMath.PIHALF);   // the model's front is -X
             Mat4f.RotateZ(model, model, -pitch + turn.Z * 0.4f * GameMath.DEG2RAD);
             Mat4f.RotateX(model, model, turn.X * 0.5f * GameMath.DEG2RAD);
-            Mat4f.Scale(model, model, new[] { s, s, s });
+            Mat4f.Scale(model, model, scale);
             Mat4f.Translate(model, model, -0.5f, 0, -0.5f);
 
             IRenderAPI rpi = capi.Render;

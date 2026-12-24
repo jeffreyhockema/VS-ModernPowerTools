@@ -21,7 +21,8 @@ namespace OutdoorPower
 
         /// <summary>Rated watts, tank litres, litres per real hour at full load (attributes.generator).</summary>
         public float Watts, TankLitres, FullLoadLitres;
-        public string Sounds;
+        /// <summary>Folder of the run, start and stop sounds (Block.Sounds are the place and break sounds).</summary>
+        public string SoundFolder;
         public Vec3f Exhaust;
 
         public override void OnLoaded(ICoreAPI api)
@@ -31,7 +32,7 @@ namespace OutdoorPower
             Watts = g?["watts"].AsFloat(1800) ?? 1800;
             TankLitres = g?["tankLitres"].AsFloat(3.6f) ?? 3.6f;
             FullLoadLitres = g?["fullLoadLitresPerHour"].AsFloat(1.1f) ?? 1.1f;
-            Sounds = g?["sounds"].AsString("generatorsmall") ?? "generatorsmall";
+            SoundFolder = g?["sounds"].AsString("generatorsmall") ?? "generatorsmall";
             float[] e = g?["exhaust"].AsArray<float>();
             Exhaust = e is { Length: 3 } ? new Vec3f(e[0], e[1], e[2]) : new Vec3f(0.5f, 0.5f, 0.5f);
         }
@@ -82,6 +83,7 @@ namespace OutdoorPower
         /// <summary>Another mod's network takes this many watts for the moment (several times a second).</summary>
         public void CableOrder(float watts) { cableSum += Math.Max(0, watts); cableCount++; }
 
+        /// <summary>Calendar hours at the last tick (server). Not saved: the generator burns only while its chunk is loaded.</summary>
         double lastHours = -1;
         ILoadedSound sound;
 
@@ -127,7 +129,7 @@ namespace OutdoorPower
             if (Running == on) return;
             Running = on;
             if (!on) Spare = 0;
-            Api.World.PlaySoundAt(new AssetLocation("outdoorpower", $"sounds/{Gen.Sounds}/{(on ? "start" : "stop")}"), Pos.X + 0.5, Pos.InternalY + 0.5, Pos.Z + 0.5, null, true, 24);
+            Api.World.PlaySoundAt(new AssetLocation("outdoorpower", $"sounds/{Gen.SoundFolder}/{(on ? "start" : "stop")}"), Pos.X + 0.5, Pos.InternalY + 0.5, Pos.Z + 0.5, null, true, 24);
             MarkDirty(true);
         }
 
@@ -177,7 +179,7 @@ namespace OutdoorPower
             {
                 sound = capi.World.LoadSound(new SoundParams
                 {
-                    Location = new AssetLocation("outdoorpower", $"sounds/{Gen.Sounds}/run"),
+                    Location = new AssetLocation("outdoorpower", $"sounds/{Gen.SoundFolder}/run"),
                     ShouldLoop = true, Position = Pos.ToVec3f().Add(0.5f, 0.5f, 0.5f), DisposeOnFinish = false,
                     Volume = Sys.ClientConfig.EngineVolume, Range = 32, SoundType = EnumSoundType.Ambient,
                 });
@@ -203,6 +205,7 @@ namespace OutdoorPower
             if (Api?.Side == EnumAppSide.Server) Sys?.Electric?.Remove(this);
             sound?.Stop();
             sound?.Dispose();
+            sound = null;
         }
 
         public override void OnBlockUnloaded()
@@ -210,7 +213,9 @@ namespace OutdoorPower
             base.OnBlockUnloaded();
             Sys?.Power?.Remove(this);
             if (Api?.Side == EnumAppSide.Server) Sys?.Electric?.Unload(this);
+            sound?.Stop();
             sound?.Dispose();
+            sound = null;
         }
 
         public override void ToTreeAttributes(ITreeAttribute tree)
@@ -219,7 +224,6 @@ namespace OutdoorPower
             tree.SetFloat("litres", Litres);
             tree.SetBool("running", Running);
             tree.SetFloat("load", shownLoad);
-            tree.SetDouble("lastHours", lastHours);
         }
 
         public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor worldAccessForResolve)
@@ -228,7 +232,6 @@ namespace OutdoorPower
             Litres = tree.GetFloat("litres");
             Running = tree.GetBool("running");
             shownLoad = tree.GetFloat("load");
-            lastHours = tree.GetDouble("lastHours", -1);
             if (Api != null) UpdateSound();
         }
 

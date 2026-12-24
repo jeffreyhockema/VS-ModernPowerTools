@@ -228,17 +228,17 @@ shaped('worklight', 'QCQ,_R_,R_R', { Q: G('clearquartz'), C: G('metalplate-coppe
 shaped('bulb', 'Q,C,T', { Q: G('clearquartz'), C: G('metalplate-copper'), T: G('flaxtwine') }, 'bulb-off', 'block', 2);
 
 // fuel (Fuel.cs): a petrol tool and a fuel can, or a cordless tool and a battery pack, in the grid; the attributes and the paint stay
-const PETROL = ['chainsaw', 'polesaw', 'trimmer', 'brushcutter', 'lawnmower', 'jackhammer', 'cutoffsaw'], CORDLESS = ['grinder', 'circularsaw', 'recipsaw'];
+// the flashlight takes a pack in the grid like the cordless tools (IBatteryPowered)
+const PETROL = ['chainsaw', 'polesaw', 'trimmer', 'brushcutter', 'lawnmower', 'jackhammer', 'cutoffsaw'], ON_PACKS = ['grinder', 'circularsaw', 'recipsaw', 'flashlight'];
 const tool = id => ({ type: 'item', code: `outdoorpower:${id}-*`, name: 'color' });
 write('recipes/grid/refuel.json', PETROL.flatMap(id => ['fuelcan', 'jerrycan'].map(can => ({
   ingredientPattern: 'TC', recipeGroup: 2, ingredients: { T: tool(id), C: { type: 'block', code: 'outdoorpower:' + can } }, width: 2, height: 1,
   shapeless: true, copyAttributesFrom: 'T', averageDurability: false, name: `${id} ${can} refuel`, output: { type: 'item', code: `outdoorpower:${id}-{color}` },
 }))));
-write('recipes/grid/battery.json', CORDLESS.map(id => ({
+write('recipes/grid/battery.json', ON_PACKS.map(id => ({
   ingredientPattern: 'TP', recipeGroup: 2, ingredients: { T: tool(id), P: { type: 'item', code: 'outdoorpower:battery*' } }, width: 2, height: 1,
   shapeless: true, copyAttributesFrom: 'T', averageDurability: false, name: `${id} battery`, output: { type: 'item', code: `outdoorpower:${id}-{color}` },
 })));
-try { fs.unlinkSync(path.join(A, 'recipes/grid/repair.json')); } catch (e) { /* gone already */ }
 
 // petrol: a liquid like the game's, 100 portions to the litre; motorFuel = litres of petrol per litre (Fuel.cs)
 write('itemtypes/liquid/petrolportion.json', {
@@ -410,7 +410,10 @@ consumer('bulb', {
   groups: [{ code: 'state', states: ['off', 'on'] }],
   shapes: shown => ({ '*-off': { base: 'outdoorpower:block/bulb', ignoreElements: shown(['LightOff']).map(n => n + '*') }, '*-on': { base: 'outdoorpower:block/bulb', ignoreElements: shown(['LightOn']).map(n => n + '*') } }),
   textures: { base: { base: 'outdoorpower:block/bulb-base' } }, grip: [8, 16, 8], hand: 0.8, gui: { tiltX: 10, tiltY: 30, fill: 0.9 },
-  extra: () => ({ renderPass: 'Transparent', lightHsvByType: { '*-on': [7, 3, 14] }, collisionbox: { x1: 0, y1: 0, z1: 0, x2: 0, y2: 0, z2: 0 },
+  // a lit bulb hums, quietly: the game's ambient sound, which merges the bulbs near each other into one sound and follows the
+  // player's ambient volume; one bulb plays at 1/3 of the (already quiet) recording, three or more close together at full
+  extra: () => ({ renderPass: 'Transparent', lightHsvByType: { '*-on': [7, 3, 14] },
+    soundsByType: { '*-on': { ambient: 'outdoorpower:common/buzz', ambientBlockCount: 3 } }, collisionbox: { x1: 0, y1: 0, z1: 0, x2: 0, y2: 0, z2: 0 },
     selectionbox: { x1: 0.4, y1: 0.25, z1: 0.4, x2: 0.6, y2: 1, z2: 0.6 } }),
 });
 

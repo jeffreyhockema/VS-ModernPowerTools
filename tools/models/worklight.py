@@ -175,5 +175,6 @@ def build():
     fx, fy = XH + .2 - .53 * math.cos(a), YP - .53 * math.sin(a)          # middle of a lens face, turned with its head
     anchors = dict(lamp=(fx, fy, 8), lampL=(fx, fy, 8 + ZH), lampR=(fx, fy, 8 - ZH), beamDir=(-math.cos(a), -math.sin(a), 0),
                    pack=(XD - 1.15, YD, 8), height=YB + .4)
-    return [(v, dict(density=D, dirt=.25, dirt_height=4.0, ground=True, kind="block", anchors=anchors,
+    # one colour only: the block has no colour variants (gen_assets.js uses worklight-paint-red)
+    return [(v, dict(density=D, dirt=.25, dirt_height=4.0, ground=True, kind="block", anchors=anchors, colors={"red": M.PALETTES["red"]},
                      variants={"Light": ["LightOff", "LightOn"], "Pack": ["PackNone", "PackSmall", "PackLarge"]}))]

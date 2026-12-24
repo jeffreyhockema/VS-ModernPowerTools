@@ -22,6 +22,17 @@ namespace OutdoorPower
 
         static OpeConfig Cfg(ICoreAPI api) => OutdoorPowerSystem.Of(api).Config;
 
+        /// <summary>
+        /// Whole durability points for a fractional amount, rounded up or down at random: what is taken or charged a little every second
+        /// then adds up to the right rate (always rounding up took a flashlight's pack 2.4 times as fast as meant).
+        /// </summary>
+        public static int Points(Random rand, double amount)
+        {
+            if (!(amount > 0)) return 0;
+            int whole = (int)amount;
+            return rand.NextDouble() < amount - whole ? whole + 1 : whole;
+        }
+
         /// <summary>The setting allows fuel at all.</summary>
         public static bool Used(ICoreAPI api) => Cfg(api).FuelUse > 0;
 
@@ -74,12 +85,16 @@ namespace OutdoorPower
             return points;
         }
 
-        /// <summary>Whether this stack may go into a refuel or battery recipe: no full tanks.</summary>
-        public static bool Wanted(ItemStack stack, IRecipeBase recipe)
+        /// <summary>
+        /// Whether this stack may go into the recipe: no full tanks into a refuel recipe, and no empty tool into any other (the circular
+        /// saw as a saw, the angle grinder as a chisel). An empty tool is refused in creative too: the grid does not know who crafts.
+        /// </summary>
+        public static bool Wanted(ICoreAPI api, ItemStack stack, IRecipeBase recipe)
         {
             if (Refuel(recipe) && stack.Collectible is IPowerTool or ItemLawnMower)
                 return stack.Collectible.GetRemainingDurability(stack) < stack.Collectible.GetMaxDurability(stack);
             if (Refuel(recipe) && stack.Collectible is BlockLiquidContainerBase box) return box.GetContent(stack) is { StackSize: > 0 } c && Factor(c) > 0;
+            if (!Refuel(recipe) && !Swap(recipe) && stack.Collectible is IPowerTool && Used(api)) return stack.Collectible.GetRemainingDurability(stack) > 0;
             return true;
         }
 

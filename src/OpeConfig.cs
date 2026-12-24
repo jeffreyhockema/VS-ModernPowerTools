@@ -71,7 +71,13 @@ namespace OutdoorPower
         public float EngineVolume = 0.6f;
         /// <summary>Sawdust, clippings and exhaust smoke.</summary>
         public bool Particles = true;
-        /// <summary>The tool shakes in your hands while the engine runs, 0 to 1.</summary>
+        /// <summary>How much the tool shakes in your hands while the engine runs: 0 = not at all, 1 = as meant, up to 2.</summary>
         public float Vibration = 1f;
+
+        public void Sanitize()
+        {
+            EngineVolume = float.IsFinite(EngineVolume) ? System.Math.Clamp(EngineVolume, 0, 1) : 0.6f;
+            Vibration = float.IsFinite(Vibration) ? System.Math.Clamp(Vibration, 0, 2) : 1f;
+        }
     }
 }

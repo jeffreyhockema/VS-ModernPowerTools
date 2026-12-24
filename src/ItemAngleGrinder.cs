@@ -46,7 +46,7 @@ namespace OutdoorPower
             block.Id != 0 && block is not BlockMicroBlock && block.Resistance <= 100 && !Reinforced(api, pos) && IsChiselingAllowedFor(api, pos, block, player);
 
         /// <summary>Server: makes it a chiselled block, as the chisel does.</summary>
-        public static void Shape(ICoreServerAPI api, BlockPos pos, Block block, IPlayer player)
+        public static void MakeChiselled(ICoreServerAPI api, BlockPos pos, Block block, IPlayer player)
         {
             if (api.Server.Config.LogBlockBreakPlace) api.Logger.Build("{0} converted {1} to a chiseledblock at {2}", player.PlayerName, block.Code.ToString(), pos);
             api.World.BlockAccessor.SetBlock(api.World.GetBlock(new AssetLocation("chiseledblock")).BlockId, pos);
@@ -82,9 +82,7 @@ namespace OutdoorPower
         public override void DamageItem(IWorldAccessor world, Entity byEntity, ItemSlot itemSlot, int amount = 1, bool destroyOnZeroDurability = true)
         {
             if (itemSlot.Itemstack is not { } s || (byEntity as EntityPlayer)?.Player?.WorldData.CurrentGameMode == EnumGameMode.Creative) return;
-            float used = amount * VoxelCharge * OutdoorPowerSystem.Of(api).Config.FuelUse;
-            int whole = (int)used;
-            if (world.Rand.NextDouble() < used - whole) whole++;
+            int whole = Fuel.Points(world.Rand, amount * VoxelCharge * OutdoorPowerSystem.Of(api).Config.FuelUse);
             if (whole <= 0) return;
             SetDurability(s, System.Math.Max(0, GetRemainingDurability(s) - whole));
             itemSlot.MarkDirty();
@@ -121,13 +119,15 @@ namespace OutdoorPower
                 handling = hand;
                 return;
             }
-            if (byEntity is EntityPlayer { Player: { } player } && Bite(player, blockSel, false)) handling = EnumHandHandling.PreventDefaultAction;
+            // filling back in takes charge like taking off: not with a flat or missing pack
+            if (byEntity is EntityPlayer { Player: { } player } && !Fuel.Empty(api, slot.Itemstack, player) && Bite(player, blockSel, false))
+                handling = EnumHandHandling.PreventDefaultAction;
         }
 
         // ---- battery packs in the crafting grid (Fuel.cs)
 
         public override bool MatchesForCrafting(ItemStack inputStack, IRecipeBase recipe, IRecipeIngredient ingredient) =>
-            Fuel.Wanted(inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
+            Fuel.Wanted(api, inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
 
         public override void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
         {

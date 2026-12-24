@@ -13,8 +13,8 @@ each. The tools run on petrol or battery packs; generators charge the packs and 
 | **Brush cutter** | Wider sweep, down to the ground; also takes reeds, bushes, saplings, vines and leaves, and harvests ripe crops (unripe ones are spared) |
 | **Jackhammer** | Breaks rock, ore and soil, a quarter faster than a steel pickaxe, and masonry into loose bricks and stones. Where cave-ins are on, the pounding can bring an unsupported roof down |
 | **Cut-off saw** | Cuts rock out in whole blocks, without freeing all six sides first, in about five seconds each. Ore drops as usual |
-| **Angle grinder** | A chisel without a hammer: hold the button and the disc takes voxel after voxel. Cuts metal blocks, and in the crafting grid turns metal items into bits |
-| **Circular saw** | On a block in the world: log → 12 boards, debarked log → 3 support beams, planks → 2 slabs. Any saw recipe in the grid |
+| **Angle grinder** | A chisel without a hammer: hold the button and the disc takes voxel after voxel. Cuts metal blocks, and in the crafting grid turns metal items into bits (with charge in its pack) |
+| **Circular saw** | On a block in the world: log → 12 boards, debarked log → 3 support beams, planks → 2 slabs. Any saw recipe in the grid (with charge in its pack) |
 | **Reciprocating saw** | Takes apart wood, furniture, metal fittings and ruins. Half of the ruin clutter comes down in one piece |
 | **Lawn mower** | Parked on the ground or pushed by the handle. Mows what is under the deck and collects it as dry grass in the bag. Climbs steps, stops at walls and deep drops |
 
@@ -35,18 +35,20 @@ each. The tools run on petrol or battery packs; generators charge the packs and 
 A petrol engine stops by itself after idling for 12 seconds, under water, and when the tool is put away.
 
 **Fuel and batteries.** The tools never wear out: their bar is the fuel in the tank or the charge of the pack. An empty tool stays
-whole but will not run. In creative mode, and with `FuelUse` at 0, no fuel is used.
+whole but will not run, and does not count as a saw or chisel in the crafting grid either (in creative too: the grid does not know
+who crafts). In creative mode, and with `FuelUse` at 0, no fuel is used. Taking a cart apart with a cordless saw costs as much
+charge as a block of work.
 
 | | How |
 |---|---|
 | Fill a petrol tool | Tool + fuel can (5 L) or jerrycan (20 L) in the crafting grid. The can gives only what the tank takes |
 | Fill a can | Right-click a barrel or bucket of petrol or Aqua Vitae with it (Aqua Vitae goes 60% as far). Petrol from Vintage Engineering, Petroleum Age, Hex's Mechworks and Tillerworks counts too. Traders sell full cans |
 | Change a cordless tool's or the flashlight's pack | Tool + pack in the crafting grid: the new pack goes in, the old one comes back out with its charge |
-| Generator | Right-click with a can to pour fuel in, with an empty hand to start or stop it. It burns more under load, keeps running while its area is loaded, and powers everything within 50 blocks |
+| Generator | Right-click with a can to pour fuel in, with an empty hand to start or stop it. It burns more under load, runs (and burns) only while its area is loaded, and powers everything within 50 blocks |
 | Charger | Right-click with a pack to put it on, with an empty hand to take it off. Charges while a generator in reach runs |
 | Work light | Right-click with a pack to put it in, with an empty hand to switch it; sneak + right-click takes the pack out. Runs on a generator in reach, else on its pack |
 | With Electrical Progressive | Lay its 128 V cable on the floor up to the generator: it feeds the network with what chargers and lights nearby leave over. Its charger fills our packs; keep it under a roof, that mod burns out unprotected devices in the rain |
-| Bulb on a cord | Hangs under any block; lights while a generator in reach runs |
+| Bulb on a cord | Hangs under any block; lights while a generator in reach runs, with a faint mains hum (the game's ambient sound volume) |
 | Flashlight | Right-click to switch it |
 
 One tank or large pack lasts about: chainsaw or pole saw 500 logs, trimmer or brush cutter 1500 plants, mower 3000 grass,
@@ -87,7 +89,8 @@ R = 2 resin (fuel can), iron rod (jerrycan, large generator, work light); P = ir
 `IdleShutoffSeconds`, `CreatureDamage`, `MaxTreeBlocks`, `JackhammerCaveIns`, `SalvageChance`, `MowerSlowdown`, `BagCapacity`.
 The world's tool mining speed and a class's mining speed count for the saws and the jackhammer too.
 How fast a tool is in which material: `attributes.ope.Speeds` of its item type. What masonry breaks into: `config/rubble.json`.
-`ModConfig/outdoorpower-client.json` on each client: `EngineVolume`, `Particles`, `Vibration`.
+`ModConfig/outdoorpower-client.json` on each client: `EngineVolume` (0 to 1), `Particles`, `Vibration` (0 = none, 1 = as meant, up
+to 2). Out-of-range values in either file are clamped and written back on start.
 
 The mod has to be on the server and on every client.
 

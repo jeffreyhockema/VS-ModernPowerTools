@@ -31,7 +31,7 @@ namespace OutdoorPower
         // ---- fuel and battery packs in the crafting grid
 
         public override bool MatchesForCrafting(ItemStack inputStack, IRecipeBase recipe, IRecipeIngredient ingredient) =>
-            Fuel.Wanted(inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
+            Fuel.Wanted(api, inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
 
         public override void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
         {
@@ -51,10 +51,14 @@ namespace OutdoorPower
         public override int GetRemainingDurability(ItemStack itemstack) =>
             Spec.Electric && Fuel.PackIn(api, itemstack) == null ? 0 : System.Math.Min(base.GetRemainingDurability(itemstack), GetMaxDurability(itemstack));
 
+        /// <summary>What the game books by itself (the circular saw as a saw in the grid, taking a cart apart): charge or fuel, never wear,
+        /// and nothing in creative or with fuel switched off.</summary>
         public override void DamageItem(IWorldAccessor world, Entity byEntity, ItemSlot itemSlot, int amount = 1, bool destroyOnZeroDurability = true)
         {
-            if (itemSlot.Itemstack is not { } s) return;
-            SetDurability(s, System.Math.Max(0, GetRemainingDurability(s) - amount));
+            if (itemSlot.Itemstack is not { } s || (byEntity as EntityPlayer)?.Player?.WorldData.CurrentGameMode == EnumGameMode.Creative) return;
+            int used = Fuel.Points(world.Rand, amount * OutdoorPowerSystem.Of(api).Config.FuelUse);
+            if (used <= 0) return;
+            SetDurability(s, System.Math.Max(0, GetRemainingDurability(s) - used));
             itemSlot.MarkDirty();
         }
 
@@ -62,6 +66,28 @@ namespace OutdoorPower
         {
             base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
             Fuel.Describe(api, inSlot.Itemstack, dsc);
+        }
+
+        // ---- right click on a cart or the like (EntityDeconstructTool of the circular and reciprocating saw)
+
+        /// <summary>The game's own seconds for taking an entity apart (CollectibleBehaviorEntityDeconstructTool).</summary>
+        const float DeconstructSeconds = 6;
+
+        static bool Deconstructible(EntitySelection sel) => sel?.Entity?.Properties.Attributes?.IsTrue("deconstructible") == true;
+
+        /// <summary>An empty tool does not take things apart.</summary>
+        public override void OnHeldInteractStart(ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel, bool firstEvent, ref EnumHandHandling handling)
+        {
+            if (Deconstructible(entitySel) && byEntity is EntityPlayer { Player: { } player } && Fuel.Empty(api, slot.Itemstack, player)) return;
+            base.OnHeldInteractStart(slot, byEntity, blockSel, entitySel, firstEvent, ref handling);
+        }
+
+        /// <summary>Taking a cart or the like apart costs as much charge as a block of work.</summary>
+        public override void OnHeldInteractStop(float secondsUsed, ItemSlot slot, EntityAgent byEntity, BlockSelection blockSel, EntitySelection entitySel)
+        {
+            bool takenApart = secondsUsed >= DeconstructSeconds && Deconstructible(entitySel);
+            base.OnHeldInteractStop(secondsUsed, slot, byEntity, blockSel, entitySel);
+            if (takenApart && api.Side == EnumAppSide.Server) DamageItem(api.World, byEntity, slot, (int)System.Math.Ceiling(Spec.FuelPerWork));
         }
 
         // ---- poses

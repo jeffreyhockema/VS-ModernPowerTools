@@ -33,6 +33,6 @@ namespace OutdoorPower
         }
 
         public override bool MatchesForCrafting(ItemStack inputStack, IRecipeBase recipe, IRecipeIngredient ingredient) =>
-            Fuel.Wanted(inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
+            Fuel.Wanted(api, inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
     }
 }

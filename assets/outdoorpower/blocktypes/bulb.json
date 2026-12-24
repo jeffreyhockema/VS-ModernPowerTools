@@ -110,6 +110,12 @@
 			14
 		]
 	},
+	"soundsByType": {
+		"*-on": {
+			"ambient": "outdoorpower:common/buzz",
+			"ambientBlockCount": 3
+		}
+	},
 	"collisionbox": {
 		"x1": 0,
 		"y1": 0,

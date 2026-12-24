@@ -32,6 +32,7 @@ namespace OutdoorPower
         bool throttle, stopForward, stopLeft, stopRight;
         float debrisIn, shakeIn;
         BlockPos highlighted;
+        readonly long inputListener;
 
         public double RenderOrder => 0.35;
         public int RenderRange => 0;
@@ -41,7 +42,7 @@ namespace OutdoorPower
             this.sys = sys;
             this.capi = capi;
             capi.Event.RegisterRenderer(this, EnumRenderStage.Before, "outdoorpower-tools");
-            capi.Event.RegisterGameTickListener(Input, 20);
+            inputListener = capi.Event.RegisterGameTickListener(Input, 20);
             capi.Input.InWorldAction += OnInWorldAction;
         }
 
@@ -259,6 +260,7 @@ namespace OutdoorPower
         public void Dispose()
         {
             capi.Event.UnregisterRenderer(this, EnumRenderStage.Before);
+            capi.Event.UnregisterGameTickListener(inputListener);
             capi.Input.InWorldAction -= OnInWorldAction;
             foreach (var v in views.Values) v.View.Dispose();
             views.Clear();

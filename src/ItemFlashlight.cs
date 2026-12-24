@@ -60,7 +60,7 @@ namespace OutdoorPower
         {
             if (slot?.Itemstack is not { Collectible: ItemFlashlight } s || !IsOn(api, s) || !Fuel.Used(api) || player.WorldData.CurrentGameMode == EnumGameMode.Creative) return;
             OutdoorPowerSystem sys = OutdoorPowerSystem.Of(api);
-            int used = (int)Math.Ceiling(ChargePerHour * hours * sys.Config.FuelUse);
+            int used = Fuel.Points(api.World.Rand, ChargePerHour * hours * sys.Config.FuelUse);
             if (used <= 0) return;
             s.Collectible.SetDurability(s, Math.Max(0, s.Collectible.GetRemainingDurability(s) - used));
             slot.MarkDirty();
@@ -76,7 +76,7 @@ namespace OutdoorPower
         public override void DamageItem(IWorldAccessor world, Entity byEntity, ItemSlot itemSlot, int amount = 1, bool destroyOnZeroDurability = true) { }
 
         public override bool MatchesForCrafting(ItemStack inputStack, IRecipeBase recipe, IRecipeIngredient ingredient) =>
-            Fuel.Wanted(inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
+            Fuel.Wanted(api, inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
 
         public override void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
         {

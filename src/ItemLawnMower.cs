@@ -49,7 +49,7 @@ namespace OutdoorPower
             EntityProperties type = api.World.GetEntityType(Code);
             if (double.IsNaN(ground) || type == null)
             {
-                (player as IServerPlayer)?.SendIngameError("nospace", Lang.Get("outdoorpower:error-nospace"));
+                if (player is IServerPlayer sp) sp.SendIngameError("ope-nospace", Lang.GetL(sp.LanguageCode, "outdoorpower:error-nospace"));
                 return;
             }
             var mower = (EntityLawnMower)api.World.ClassRegistry.CreateEntity(type);
@@ -66,7 +66,7 @@ namespace OutdoorPower
         }
 
         public override bool MatchesForCrafting(ItemStack inputStack, IRecipeBase recipe, IRecipeIngredient ingredient) =>
-            Fuel.Wanted(inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
+            Fuel.Wanted(api, inputStack, recipe) && base.MatchesForCrafting(inputStack, recipe, ingredient);
 
         public override void OnCreatedByCrafting(ItemSlot[] allInputSlots, ItemSlot outputSlot, IRecipeBase byRecipe)
         {

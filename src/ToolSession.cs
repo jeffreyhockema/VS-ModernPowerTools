@@ -21,6 +21,8 @@ namespace OutdoorPower
         public bool Throttle;
 
         int slotNumber = -1, itemId;
+        /// <summary>The slot of the tool in hand: what is owed for its fuel is taken from it when it is put away.</summary>
+        ItemSlot heldSlot;
         float idle, wearDue, saveIn, hurtIn, plantDue;
         BlockPos cutting;
         float progress, needed;
@@ -56,7 +58,7 @@ namespace OutdoorPower
             if (!Held(out tool, out ItemSlot slot))
             {
                 if (Engine.State != EngineState.Off) Engine.Stop(Now);
-                slotNumber = -1;
+                PutAway();
                 Forget();
                 Sync(entity);
                 return;
@@ -64,11 +66,12 @@ namespace OutdoorPower
             int number = player.InventoryManager.ActiveHotbarSlotNumber;
             if (number != slotNumber || slot.Itemstack.Id != itemId)
             {
-                // another tool in hand: the engine of the last one is off
+                // another tool in hand: the engine of the last one is off, and it pays for what it did
                 Engine.Stop(Now);
+                PutAway();
                 slotNumber = number;
                 itemId = slot.Itemstack.Id;
-                wearDue = 0;
+                heldSlot = slot;
                 Forget();
             }
 
@@ -100,7 +103,7 @@ namespace OutdoorPower
             }
 
             Engine.Tick(dt, throttle, worked);
-            Settle(dt, tool, slot);
+            Settle(dt, slot);
             Sync(entity);
         }
 
@@ -110,16 +113,18 @@ namespace OutdoorPower
             if (entity.WatchedAttributes.GetInt(EngineSync.Key) != v) entity.WatchedAttributes.SetInt(EngineSync.Key, v);
         }
 
-        /// <summary>Takes the fuel used from the tank, about once a second: every change is sent to the client. The tool never wears.</summary>
-        void Settle(float dt, IPowerTool tool, ItemSlot slot)
+        /// <summary>
+        /// Takes the fuel used from the tank, about once a second (every change is sent to the client), or at once with now. The tool
+        /// never wears.
+        /// </summary>
+        void Settle(float dt, ItemSlot slot, bool now = false)
         {
             if (Creative || !Fuel.Used(sapi)) { wearDue = 0; return; }
             saveIn -= dt;
             int used = (int)wearDue;
-            if (used < 1) return;
-            ItemStack s = slot.Itemstack;
+            if (used < 1 || slot.Itemstack is not { } s) return;
             int left = s.Collectible.GetRemainingDurability(s);
-            if (saveIn > 0 && Engine.Running && left > used) return;
+            if (!now && saveIn > 0 && Engine.Running && left > used) return;
             saveIn = 1;
             wearDue -= used;
             s.Collectible.SetDurability(s, Math.Max(0, left - used));
@@ -131,6 +136,15 @@ namespace OutdoorPower
 
         /// <summary>The press of the button that was already told the tank is empty.</summary>
         bool toldEmpty;
+
+        /// <summary>The tool left the hand: the fuel it still owes is taken from it, if it is still in its slot.</summary>
+        void PutAway()
+        {
+            if (heldSlot?.Itemstack is { } s && s.Id == itemId && s.Collectible is IPowerTool) Settle(0, heldSlot, true);
+            wearDue = 0;
+            heldSlot = null;
+            slotNumber = -1;
+        }
 
         void Forget()
         {
@@ -183,8 +197,6 @@ namespace OutdoorPower
 
         bool Allowed(BlockPos pos) => sapi.World.Claims.TestAccess(player, pos, EnumBlockAccessFlags.BuildOrBreak) == EnumWorldAccessResponse.Granted;
 
-        static bool IsHard(Block b) => b.BlockMaterial is EnumBlockMaterial.Stone or EnumBlockMaterial.Ore or EnumBlockMaterial.Metal or EnumBlockMaterial.Brick or EnumBlockMaterial.Ceramic;
-
         /// <summary>How much faster than usual the cutting goes: our setting, the world's tool speed and the miner's talent, as for the game's tools.</summary>
         float Pace(Block block) => sys.Config.SawSpeed * GlobalConstants.ToolMiningSpeedModifier
             * (block.BlockMaterial is EnumBlockMaterial.Stone or EnumBlockMaterial.Ore ? player.Entity.Stats.GetBlended("miningSpeedMul") : 1);
@@ -217,11 +229,12 @@ namespace OutdoorPower
                     needed = GameMath.Min(tool.Spec.CutSeconds * (1.2f + 0.35f * resistance), tool.Spec.CutSeconds * 9);
             }
 
-            progress += dt * Pace(block);
+            float step = dt * Pace(block);
+            progress += step;
             if (progress < needed)
             {
-                // the cracks in the block; held short of the end, the block itself breaks here on the server
-                if (!leaves) ba.DamageBlock(pos, bsel.Face, dt / needed * block.GetResistance(ba, pos) * 0.95f);
+                // the cracks in the block, at the pace of the cut; held short of the end, the block itself breaks here on the server
+                if (!leaves) ba.DamageBlock(pos, bsel.Face, step / needed * block.GetResistance(ba, pos) * 0.95f);
                 return true;
             }
 

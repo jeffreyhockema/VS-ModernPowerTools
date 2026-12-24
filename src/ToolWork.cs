@@ -57,14 +57,15 @@ namespace OutdoorPower
             }
 
             if (kind == ToolKind.Jackhammer && block.BlockMaterial is EnumBlockMaterial.Stone or EnumBlockMaterial.Ore) ShakeRoof(dt, entity);
-            progress += dt * Pace(block);
+            float step = dt * Pace(block);
+            progress += step;
             if (progress < needed)
             {
-                if (!shape) ba.DamageBlock(pos, bsel.Face, dt / needed * resistance * 0.95f);
+                if (!shape) ba.DamageBlock(pos, bsel.Face, step / needed * resistance * 0.95f);
                 return true;
             }
 
-            if (shape) ItemAngleGrinder.Shape(sapi, pos, block, player);
+            if (shape) ItemAngleGrinder.MakeChiselled(sapi, pos, block, player);
             else
             {
                 Take(kind, block, pos);

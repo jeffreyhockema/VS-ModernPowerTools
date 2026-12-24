@@ -278,8 +278,7 @@ namespace OutdoorPower
                 if (leaves) ba.SetBlock(0, pos);
                 else if (!Plants.Mow(World, pos, block, "eaten")) continue;
                 cut = true;
-                if (Creative) continue;
-                wearDue += 0.5f * Spec.FuelPerWork * sys.Config.FuelUse;
+                if (!Creative) wearDue += 0.5f * Spec.FuelPerWork * sys.Config.FuelUse;
                 if (!grass || World.Rand.NextDouble() >= Spec.DropShare) continue;
                 if (Bag < sys.Config.BagCapacity) Bag++;
                 else if (!warnedFull)

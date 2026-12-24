@@ -19,7 +19,7 @@ namespace ShotBot;
 ///   /shot give code [json attributes]             puts a stack into the active hotbar slot ("none": empties it)
 ///   /shot held                                    the held stack with its attributes and the player's engine value
 ///   /shot mower [dx dz yaw [color durability]]             sets a red mower down, full tank; without numbers: lists the mowers near
-///   /shot craft durability material n             repairs the held tool in the player's crafting grid
+///   /shot craft durability material n             the held tool (with that durability) and n of an item in the crafting grid; takes the result
 ///   /shot count prefix radius                     counts blocks whose code starts with prefix
 ///   /shot inv prefix                              counts items in the player's inventories
 ///   /shot clutter [text] | dx dy dz type         lists clutter types, or places one

@@ -12,6 +12,7 @@ namespace OutdoorPower
     public abstract class BlockEntityConsumer : BlockEntity
     {
         protected ItemStack pack;
+        /// <summary>Calendar hours at the last tick (server). Not saved: nothing charges or drains while the chunk is unloaded.</summary>
         double lastHours = -1;
         protected OutdoorPowerSystem Sys => OutdoorPowerSystem.Of(Api);
         protected Vec3d Centre => Pos.ToVec3d().Add(0.5, 0.5, 0.5);
@@ -38,6 +39,9 @@ namespace OutdoorPower
         protected int Capacity => pack == null ? 0 : pack.Collectible.GetMaxDurability(pack);
 
         protected void SetCharge(int value) => pack.Collectible.SetDurability(pack, GameMath.Clamp(value, 0, Capacity));
+
+        /// <summary>Whole charge points for this many, rounded up or down at random so that the small amounts of each second add up right.</summary>
+        protected int Points(double amount) => Fuel.Points(Api.World.Rand, amount);
 
         /// <summary>Puts the held pack in, giving back the one that was there; with an empty hand takes the pack out. False: neither.</summary>
         protected bool SwapPack(IPlayer player)
@@ -88,7 +92,6 @@ namespace OutdoorPower
         {
             base.ToTreeAttributes(tree);
             if (pack != null) tree.SetItemstack("pack", pack); else tree.RemoveAttribute("pack");
-            tree.SetDouble("lastHours", lastHours);
         }
 
         public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor worldAccessForResolve)
@@ -96,7 +99,6 @@ namespace OutdoorPower
             base.FromTreeAttributes(tree, worldAccessForResolve);
             pack = tree.GetItemstack("pack");
             pack?.ResolveBlockOrItem(worldAccessForResolve);
-            lastHours = tree.GetDouble("lastHours", -1);
         }
 
         protected void DescribePack(StringBuilder dsc)
@@ -117,12 +119,15 @@ namespace OutdoorPower
 
         public override ItemStack OnPickBlock(IWorldAccessor world, BlockPos pos) => Plain(world);
 
+        static readonly (string group, string value)[] plain = { ("pack", "none"), ("state", "off"), ("side", "north") };
+
         ItemStack Plain(IWorldAccessor world)
         {
-            AssetLocation code = Code;
-            foreach (var (group, value) in new[] { ("pack", "none"), ("state", "off"), ("side", "north") })
-                if (Variant.ContainsKey(group)) code = code.WithPath(code.Path.Replace("-" + Variant[group], "-" + value));
-            return new ItemStack(world.GetBlock(code) ?? this);
+            var groups = new System.Collections.Generic.List<string>();
+            var values = new System.Collections.Generic.List<string>();
+            foreach (var (group, value) in plain)
+                if (Variant.ContainsKey(group)) { groups.Add(group); values.Add(value); }
+            return new ItemStack(world.GetBlock(CodeWithVariants(groups.ToArray(), values.ToArray())) ?? this);
         }
     }
 
@@ -142,7 +147,7 @@ namespace OutdoorPower
         {
             bool was = charging;
             charging = pack != null && Charge < Capacity && Sys.Power.Draw(Pos, Watts);
-            if (charging) SetCharge(Charge + (int)Math.Ceiling(Capacity / HoursToFull * hours));
+            if (charging) SetCharge(Charge + Points(Capacity / HoursToFull * hours));
             Show("state", charging ? "charging" : pack != null && Charge >= Capacity ? "full" : "off");
             if (charging || was != charging) MarkDirty();
         }
@@ -167,7 +172,8 @@ namespace OutdoorPower
 
         public override bool TryPlaceBlock(IWorldAccessor world, IPlayer byPlayer, ItemStack itemstack, BlockSelection blockSel, ref string failureCode)
         {
-            if (!Hangs(world, blockSel.Position)) { failureCode = "outdoorpower:bulb-needsceiling"; return false; }
+            // the game shows Lang "placefailure-" + code, looked up in its own domain (lang/en.json has it as game:)
+            if (!Hangs(world, blockSel.Position)) { failureCode = "ope-bulb-needsceiling"; return false; }
             return base.TryPlaceBlock(world, byPlayer, itemstack, blockSel, ref failureCode);
         }
 
@@ -211,7 +217,7 @@ namespace OutdoorPower
         {
             bool fuelOff = Sys.Config.FuelUse <= 0, grid = on && Sys.Power.Draw(Pos, Watts);
             lit = on && (fuelOff || grid || Charge > 0);
-            if (lit && !fuelOff && !grid && pack != null) SetCharge(Charge - (int)Math.Ceiling(ChargePerHour * hours * Sys.Config.FuelUse));
+            if (lit && !fuelOff && !grid && pack != null) SetCharge(Charge - Points(ChargePerHour * hours * Sys.Config.FuelUse));
             Show("state", lit ? "on" : "off");
         }
 

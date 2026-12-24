@@ -61,12 +61,13 @@ namespace OutdoorPower
                 .RegisterMessageType<ReleaseMowerMsg>();
         }
 
-        T LoadConfig<T>(string file) where T : class, new()
+        T LoadConfig<T>(string file, Action<T> sanitize) where T : class, new()
         {
             try
             {
                 T cfg = api.LoadModConfig<T>(file) ?? new T();
-                api.StoreModConfig(cfg, file);   // first run, and new settings after an update
+                sanitize(cfg);
+                api.StoreModConfig(cfg, file);   // first run, new settings after an update, and the version the file now has
                 return cfg;
             }
             catch (Exception e)
@@ -82,8 +83,7 @@ namespace OutdoorPower
         public override void AssetsFinalize(ICoreAPI api)
         {
             if (api.Side != EnumAppSide.Server) return;
-            Config = LoadConfig<OpeConfig>(ServerFile);
-            Config.Sanitize();
+            Config = LoadConfig<OpeConfig>(ServerFile, c => c.Sanitize());
             foreach (var (code, factor) in Config.MotorFuels)
             {
                 if (api.World.GetItem(new AssetLocation(code)) is not { } item) continue;
@@ -156,7 +156,7 @@ namespace OutdoorPower
         public override void StartClientSide(ICoreClientAPI api)
         {
             capi = api;
-            ClientConfig = LoadConfig<OpeClientConfig>(ClientFile);
+            ClientConfig = LoadConfig<OpeClientConfig>(ClientFile, c => c.Sanitize());
             api.RegisterEntityRendererClass("OpeLawnMower", typeof(MowerRenderer));
             api.Network.GetChannel(ModId).SetMessageHandler<OpeConfig>(cfg => Config = cfg);
             toolClient = new ToolClient(this, api);
