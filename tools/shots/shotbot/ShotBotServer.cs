@@ -29,7 +29,9 @@ namespace ShotBot;
 ///   /shot cfg name value                         changes one of the mod's settings until the server stops
 ///   /shot caveins                                 switches cave-ins on until the server stops
 ///   /shot bench [dx dy dz code ...]               times the running tool on these, one after the other; then: results
-///   /shot clear radius                            removes mowers and dropped items
+///   /shot clear radius                            removes mowers, trailers and dropped items
+///   /shot entity code dx dz yaw                   spawns any entity on the ground there (e.g. another mod's trailer)
+///   /shot load radius code ...                    hangs these on the tool racks of trailers within radius (Modern Vehicles), each in its place
 /// </summary>
 public class ShotBotServerSystem : ModSystem
 {
@@ -357,9 +359,42 @@ public class ShotBotServerSystem : ModSystem
                     }
                 return "cave-ins on for " + n;
             }
+            case "entity":
+            {
+                Entity e = sapi.World.ClassRegistry.CreateEntity(sapi.World.GetEntityType(new AssetLocation(w[1])) ?? throw new Exception("no entity " + w[1]));
+                BlockPos g = Ground(at.X + (int)D(w[2]), at.Y - 12, at.Z + (int)D(w[3]));
+                e.Pos.SetPos(g.X + 0.5, g.Y + 1, g.Z + 0.5);
+                e.Pos.Yaw = (float)(D(w[4]) * Math.PI / 180);
+                sapi.World.SpawnEntity(e);
+                return e.Code + " at " + g;
+            }
+            case "load":
+            {
+                // Modern Vehicles' EntityTrailer.Rack (ToolRack): PlaceFor finds the place, the stacks live in WatchedAttributes "morvRack"
+                var sb = new StringBuilder();
+                foreach (Entity e in sapi.World.GetEntitiesAround(me.Pos.XYZ, (float)D(w[1]), 10, e => e.GetType().GetProperty("Rack")?.GetValue(e) != null))
+                {
+                    object rack = e.GetType().GetProperty("Rack").GetValue(e);
+                    var placeFor = rack.GetType().GetMethod("PlaceFor");
+                    for (int i = 2; i < w.Length; i++)
+                    {
+                        var code = new AssetLocation(w[i]);
+                        CollectibleObject c = (CollectibleObject)sapi.World.GetItem(code) ?? sapi.World.GetBlock(code) ?? throw new Exception("no item " + w[i]);
+                        var stack = new ItemStack(c);
+                        int place = (int)placeFor.Invoke(rack, new object[] { stack, -1 });
+                        if (place < 0) { sb.Append(w[i] + " no place; "); continue; }
+                        var tree = (e.WatchedAttributes.GetTreeAttribute("morvRack") as TreeAttribute)?.Clone() as TreeAttribute ?? new TreeAttribute();
+                        tree.SetItemstack(place.ToString(), stack);
+                        e.WatchedAttributes["morvRack"] = tree;
+                        e.WatchedAttributes.MarkPathDirty("morvRack");
+                        sb.Append(w[i] + " at " + place + "; ");
+                    }
+                }
+                return sb.Length == 0 ? "no trailer with a rack" : sb.ToString();
+            }
             case "clear":
             {
-                var all = sapi.World.GetEntitiesAround(me.Pos.XYZ, (float)D(w[1]), (float)D(w[1]), e => e is EntityItem || e.Code.Path.StartsWith("lawnmower"));
+                var all = sapi.World.GetEntitiesAround(me.Pos.XYZ, (float)D(w[1]), (float)D(w[1]), e => e is EntityItem || e.Code.Path.StartsWith("lawnmower") || e.GetType().Name == "EntityTrailer");
                 foreach (Entity e in all) e.Die(EnumDespawnReason.Removed);
                 return "removed " + all.Length;
             }

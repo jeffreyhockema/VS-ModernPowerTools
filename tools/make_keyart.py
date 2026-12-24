@@ -3,7 +3,7 @@
     python tools/make_keyart.py [icon] [wide] [square] [lineup] [--draft] [--out DIR] [--threads 4]
 
     wide    docs/moddb/logo-480x320.png          square  docs/moddb/logo-480x480.png
-    hero    docs/moddb/img/hero.jpg (1600x675, no text)
+    hero    docs/moddb/hero-render.jpg (1600x675, no text; the page hero is a screenshot)
 
 Without names all are made. --draft: quarter quality. --out: write everything into DIR instead.
 These are renders, not screenshots: never label them as screenshots.
@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vkit import render as R  # noqa: E402
 
 ROOT = R.ROOT
-OUT = {"wide": "docs/moddb/logo-480x320.png", "square": "docs/moddb/logo-480x480.png", "hero": "docs/moddb/img/hero.jpg"}
+OUT = {"wide": "docs/moddb/logo-480x320.png", "square": "docs/moddb/logo-480x480.png", "hero": "docs/moddb/hero-render.jpg"}
 MAT_TEX, MAT_DIRT, MAT_GRASS, MAT_ROCK, MAT_LEAF, MAT_WOOD, MAT_BLADE = range(7)
 
 

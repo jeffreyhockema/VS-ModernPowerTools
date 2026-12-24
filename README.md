@@ -110,8 +110,8 @@ The mod has to be on the server and on every client.
 to this folder).
 
 `python tools/moddb/build_description.py` writes the ModDB description (`docs/moddb-description.html`) and a preview with the
-summary and the gallery list (`docs/moddb/index.html`). Its pictures are `docs/moddb/img/`: the hero and the logos from
-`python tools/make_keyart.py`, the rest in-game screenshots taken with the session above.
+summary and the gallery list (`docs/moddb/index.html`). Its pictures in `docs/moddb/img/` are in-game screenshots taken with the session above; the logos come from
+`python tools/make_keyart.py`.
 
 ## Licence
 
