@@ -109,6 +109,29 @@ The mod has to be on the server and on every client.
 `python tools/shots/session.py` runs the mod in a real client off-screen, driven by a step file (needs the VS Backrooms rig next
 to this folder).
 
+`python tools/moddb/build_description.py` writes the ModDB description (`docs/moddb-description.html`) and a preview with the
+summary and the gallery list (`docs/moddb/index.html`). Its pictures are `docs/moddb/img/`: the hero and the logos from
+`python tools/make_keyart.py`, the rest in-game screenshots taken with the session above.
+
 ## Licence
 
 Code: GPL-3.0 (`LICENSE`). Models, textures, sounds and text: CC BY-SA 4.0 (`LICENSE-CONTENT`). Third-party work: `CREDITS.md`.
+
+## Changelog
+
+- **0.100.0-pre.10**: a code review, a hum and fairer empty tools.
+  - **Bulbs** hum faintly while they are lit (the game's ambient sound volume). Several close together sound as one.
+  - **Empty tools** no longer count as a saw or chisel in the crafting grid; the angle grinder needs charge to fill voxels back in; taking a cart apart with a cordless saw needs charge and costs as much as a block of work.
+  - **Creative mower** fills its grass bag (it still uses no fuel).
+  - More fuel cans at ruined petrol stations, car repair and hardware shops of the Real World mod.
+  - **Fixes.** The flashlight takes a battery pack in the crafting grid; fuel a tool still owed is settled when it leaves the hand; the crack overlay keeps pace with tool speed; the mower's "no room" message is in the player's language; the bulb's place-failure message shows; out-of-range client settings are clamped and written back.
+- **0.100.0-pre.9**: generators feed **Electrical Progressive**'s 128 V cables with what they have left over, and that mod's charger fills our packs at our pace.
+- **0.100.0-pre.8**: fuel and power.
+  - The tools no longer wear: their bar is the fuel in the tank or the charge of the pack. An empty tool stays whole but will not run.
+  - Fuel cans, jerrycans, petrol (and Aqua Vitae), battery packs, two generators, a charger, bulbs on a cord, a work light and a flashlight.
+  - Fuel cans in the ruins of the **Real World** mod, with their own rarity setting.
+- **0.100.0-pre.7**: the jackhammer, cut-off saw and workshop tools slowed to the game's own tools; the jackhammer crushes masonry into loose bricks and stones.
+- **0.100.0-pre.6**: the creative inventory tab shows its name.
+- **0.100.0-pre.5**: five new tools: jackhammer, cut-off saw, angle grinder, circular saw and reciprocating saw.
+- **0.100.0-pre.4**: renamed to **Modern Power Tools**.
+- **0.100.0-pre.1 to pre.3**: the first tools (chainsaw, pole saw, string trimmer, brush cutter, lawn mower), their sounds and poses, tools that lean on walls and hang on racks.

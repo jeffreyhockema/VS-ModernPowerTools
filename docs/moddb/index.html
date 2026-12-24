@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Power Tools ModDB Page</title>
+<link rel="artifact-thumbnail" href="img/hero.jpg">
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #ecebe4; color: #23251f; font-family: Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  .kit { max-width: 1080px; margin: 0 auto; padding: 22px 16px 10px; }
+  .kit h1 { font-size: 1.15rem; margin: 0 0 4px; }
+  .kit p { margin: 0 0 12px; font-size: 0.92rem; color: #4b4e44; line-height: 1.5; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; }
+  .summary { flex: 1 1 420px; background: #fbfaf5; border: 1px solid #dcd8c8; border-radius: 10px; padding: 9px 12px; font-size: 0.95rem; }
+  input { flex: 1 1 420px; font: inherit; font-size: 0.9rem; padding: 9px 12px; border: 1px solid #dcd8c8; border-radius: 10px; background: #fff; }
+  button { font: inherit; font-weight: 700; font-size: 0.9rem; padding: 9px 16px; border-radius: 10px; border: 1px solid #c99a3c; background: #d9a84a; color: #22261f; cursor: pointer; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #22261f; outline-offset: 2px; }
+  .note { font-size: 0.85rem; color: #6b6e62; min-height: 1.2em; }
+  .page { padding: 6px 16px 30px; }
+  details { max-width: 1080px; margin: 0 auto 40px; padding: 0 16px; }
+  summary { cursor: pointer; font-weight: 700; margin: 0 0 10px; }
+  ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; padding: 0; list-style: none; counter-reset: g; }
+  ol li { counter-increment: g; font-size: 0.85rem; }
+  ol li img { display: block; width: 100%; border-radius: 8px; }
+  ol li span::before { content: counter(g) ". "; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="kit">
+  <h1>Modern Power Tools: the ModDB page</h1>
+  <p>Below is the description exactly as it goes into ModDB's HTML editor, laid out like the Modern Arsenal and Modern Vehicles pages. The copied
+  HTML loads its images from the address below (the GitHub repository); the same text is in docs/moddb-description.html.</p>
+  <div class="row"><div class="summary" id="sum">Ten power tools for land, rock and wood: chainsaws, trimmers, a push mower, a jackhammer and cordless saws, with fuel, battery packs and generators.</div><button type="button" id="copySum">Copy summary</button></div>
+  <div class="row"><input id="base" type="url" value="https://raw.githubusercontent.com/jeffreyhockema/VS-ModernPowerTools/main/docs/moddb/img/" placeholder="Public address of the img folder" aria-label="Public address of the image folder"><button type="button" id="copyDesc">Copy description HTML</button></div>
+  <div class="note" id="note" role="status"></div>
+</div>
+<div class="page" id="desc">
+<div style="max-width: 1080px; margin: 0 auto; font-family: Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16.5px; line-height: 1.65; color: #23251f; background: #fbfaf5; border: 1px solid #dcd8c8; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.07);"><img style="display: block; width: 100%; height: auto;" src="img/hero.jpg" alt="Modern Power Tools" width="1280" />
+<div style="padding: 28px 32px 8px;">
+<p style="margin: 0 0 8px; font-size: 1.65em; font-weight: bold; line-height: 1.2; letter-spacing: -0.01em;">Pull the cord. Fell the tree.</p>
+<p style="margin: 0 0 18px; font-size: 1.1em; color: #4b4e44;">Ten power tools for land, rock and wood. Seven run on petrol and start with a pull of the cord: a chainsaw that fells a whole tree in one cut, a pole saw, a string trimmer, a brush cutter, a push mower that bags its clippings, a jackhammer and a cut-off saw that lifts rock out in whole blocks. Three run on battery packs and are always ready: an angle grinder that chisels without a hammer, a circular saw that makes boards on the spot, and a reciprocating saw that takes ruins apart. Fuel cans, generators, chargers, bulbs and a work light keep them going.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 16px;">
+<div style="flex: 1 1 calc(33.3% - 40px); min-width: 150px; background: #22261f; color: #d9a84a; border-radius: 12px; padding: 14px 16px; text-align: center;">
+<div style="font-size: 1.9em; font-weight: 800; line-height: 1.1;">10</div>
+<div style="font-size: 0.9em; color: #e9e4d2; margin-top: 4px;">power tools, six colours each</div>
+</div>
+<div style="flex: 1 1 calc(33.3% - 40px); min-width: 150px; background: #22261f; color: #d9a84a; border-radius: 12px; padding: 14px 16px; text-align: center;">
+<div style="font-size: 1.9em; font-weight: 800; line-height: 1.1;">1</div>
+<div style="font-size: 0.9em; color: #e9e4d2; margin-top: 4px;">cut fells a whole tree</div>
+</div>
+<div style="flex: 1 1 calc(33.3% - 40px); min-width: 150px; background: #22261f; color: #d9a84a; border-radius: 12px; padding: 14px 16px; text-align: center;">
+<div style="font-size: 1.9em; font-weight: 800; line-height: 1.1;">50</div>
+<div style="font-size: 0.9em; color: #e9e4d2; margin-top: 4px;">blocks of power from a generator</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 8px;"><a style="flex: 1 1 calc(33.3% - 40px); min-width: 150px; display: block; text-align: center; padding: 11px 14px; background: #d9a84a; color: #22261f; border-radius: 10px; font-weight: bold; text-decoration: none; border: 1px solid #e2c27c;" href="https://github.com/jeffreyhockema/VS-ModernPowerTools#readme" target="_blank" rel="noopener">Player guide</a> <a style="flex: 1 1 calc(33.3% - 40px); min-width: 150px; display: block; text-align: center; padding: 11px 14px; background: #fbf1da; color: #22261f; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid #e2c27c;" href="https://github.com/jeffreyhockema/VS-ModernPowerTools#changelog" target="_blank" rel="noopener">Changelog</a> <a style="flex: 1 1 calc(33.3% - 40px); min-width: 150px; display: block; text-align: center; padding: 11px 14px; background: #fbf1da; color: #22261f; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid #e2c27c;" href="https://github.com/jeffreyhockema/VS-ModernPowerTools/issues" target="_blank" rel="noopener">Report a bug</a></div>
+<p style="margin: 10px 0 0; font-size: 0.92em; color: #6b6e62;"><strong>Requires Vintage Story 1.22.</strong> Install on the server and on every client, with the same version for everyone. No other mods required.</p>
+</div>
+<div style="margin: 20px 32px; background: #fff1d6; border: 1px solid #e0a93a; border-radius: 12px; overflow: hidden;">
+<div style="padding: 12px 20px; background: #e7a537; color: #22261f; font-weight: 800; font-size: 1.05em; letter-spacing: 0.02em;">Pre-release 0.100.0-pre.10, for testers</div>
+<div style="padding: 14px 20px 6px;">
+<p style="margin: 0 0 10px;"><strong>Back up your world</strong> and expect the balance, the fuel use and the sounds to keep changing until 1.0. Most wanted feedback: how fast the tools feel next to the game's own, how long a tank or a pack lasts in your play, the generators, the sounds, and multiplayer. Tell us in the comments.</p>
+</div>
+</div>
+<div style="margin: 20px 32px; background: #ffffff; border: 1px solid #dcd8c8; border-radius: 12px; overflow: hidden;">
+<div style="padding: 12px 20px; background: #22261f; color: #d9a84a; font-weight: 800; font-size: 1.05em; letter-spacing: 0.02em; border-left: 6px solid #d9a84a;">Trees and brush</div>
+<div style="padding: 16px 20px 0;">
+<p style="margin: 0;">Hold the left mouse button: a cold engine takes a pull or two of the cord, then the button is the throttle. An engine stops by itself after twelve seconds of idling, under water, and when you put the tool away.</p>
+</div>
+<div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 14px;">
+<div style="flex: 1 1 100%; min-width: 280px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/01-chainsaw.jpg" alt="The chainsaw biting into an oak trunk" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">Chainsaw</strong><br />One cut at the trunk brings the whole tree down: logs, branches and leaves. It saws single logs and clears leaves too. Keep it out of stone.</div>
+</div>
+<div style="flex: 1 1 calc(33.3% - 14px); min-width: 240px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/02-polesaw.jpg" alt="The pole saw reaching into a tree" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">Pole saw</strong><br />Reaches 7.5 blocks: branches and leaves without a ladder. What it would cut is outlined.</div>
+</div>
+<div style="flex: 1 1 calc(33.3% - 14px); min-width: 240px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/03-trimmer.jpg" alt="Trimming a meadow with the string trimmer" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">String trimmer</strong><br />Trims grass and soft plants all around where you point it, down to a stubble that grows back.</div>
+</div>
+<div style="flex: 1 1 calc(33.3% - 14px); min-width: 240px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/04-brushcutter.jpg" alt="Clearing brush with the brush cutter" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">Brush cutter</strong><br />A wider sweep, down to the ground. Also takes reeds, bushes, saplings, vines and leaves, and harvests ripe crops while it spares the unripe ones.</div>
+</div>
+</div>
+</div>
+<div style="margin: 20px 32px; background: #ffffff; border: 1px solid #dcd8c8; border-radius: 12px; overflow: hidden;">
+<div style="padding: 12px 20px; background: #22261f; color: #d9a84a; font-weight: 800; font-size: 1.05em; letter-spacing: 0.02em; border-left: 6px solid #d9a84a;">The lawn mower</div>
+<div style="padding: 16px 20px 0;">
+<p style="margin: 0;">Set it down, take the handle and walk. It mows what is under the deck and keeps the clippings as dry grass in its bag. It climbs steps and stops at walls and deep drops; loose stones are bad for it.</p>
+</div>
+<div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 14px;">
+<div style="flex: 1 1 100%; min-width: 280px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/05-mower.jpg" alt="Pushing the lawn mower along freshly mown lanes" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">Mowing</strong><br />Right-click with an empty hand to take the handle and hold the left button to start it. Sneak and right-click empties the bag, and picks the mower up once the bag is empty.</div>
+</div>
+</div>
+</div>
+<div style="margin: 20px 32px; background: #ffffff; border: 1px solid #dcd8c8; border-radius: 12px; overflow: hidden;">
+<div style="padding: 12px 20px; background: #22261f; color: #d9a84a; font-weight: 800; font-size: 1.05em; letter-spacing: 0.02em; border-left: 6px solid #d9a84a;">Rock and masonry</div>
+<div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 14px;">
+<div style="flex: 1 1 calc(50% - 14px); min-width: 280px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/06-jackhammer.jpg" alt="Breaking rock with the jackhammer" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">Jackhammer</strong><br />Breaks rock, ore and soil a quarter faster than a steel pickaxe, and masonry into loose bricks and stones. Where cave-ins are on, the pounding can bring an unsupported roof down.</div>
+</div>
+<div style="flex: 1 1 calc(50% - 14px); min-width: 280px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/07-cutoffsaw.jpg" alt="Cutting a rock block out with the cut-off saw" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">Cut-off saw</strong><br />Cuts rock out in whole blocks, without freeing all six sides first, in about five seconds each. Ore drops as usual.</div>
+</div>
+</div>
+</div>
+<div style="margin: 20px 32px; background: #ffffff; border: 1px solid #dcd8c8; border-radius: 12px; overflow: hidden;">
+<div style="padding: 12px 20px; background: #22261f; color: #d9a84a; font-weight: 800; font-size: 1.05em; letter-spacing: 0.02em; border-left: 6px solid #d9a84a;">Battery tools</div>
+<div style="padding: 16px 20px 0;">
+<p style="margin: 0;">No cord to pull: a cordless tool runs as soon as you press the button, for as long as its pack has charge. Put the tool and a fresh pack in the crafting grid and the old pack comes back out with its charge.</p>
+</div>
+<div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 14px;">
+<div style="flex: 1 1 calc(33.3% - 14px); min-width: 240px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/08-grinder.jpg" alt="Grinding notches into a rock block" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">Angle grinder</strong><br />A chisel without a hammer: hold the button and the disc takes voxel after voxel. Cuts metal blocks, and turns metal items into bits in the crafting grid.</div>
+</div>
+<div style="flex: 1 1 calc(33.3% - 14px); min-width: 240px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/09-circularsaw.jpg" alt="Sawing logs with the circular saw" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">Circular saw</strong><br />On a block in the world: a log becomes 12 boards, a debarked log 3 support beams, planks 2 slabs. Any saw recipe in the grid.</div>
+</div>
+<div style="flex: 1 1 calc(33.3% - 14px); min-width: 240px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/10-recipsaw.jpg" alt="Cutting through a plank wall with the reciprocating saw" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">Reciprocating saw</strong><br />Takes apart wood, furniture, metal fittings and ruins. Half of the ruin clutter comes down in one piece.</div>
+</div>
+</div>
+</div>
+<div style="margin: 20px 32px; background: #ffffff; border: 1px solid #dcd8c8; border-radius: 12px; overflow: hidden;">
+<div style="padding: 12px 20px; background: #22261f; color: #d9a84a; font-weight: 800; font-size: 1.05em; letter-spacing: 0.02em; border-left: 6px solid #d9a84a;">Fuel and power</div>
+<div style="padding: 16px 20px 0;">
+<p style="margin: 0;">The tools never wear out: their bar is the fuel in the tank or the charge of the pack. An empty tool stays whole but will not run. Fill the cans from a barrel or bucket of petrol, or of Aqua Vitae, which goes 60% as far; traders sell full ones, and other mods' petrol counts too. A running generator powers everything within 50 blocks, and burns more the more it powers.</p>
+</div>
+<div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 14px;">
+<div style="flex: 1 1 100%; min-width: 280px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/11-camp-night.jpg" alt="A generator camp at night, lit by bulbs and a work light" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">Power without wires</strong><br />Bulbs hang under any block and light up, with a faint hum, while a generator in reach runs. The work light runs on a generator, or on its own pack.</div>
+</div>
+<div style="flex: 1 1 100%; min-width: 280px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/12-gear.jpg" alt="The large and the small generator, a charger, a battery pack, the work light, a fuel can and a jerrycan" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">The kit</strong><br />The small generator is quiet and runs about four game days on its 3.6 L at full load; the large one holds 25 L and powers a whole camp. The charger fills a pack while a generator in reach runs. Fuel comes in a 5 L can or a 20 L jerrycan, charge in packs of 2 and 5 Ah, and a flashlight runs twenty game hours on a large pack.</div>
+</div>
+</div>
+</div>
+<div style="margin: 20px 32px; background: #ffffff; border: 1px solid #dcd8c8; border-radius: 12px; overflow: hidden;">
+<div style="padding: 12px 20px; background: #22261f; color: #d9a84a; font-weight: 800; font-size: 1.05em; letter-spacing: 0.02em; border-left: 6px solid #d9a84a;">Put them away</div>
+<div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 14px;">
+<div style="flex: 1 1 calc(50% - 14px); min-width: 280px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/13-rack.jpg" alt="Power tools on two tool racks, leaning on a wall and laid down, with the mower" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">Racks and walls</strong><br />All but the mower hang on a tool rack. Sneak and right-click leans a trimmer, brush cutter or pole saw on a wall, and lays the others down.</div>
+</div>
+<div style="flex: 1 1 calc(50% - 14px); min-width: 280px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 10px; overflow: hidden;"><img style="display: block; width: 100%; height: auto;" src="img/14-six-colours.jpg" alt="Six lawn mowers in six colours" width="1280" />
+<div style="padding: 10px 12px 12px; font-size: 0.92em;"><strong style="font-size: 1.08em;">Six colours</strong><br />Red, orange, yellow, green, blue and black, for every tool. The leather in the recipe picks the paint.</div>
+</div>
+</div>
+</div>
+<div style="margin: 20px 32px; background: #ffffff; border: 1px solid #dcd8c8; border-radius: 12px; overflow: hidden;">
+<div style="padding: 12px 20px; background: #22261f; color: #d9a84a; font-weight: 800; font-size: 1.05em; letter-spacing: 0.02em; border-left: 6px solid #d9a84a;">All ten tools</div>
+<div style="padding: 16px 20px 10px; overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.95em;">
+<tbody>
+<tr><th style="padding: 7px 10px; text-align: left; color: #22261f;"></th><th style="padding: 7px 10px; text-align: left; color: #22261f;">Runs on</th><th style="padding: 7px 10px; text-align: left; color: #22261f;">What it does</th><th style="padding: 7px 10px; text-align: left; color: #22261f;">A tank or large pack lasts</th></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Chainsaw</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Petrol</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Fells whole trees, saws logs, clears leaves</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">500 logs</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Pole saw</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Petrol</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Branches and leaves up to 7.5 blocks away</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">500 logs</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">String trimmer</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Petrol</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Grass and soft plants, down to a stubble</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">1500 plants</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Brush cutter</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Petrol</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Grass, brush, saplings, vines, leaves; ripe crops</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">1500 plants</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Lawn mower</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Petrol</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Mows under its deck, bags the clippings</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">3000 grass</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Jackhammer</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Petrol</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Rock, ore and soil; masonry into bricks and stones</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">1500 rock</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Cut-off saw</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Petrol</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Rock out in whole blocks</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">120 blocks</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Angle grinder</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Battery</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Chisels without a hammer, cuts metal</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">2000 voxels</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Circular saw</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Battery</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Boards, beams and slabs in place; a saw in the grid</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">300 blocks</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Reciprocating saw</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Battery</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Wood, furniture, fittings and ruins</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">300 blocks</td></tr>
+</tbody>
+</table>
+<p style="margin: 10px 0 0; font-size: 0.9em; color: #6b6e62;">About, with <code>FuelUse</code> at 1. A small pack holds 40% of a large one. The saws and the jackhammer follow the world's tool mining speed and a class's mining speed.</p>
+</div>
+</div>
+<div style="margin: 20px 32px; background: #ffffff; border: 1px solid #dcd8c8; border-radius: 12px; overflow: hidden;">
+<div style="padding: 12px 20px; background: #22261f; color: #d9a84a; font-weight: 800; font-size: 1.05em; letter-spacing: 0.02em; border-left: 6px solid #d9a84a;">Getting started</div>
+<div style="padding: 16px 20px 10px;">
+<p style="margin: 0 0 6px;"><strong>Creative:</strong> open the "Modern Power Tools" tab. No fuel is used in creative.</p>
+<p style="margin: 0 0 6px;"><strong>Survival:</strong> craft them in a 3&times;3 grid. The leather's colour picks the paint; plain leather gives red.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 6px;"><div style="flex: 1 1 110px;"><strong>Chainsaw</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">. L S
+C G S
+. S S</pre></div><div style="flex: 1 1 110px;"><strong>Pole saw</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">C . L
+R R G
+. . S</pre></div><div style="flex: 1 1 110px;"><strong>Trimmer</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">. . L
+R R G
+T . P</pre></div><div style="flex: 1 1 110px;"><strong>Brush cutter</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">. R L
+R R G
+S . S</pre></div><div style="flex: 1 1 110px;"><strong>Lawn mower</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">. L R
+P G R
+P P P</pre></div><div style="flex: 1 1 110px;"><strong>Jackhammer</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">R L S
+S G S
+R S .</pre></div><div style="flex: 1 1 110px;"><strong>Cut-off saw</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">D L S
+D G S
+. S S</pre></div><div style="flex: 1 1 110px;"><strong>Angle grinder</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">D P L
+. G R</pre></div><div style="flex: 1 1 110px;"><strong>Circular saw</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">L P R
+P G .</pre></div><div style="flex: 1 1 110px;"><strong>Recip. saw</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">R P L
+. G P</pre></div></div>
+<p style="margin: 0 0 10px; font-size: 0.9em; color: #6b6e62;">L leather, G temporal gear, S steel plate, P iron plate, C steel chain, R rod (iron for the trimmer, the mower and the battery tools, steel for the rest), T 4 flax twine, D 4 crushed quartz (2 for the grinder)</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 6px;"><div style="flex: 1 1 110px;"><strong>Fuel can</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">R
+P</pre></div><div style="flex: 1 1 110px;"><strong>Jerrycan</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">P R
+P P</pre></div><div style="flex: 1 1 110px;"><strong>Pack 2 Ah</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">C L S</pre></div><div style="flex: 1 1 110px;"><strong>Pack 5 Ah</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">C L S
+C L S</pre></div><div style="flex: 1 1 110px;"><strong>Flashlight</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">Q L
+P C</pre></div><div style="flex: 1 1 110px;"><strong>Small gen.</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">P L P
+P G P
+. C .</pre></div><div style="flex: 1 1 110px;"><strong>Large gen.</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">S L S
+S G S
+C R C</pre></div><div style="flex: 1 1 110px;"><strong>Charger</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">C P C</pre></div><div style="flex: 1 1 110px;"><strong>Work light</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">Q C Q
+. R .
+R . R</pre></div><div style="flex: 1 1 110px;"><strong>Bulb (2)</strong><pre style="margin: 0; padding: 10px 12px; background: #f4f2e9; border: 1px solid #e3dfcf; border-radius: 8px; font-family: Consolas, monospace; font-size: 0.95em; line-height: 1.35;">Q
+C
+T</pre></div></div>
+<p style="margin: 0 0 10px; font-size: 0.9em; color: #6b6e62;">R 2 resin (fuel can) or iron rod, P iron plate, C copper plate, L lead plate (packs) or leather, S 2 sulfur powder (packs) or steel plate, Q clear quartz, G temporal gear, T flax twine</p>
+<table style="width: 100%; border-collapse: collapse; font-size: 0.95em;">
+<tbody>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Use a tool</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Hold the left mouse button. A petrol engine pulls its cord until it catches, then the button is the throttle</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Angle grinder</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">One press starts one new block; right-click fills back in; the tool mode key (F) sets the size</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Fill up</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Petrol tool + fuel can or jerrycan in the crafting grid; cordless tool + pack swaps the pack</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Fill a can</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Right-click a barrel or bucket of petrol or Aqua Vitae with it</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Generator</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Right-click with a can to pour fuel in, with an empty hand to start or stop it</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Charger, work light</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Right-click with a pack to put it in, with an empty hand to take it off or switch the light</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Flashlight</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Right-click to switch it</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Lawn mower</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Right-click a block to set it down; right-click with an empty hand to take or let go of the handle; hold the left button to start</td></tr>
+<tr><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; font-weight: bold; white-space: nowrap; vertical-align: top;">Put away</td><td style="padding: 7px 10px; border-top: 1px solid #e3dfcf; vertical-align: top;">Sneak + right-click: leans the long tools on a wall, lays the others down. All but the mower hang on a tool rack</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="margin: 20px 32px; background: #ffffff; border: 1px solid #dcd8c8; border-radius: 12px; overflow: hidden;">
+<div style="padding: 12px 20px; background: #22261f; color: #d9a84a; font-weight: 800; font-size: 1.05em; letter-spacing: 0.02em; border-left: 6px solid #d9a84a;">Servers and other mods</div>
+<div style="padding: 16px 20px 10px;">
+<p style="margin: 0 0 10px;">Server settings are in <code>ModConfig/outdoorpower.json</code>: <code>FuelUse</code> (0 turns fuel off, 2 makes every tool twice as thirsty), the liquids that run the engines, the generators' reach, the saw speed, idle shut-off, damage to creatures, the largest tree the chainsaw fells, cave-ins and more. Engine volume, particles and screen shake are in each player's own <code>ModConfig/outdoorpower-client.json</code>. Land claims, PvP rules and reinforced blocks are respected.</p>
+<ul style="margin: 0; padding-left: 20px;">
+<li style="margin: 0 0 6px;"><strong>Electrical Progressive:</strong> lay its 128 V cable up to a generator and the generator feeds that network with what it has left over; that mod's charger fills our battery packs too.</li>
+<li style="margin: 0 0 6px;"><strong>Real World:</strong> fuel cans turn up in its ruins, most of all at petrol stations, car repair and hardware shops; <code>RuinFuelLootMult</code> sets how often.</li>
+<li style="margin: 0 0 6px;"><strong>Modern Vehicles:</strong> its engines run on our petrol and its golf cart on our packs, and its tool trailer carries the tools.</li>
+<li style="margin: 0 0 6px;"><strong>Petrol from other mods</strong> (Vintage Engineering, Petroleum Age, Hex's Mechworks, Tillerworks) fills the cans.</li>
+</ul>
+</div>
+</div>
+<div style="margin: 20px 32px; background: #ffffff; border: 1px solid #dcd8c8; border-radius: 12px; overflow: hidden;">
+<div style="padding: 12px 20px; background: #22261f; color: #d9a84a; font-weight: 800; font-size: 1.05em; letter-spacing: 0.02em; border-left: 6px solid #d9a84a;">Notes and credits</div>
+<div style="padding: 16px 20px 10px;">
+<ul style="margin: 0; padding-left: 20px;">
+<li style="margin: 0 0 6px;">Built for Vintage Story 1.22. Version 0.100.0-pre.10 is a pre-release for testers.</li>
+<li style="margin: 0 0 6px;">The sounds are cut from real recordings of chainsaws, trimmers, mowers, saws and generators, all CC0 from Freesound; every one is listed in <code>CREDITS.md</code>.</li>
+<li style="margin: 0 0 6px;">The picture at the top is a render of the game models; the others are in-game screenshots.</li>
+<li style="margin: 0 0 6px;">Open source (<a style="color: #9a6f14; font-weight: 600;" href="https://github.com/jeffreyhockema/VS-ModernPowerTools" target="_blank" rel="noopener">GitHub</a>): the code is GPL-3.0, and the models, textures, sounds and text are CC BY-SA 4.0. Third-party credits are in <code>CREDITS.md</code> inside the download.</li>
+<li style="margin: 0 0 6px;">Yes, this was "Built by AI", but it didn't do it alone.</li>
+</ul>
+</div>
+<p style="margin: 0 20px 16px; font-size: 0.95em;">Bug reports, pictures of your cleared land and opinions on the balance are very welcome.</p>
+</div>
+</div>
+</div>
+<details>
+<summary>Gallery uploads, in order (15 images, 1280&times;720; the hero is 1280&times;540)</summary>
+<ol>
+<li><a href="img/hero.jpg" target="_blank"><img src="img/hero.jpg" alt="" loading="lazy"></a><span>Modern Power Tools (render)</span></li>
+<li><a href="img/01-chainsaw.jpg" target="_blank"><img src="img/01-chainsaw.jpg" alt="" loading="lazy"></a><span>The chainsaw fells a whole tree in one cut</span></li>
+<li><a href="img/05-mower.jpg" target="_blank"><img src="img/05-mower.jpg" alt="" loading="lazy"></a><span>Mowing lanes with the push mower</span></li>
+<li><a href="img/11-camp-night.jpg" target="_blank"><img src="img/11-camp-night.jpg" alt="" loading="lazy"></a><span>A generator camp at night</span></li>
+<li><a href="img/06-jackhammer.jpg" target="_blank"><img src="img/06-jackhammer.jpg" alt="" loading="lazy"></a><span>The jackhammer in rock</span></li>
+<li><a href="img/07-cutoffsaw.jpg" target="_blank"><img src="img/07-cutoffsaw.jpg" alt="" loading="lazy"></a><span>The cut-off saw lifts rock out in whole blocks</span></li>
+<li><a href="img/02-polesaw.jpg" target="_blank"><img src="img/02-polesaw.jpg" alt="" loading="lazy"></a><span>The pole saw takes branches out of reach</span></li>
+<li><a href="img/03-trimmer.jpg" target="_blank"><img src="img/03-trimmer.jpg" alt="" loading="lazy"></a><span>The string trimmer</span></li>
+<li><a href="img/04-brushcutter.jpg" target="_blank"><img src="img/04-brushcutter.jpg" alt="" loading="lazy"></a><span>The brush cutter</span></li>
+<li><a href="img/08-grinder.jpg" target="_blank"><img src="img/08-grinder.jpg" alt="" loading="lazy"></a><span>The angle grinder chisels without a hammer</span></li>
+<li><a href="img/09-circularsaw.jpg" target="_blank"><img src="img/09-circularsaw.jpg" alt="" loading="lazy"></a><span>The circular saw</span></li>
+<li><a href="img/10-recipsaw.jpg" target="_blank"><img src="img/10-recipsaw.jpg" alt="" loading="lazy"></a><span>The reciprocating saw</span></li>
+<li><a href="img/12-gear.jpg" target="_blank"><img src="img/12-gear.jpg" alt="" loading="lazy"></a><span>Generators, charger, work light and cans</span></li>
+<li><a href="img/13-rack.jpg" target="_blank"><img src="img/13-rack.jpg" alt="" loading="lazy"></a><span>Racks and walls</span></li>
+<li><a href="img/14-six-colours.jpg" target="_blank"><img src="img/14-six-colours.jpg" alt="" loading="lazy"></a><span>Six colours</span></li>
+</ol>
+</details>
+<script>
+const note = document.getElementById('note');
+async function put(text, what) {
+  try { await navigator.clipboard.writeText(text); note.textContent = what + ' copied.'; }
+  catch (err) { note.textContent = 'The browser blocked the clipboard: select the text and copy it by hand.'; }
+}
+document.getElementById('copySum').addEventListener('click', () => put(document.getElementById('sum').textContent, 'Summary'));
+document.getElementById('copyDesc').addEventListener('click', () => {
+  let base = document.getElementById('base').value.trim();
+  if (!base) { note.textContent = 'Paste the public address of the img folder first; without it ModDB shows no images.'; return; }
+  if (!base.endsWith('/')) base += '/';
+  put(document.getElementById('desc').innerHTML.trim().split('src="img/').join('src="' + base), 'Description HTML');
+});
+</script>
+</body>
+</html>
