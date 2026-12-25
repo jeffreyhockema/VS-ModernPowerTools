@@ -5,9 +5,14 @@
 By default the images and buttons point at the GitHub repository (jeffreyhockema/VS-ModernPowerTools, branch main).
 
 The layout is the one of the Modern Arsenal and Modern Vehicles pages (hero, tagline, stat tiles, pre-release box, section
-cards with image cards, the tool table, getting started, servers, notes and credits). ModDB only shows images from public
-URLs, so the images point at the repository's raw files; the preview page uses the local copies.
+cards with image cards, the tool table, getting started, servers, our other mods (more_mods.py), notes and credits, AI transparency).
+ModDB only shows images from public URLs, so the images point at the repository's raw files; the preview page uses the local copies.
 It also writes docs/moddb/index.html, a preview of the page with the summary, a copy button and the gallery list.
+The two AI sections are docs/moddb/ai-top.html and ai-transparency.html, written by the tool all our mods share. Its wording is
+the same for every mod: don't edit it here. Refresh the numbers, always with this page's margin, then rebuild:
+
+    python -X utf8 "../VS AI Transparency/ai_transparency.py" "." --margin "20px 3%"
+
 The images are docs/moddb/img/*.jpg (1280x720, hero 1280x540), all in-game screenshots (tools/shots/session.py). The logos
 are renders (tools/make_keyart.py).
 """
@@ -15,6 +20,8 @@ import argparse
 import html
 import json
 import os
+
+import more_mods
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -34,6 +41,11 @@ LI = "margin: 0 0 6px;"
 
 def e(s):
     return html.escape(s, quote=False)
+
+
+def ai(name):
+    with open(os.path.join(REPO, "docs", "moddb", name), encoding="utf-8") as f:
+        return f.read().rstrip("\n")
 
 
 def build(img_base, links):
@@ -95,6 +107,7 @@ def build(img_base, links):
                                button(links + "/issues", "Report a bug")]) + "</div>")
     out.append('<p style="margin: 10px 0 0; font-size: 0.92em; color: #6b6e62;"><strong>Requires Vintage Story 1.22.</strong> '
                'Install on the server and on every client, with the same version for everyone. No other mods required.</p>')
+    out.append(ai("ai-top.html"))
     out.append("</div>")
 
     out.append('<div style="margin: 20px 3%; background: #fff1d6; border: 1px solid #e0a93a; border-radius: 12px; overflow: hidden;">\n'
@@ -210,14 +223,15 @@ def build(img_base, links):
         "<strong>Other mods:</strong> petrol from several fuel mods fills the cans, and a generator can feed Electrical Progressive's power network." + more,
     ]) + '\n</div>'))
 
+    out.append(more_mods.strip("powertools", img_base))
+
     notes = [
         "The sounds are cut from real recordings of chainsaws, trimmers, mowers, saws and generators, all CC0 from Freesound; every one is credited in <code>CREDITS.md</code> inside the download.",
         "All pictures are in-game screenshots.",
-    ] + ([f'Open source (<a style="color: #9a6f14; font-weight: 600;" href="{links}" target="_blank" rel="noopener">GitHub</a>): the code is GPL-3.0, and the models, textures, sounds and text are CC BY-SA 4.0.'] if links else []) + [
-        "Yes, this was \"Built by AI\", but it didn't do it alone.",
-    ]
+    ] + ([f'Open source (<a style="color: #9a6f14; font-weight: 600;" href="{links}" target="_blank" rel="noopener">GitHub</a>): the code is GPL-3.0, and the models, textures, sounds and text are CC BY-SA 4.0.'] if links else [])
     out.append(f'<div style="{BOX}">\n<div style="{HEAD}">Notes and credits</div>\n<div style="padding: 16px 20px 10px;">\n' + ul(notes)
                + '\n</div>\n</div>')
+    out.append(ai("ai-transparency.html"))
     out.append("</div>")
     return "\n".join(out) + "\n"
 
